@@ -1,0 +1,1710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>The Bits and Bytes of Computer Networking — Connecting to the Internet, Module 5 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+/* ============================================================
+   Field Plates — the 2026-11-10 visual pass.
+   Tokens: none added. Every colour below is an Anchor token.
+   ============================================================ */
+
+/* ---- M6: grain ---- */
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- the mark, at any size ---- */
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+/* ---------- M1: masthead ---------- */
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+/* ---------- the front door is a document, not a stack of boxes ---------- */
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+/* ---------- M2/M3: plate cards ---------- */
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+/* ---------- M4: module tiles ---------- */
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+/* ---------- module page header ---------- */
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+/* ---------- M5: the route ---------- */
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 2 — Bits and Bytes · Module 5 — Connecting to the Internet</span>
+  <nav><a href="index.html">Course 2</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-introduction.html">M1</a><a href="m2-network-layer.html">M2</a><a href="m3-transport-application.html">M3</a><a href="m4-networking-services.html">M4</a><a href="m6-troubleshooting-future.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15.5c2.6-8 5.2-10.5 7.6-6s3.6 9 6 9 2.9-2.5 5.4-8.5"/><circle cx="12" cy="19.5" r="1.1"/></svg></span><div style="min-width:0"><p class="pe">Course 2 &middot; Module 5</p><h1>Connecting to the Internet</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>name the access technologies and their trade-offs</li><li>explain what a modem does and where it sits in the path</li><li>read a Wi-Fi standard and say which band and speed it uses</li><li>explain channels, interference, and why 5 GHz is faster but shorter</li><li>explain what a demarcation point is</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 7 facts</span>
+        <div class="kv lfacts"><div class="k">Access types</div><div>dial-up (56 kbps, ties up the phone line), <span class="ac" data-full="Digital Subscriber Line" data-desc="broadband over ordinary phone copper">DSL</span> (over phone copper, slower with distance), cable (over coax, shared with the neighbourhood), fibre (fastest, longest reach), cellular, satellite.</div><div class="k">Modem vs router</div><div>the modem converts the provider&#x27;s signal; the router moves traffic between networks. One box often does both, which is why people confuse the words.</div><div class="k">Wi-Fi standards</div><div>802.11n is Wi-Fi 4, ac is Wi-Fi 5, ax is Wi-Fi 6. Each generation raises efficiency and throughput, not just peak speed.</div><div class="k">Bands</div><div>2.4 GHz travels further and through walls better, but has three non-overlapping channels (1, 6, 11) and more interference. 5 GHz has more channels, more speed, shorter range.</div><div class="k">Wireless security</div><div><span class="ac" data-full="Wi-Fi Protected Access 2" data-desc="the long-standing Wi-Fi encryption standard - PSK at home, Enterprise with RADIUS at work">WPA2</span> is the minimum, <span class="ac" data-full="Wi-Fi Protected Access 3" data-desc="current Wi-Fi security: replaces the offline-crackable handshake, adds forward secrecy">WPA3</span> is current, <span class="ac" data-full="Wired Equivalent Privacy" data-desc="the broken predecessor to WPA">WEP</span> and <span class="ac" data-full="Wi-Fi Protected Access" data-desc="the encryption standard for wireless networks">WPA</span> are broken. Enterprise mode uses 802.1X with a <span class="ac" data-full="Remote Authentication Dial-In User Service" data-desc="the central server that decides whether a Wi-Fi or VPN user may in, and logs that they did">RADIUS</span> server.</div><div class="k">Demarcation point</div><div>where the provider&#x27;s responsibility ends and the customer&#x27;s begins. Everything past it is your problem.</div><div class="k"><span class="ac" data-full="Wide Area Network" data-desc="a network spanning sites, rather than one building">WAN</span> link</div><div>the connection between sites. Its speed and latency set the ceiling for everything users do across it.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Buying a faster plan for a slow connection that is actually a weak Wi-Fi signal. Test the wireless before you blame the provider.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="start" class=""><h2>The last mile: what you are actually buying</h2><p class="lede">An <span class="ac" data-full="Internet Service Provider" data-desc="the company that sells you the connection to the internet">ISP</span> sells you a link between your premises and its network. Everything else in this module is about how that link is built.</p>
+    <p>The internet is not one network. It is networks that agree to carry each other's traffic, and the
+    place you meet it is called the <b>last mile</b> - the run between your building and the provider's
+    nearest equipment. Every access technology below is a different answer to the same question: what
+    can we physically run over that last stretch, and how much data will it carry?</p>
+    <table>
+      <tr><th>Access type</th><th>What it runs over</th><th>Shape of the service</th><th>Its tell in a ticket</th></tr>
+      <tr><td><b>Dial-up</b></td><td>The ordinary phone line, as audio</td><td>One call at a time; the line is busy while you are online</td><td>Nobody can phone the house while it is connected</td></tr>
+      <tr><td><b><span class="ac" data-full="Digital Subscriber Line" data-desc="broadband over ordinary phone copper">DSL</span></b></td><td>The same copper pair, at frequencies voice does not use</td><td>Always on; speed falls with distance from the exchange</td><td>Fast for the neighbour, slow for the farm at the end of the road</td></tr>
+      <tr><td><b>Cable</b></td><td>Coaxial television plant</td><td>Always on; the segment is shared with the neighbourhood</td><td>Slow at 8 pm, fine at 10 am</td></tr>
+      <tr><td><b>Fibre</b></td><td>Glass, carrying light</td><td>Always on; distance barely matters</td><td>Almost never the cause - which is why you check the router first</td></tr>
+      <tr><td><b>Cellular</b></td><td>Licensed radio spectrum</td><td>Always on, metered, moves with the device</td><td>Works everywhere except the one room with thick walls</td></tr>
+      <tr><td><b>Satellite</b></td><td>Radio to a satellite</td><td>Always on, high latency, capped</td><td>Everything works, and every click feels slow</td></tr>
+    </table>
+    <div class="big60">
+      <b>The one distinction to hold:</b> dial-up <i>establishes a call</i> and holds it; everything else is
+      <b>always on</b>. That is what "broadband" originally meant, and it is still the useful meaning: a link
+      that is already there when you need it.
+    </div>
+    <p class="src">Course 2 Module 5's outline covers <span class="ac" data-full="Plain Old Telephone Service" data-desc="the analogue phone network dial-up modems used">POTS</span> and dial-up, broadband, T-carrier, DSL, cable,
+    fibre, PPP, WANs, wireless networking, cellular and <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span>. It is the longest module in Course 2 and the
+    one where the exam questions are mostly vocabulary plus one piece of arithmetic.</p>
+    </section><section id="access-game" class=""><h2>Drill: which medium carries which service</h2><p class="lede">Six technologies, three media. If you can do this without thinking, the vocabulary questions are free.</p><div class="game" id="gAccess"><div class="gtitle"><b>Access technology match</b></div><p class="ghint">Click a technology, then the medium it runs over.</p><div id="accessHost"></div></div></section><section id="dialup" class=""><h2>Dial-up, modems, and baud versus bits</h2><p class="lede">The oldest consumer internet, and the one word in this module that is quoted wrong most often.</p>
+    <h3>What dial-up was</h3>
+    <p>The public switched telephone network - <b>PSTN</b>, or plain old telephone service, <b><span class="ac" data-full="Plain Old Telephone Service" data-desc="the analogue phone network dial-up modems used">POTS</span></b> - was
+    already a global system for carrying a human voice. In 1979 two Duke University students used it to
+    distribute USENET, and the pattern never really changed: a <b>modem</b> (modulator-demodulator) turns
+    digital data into audible tones, dials a number, and the two modems talk. While the call is up, the
+    line is a data link and cannot be a phone.</p>
+    <p>Speeds went from 110 bits per second to 14.4 kilobits per second by the mid-1990s, which is roughly
+    a page of text every few seconds. Broadband ended it, and it survives only where nothing else reaches -
+    which is a useful thing to know if a ticket mentions a rural address.</p>
+    <h3>Baud is not bits per second</h3>
+    <div class="big60 r">
+      <b>The trap.</b> Course notes and spec sheets routinely define baud as "how many bits per second".
+      That is not what baud means, and an interviewer who knows the difference will notice.
+    </div>
+    <div class="kv">
+      <div class="k">Baud</div><div><b>Signal changes per second.</b> If each change carries one bit, baud and bits per second are the same number - which is why early modems were described that way and why the confusion stuck.</div>
+      <div class="k"><span class="ac" data-full="Bit" data-desc="a single binary digit, 0 or 1; the unit everything else is counted in.">Bit</span> rate</div><div><b>Bits per second</b>, after modulation. Later modems put several bits into each signal change, so 2400 baud could carry 9600 bits per second.</div>
+      <div class="k">Why it matters</div><div>It is the difference between "how fast the line changes" and "how much data that buys". Modems improved by making each change carry more.</div>
+    </div>
+    <p>Course 2 uses the older, looser phrasing. Know both, and say the correct one when it is asked
+    directly - "<i>baud is signal changes; bits per second is the data rate</i>" - then move on.</p>
+    </section><section id="broadband" class=""><h2>Broadband: the four ways to build it</h2><p class="lede">Always-on links, and the arithmetic of the one legacy technology you still have to know.</p>
+    <h3>T-carrier: the numbers to memorise</h3>
+    <p>AT&amp;T built the T-carrier hierarchy to carry many phone calls over one span of copper. The first
+    level, <b>T1</b>, carries <b>24</b> channels of <b>64 kbps</b> each - 1.536 Mbps of payload, delivered as a
+    <b>1.544 Mbps</b> line once framing is added, which is why everyone says "about 1.5 Mbps". <b>T3</b> is
+    <b>28 T1s</b> multiplexed, about <b>44 Mbps</b>. A business that still has a T1 has a 1.5 Mbps link and a
+    provider who charges for the reliability, not the speed.</p>
+    <table>
+      <tr><th>Unit</th><th>What it is</th><th>Speed</th></tr>
+      <tr><td><b>DS0</b></td><td>One voice channel - the building block</td><td>64 kbps</td></tr>
+      <tr><td><b>T1</b></td><td>24 DS0s, on two pairs of copper</td><td>1.544 Mbps</td></tr>
+      <tr><td><b>T3</b></td><td>28 T1s, usually on coax or fibre</td><td>44.736 Mbps</td></tr>
+    </table>
+    <h3>DSL: data on the phone line, without the call</h3>
+    <p><span class="ac" data-full="Digital Subscriber Line" data-desc="broadband over ordinary phone copper">DSL</span> runs at frequencies the voice service does not use, so the phone keeps working while the
+    internet is up - the difference from dial-up in one sentence. Speed depends on <b>distance from the
+    exchange</b>, because the signal degrades on the copper.</p>
+    <div class="kv">
+      <div class="k"><span class="ac" data-full="Asymmetric Digital Subscriber Line" data-desc="DSL with faster downloads than uploads">ADSL</span></div><div><b>Asymmetric</b>: download much faster than upload, which matches how homes use a connection. The usual residential flavour.</div>
+      <div class="k"><span class="ac" data-full="Symmetric Digital Subscriber Line" data-desc="DSL with equal upload and download">SDSL</span></div><div><b>Symmetric</b>: the same speed both ways, which is what a server or a business that publishes needs. Classically capped around 1.5 Mbps.</div>
+      <div class="k"><span class="ac" data-full="Digital Subscriber Line Access Multiplexer" data-desc="the telephone-exchange box that collects many DSL lines onto one fast uplink">DSLAM</span></div><div>The provider's <b>Digital Subscriber Line Access Multiplexer</b> at the exchange end, terminating many DSL lines and aggregating them onto the backbone.</div>
+    </div>
+    <h3>Cable: the shared segment</h3>
+    <p>Cable internet uses the television plant. Your <b>cable modem</b> talks to a <b>CMTS</b> - cable modem
+    termination system - at the provider's end. The important operational difference from DSL is that the
+    local segment is <b>shared</b>: your neighbours are on the same wire, so peak-hour congestion is a real
+    fault mode and a real explanation for "it is slow at night".</p>
+    <h3>Fibre: where it stops decides what you get</h3>
+    <table>
+      <tr><th>Name</th><th>Fibre reaches</th><th>What the customer experiences</th></tr>
+      <tr><td><b><span class="ac" data-full="Fibre To The Node" data-desc="fibre to a street cabinet, copper from there to the house">FTTN</span></b></td><td>A street cabinet</td><td>Copper for the last stretch; speed still depends on distance</td></tr>
+      <tr><td><b><span class="ac" data-full="Fibre To The Building" data-desc="fibre reaches the building; copper covers the last metres inside">FTTB</span></b></td><td>The building's equipment room</td><td>Copper or coax inside the building</td></tr>
+      <tr><td><b><span class="ac" data-full="Fibre To The Home" data-desc="fibre all the way to the living room - the fastest common residential option">FTTH</span> / <span class="ac" data-full="Fibre To The Premises" data-desc="the umbrella term for fibre reaching the customer&#x27;s property">FTTP</span></b></td><td>The living space</td><td>Symmetrical gigabit is ordinary; distance stops mattering</td></tr>
+    </table>
+    <p>At the customer end, fibre terminates on an <b>ONT</b> - optical network terminator - which converts
+    light into something the premises equipment can use. If a fibre customer has no link, the ONT's lights
+    are the first thing to look at.</p>
+    </section><section id="broadband-game" class=""><h2>Drill: put the technology on the right wire</h2><p class="lede">Copper, coax, glass. Three buckets, and the exam asks this as a matching question.</p><div class="game" id="gMedium"><div class="gtitle"><b>Which medium</b></div><p class="ghint">Click an item, then the medium it belongs to.</p><div id="mediumHost"></div></div></section><section id="demarc" class=""><h2>The demarcation point, and the box on the wall</h2><p class="lede">Where the provider's responsibility ends. Getting this wrong is how a support call goes to the wrong company for an hour.</p>
+    <p>The <b>demarcation point</b> is the boundary between the provider's wiring and the building's. On the
+    provider's side, you call them. On your side, it is yours. In a house it is usually the box where the
+    line enters; in an office it is a patch panel or a smart jack, and the label matters because it decides
+    who pays.</p>
+    <table>
+      <tr><th>Box</th><th>What it does</th><th>What it is not</th></tr>
+      <tr><td><b>Modem</b> (or ONT)</td><td>Converts the provider's signal - RF on coax, tones on copper, light on fibre - into <span class="ac" data-full="Ethernet" data-desc="the dominant wired LAN standard: it defines the frame layout and the rules for sharing the wire.">Ethernet</span></td><td>Not a router. It does not make decisions about where traffic goes next.</td></tr>
+      <tr><td><b><span class="ac" data-full="Router" data-desc="a device that forwards packets from one network to another, choosing a next hop from its routing table.">Router</span></b></td><td>Moves traffic between networks, does <span class="ac" data-full="Network Address Translation" data-desc="lets many private hosts share one public address">NAT</span>, hands out <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span>, and is the default gateway</td><td>Not a modem. It has nothing to say to the provider's signal.</td></tr>
+      <tr><td><b>Access point</b></td><td>Bridges wireless clients onto the wired network</td><td>Not a router, though home "routers" contain one.</td></tr>
+      <tr><td><b>Gateway</b> (the home box)</td><td>All three in one case, which is why the words get used interchangeably at home</td><td>In an office they are separate devices, and that is the answer to give.</td></tr>
+    </table>
+    <div class="big60">
+      <b>Why the distinction is worth holding:</b> "the internet is down" splits into three different
+      tickets depending on which box failed. No sync light on the modem is a provider problem at or before
+      the demarc. Sync light on, no address is DHCP. Address, no browsing is <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span>. One box, three owners.
+    </div>
+    <div class="kv">
+      <div class="k">On my network</div><div>The fibre lands on an optical network terminal on the provider's side of the demarc, and my router is the first device I own. That is why "no sync light on the terminal" is the one symptom I do not troubleshoot past — there is nothing on my side of the line to fix.</div>
+    </div>
+    </section><section id="demarc-game" class=""><h2>Drill: the path from the street to the laptop</h2><p class="lede">Four hops. Get the order right and the question of where your responsibility stops answers itself.</p><div class="game" id="gDemarc"><div class="gtitle"><b>Order the path</b></div><p class="ghint">Click two tiles to swap them, then check.</p><div id="demarcHost"></div></div></section><section id="wifi-standards" class=""><h2>Wi-Fi: the 802.11 family, and the names marketing gave it</h2><p class="lede">One standards family, two naming schemes, and a table that turns a spec sheet into an answer.</p>
+    <p>Wi-Fi is the <b>802.11</b> family, maintained by <span class="ac" data-full="Institute of Electrical and Electronics Engineers" data-desc="the body behind Ethernet (802.3) and Wi-Fi (802.11)">IEEE</span>. The amendments are lettered - 802.11b, 802.11g,
+    802.11n, 802.11ac, 802.11ax - and the Wi-Fi Alliance rebranded them with numbers, which is what is
+    printed on the box. Both names appear in job ads and spec sheets.</p>
+    <table>
+      <tr><th>Marketing name</th><th>Standard</th><th>Bands</th><th>What actually changed</th></tr>
+      <tr><td><b>Wi-Fi 3</b></td><td>802.11g</td><td>2.4 GHz</td><td>54 Mbps on the old band; backward compatible with b</td></tr>
+      <tr><td><b>Wi-Fi 4</b></td><td>802.11n</td><td>2.4 and 5 GHz</td><td><span class="ac" data-full="Multiple Input Multiple Output" data-desc="several antennas sending and receiving at once, which is most of what 802.11n added">MIMO</span> - several antennas and streams - and channel bonding</td></tr>
+      <tr><td><b>Wi-Fi 5</b></td><td>802.11ac</td><td>5 GHz only</td><td>Wider bonded channels (80 and 160 MHz), more streams, downlink MU-MIMO</td></tr>
+      <tr><td><b>Wi-Fi 6</b></td><td>802.11ax</td><td>2.4 and 5 GHz</td><td>Efficiency rather than peak speed: OFDMA, uplink MU-MIMO, target wake time for battery devices</td></tr>
+      <tr><td><b>Wi-Fi 6E</b></td><td>802.11ax</td><td>2.4, 5 and <b>6 GHz</b></td><td>The same standard with the 6 GHz band opened: many more channels, far less interference</td></tr>
+    </table>
+    <p class="src">The course's own framing is simpler - "each new version has seen some kind of
+    improvement" - and it is not wrong. The table is what you need when someone asks whether to replace an
+    access point.</p>
+    <div class="kv">
+      <div class="k">The rule that matters in practice</div><div>A client and an access point negotiate the <b>highest standard and widest channel they both support</b>, so an old laptop drags one radio down, not the whole network.</div>
+      <div class="k">Wi-Fi is a shared medium</div><div>Every client on a channel competes for airtime. That is why ten devices on one access point feel worse than the numbers suggest.</div>
+    </div>
+    </section><section id="wifi-standards-game" class=""><h2>Drill: standard to name</h2><p class="lede">The question is always one of these two directions. Learn both.</p><div class="game" id="gWifiStd"><div class="gtitle"><b>Standard or marketing name</b></div><p class="ghint">Click the standard, then its Wi-Fi number (or the other way round).</p><div id="wifiStdHost"></div></div></section><section id="wifi-bands" class=""><h2>Bands, channels, and why 5 GHz is faster but shorter</h2><p class="lede">The single most useful Wi-Fi troubleshooting model: range is a trade against speed, and channels are how you lose the argument with your neighbours.</p>
+    <h3>Two (now three) bands</h3>
+    <table>
+      <tr><th></th><th>2.4 GHz</th><th>5 GHz</th><th>6 GHz (Wi-Fi 6E)</th></tr>
+      <tr><td><b>Range</b></td><td>Best - about 45 m indoors, 90 m outdoors</td><td>About 12 m indoors, 30 m outdoors</td><td>Shortest; roughly 5 GHz behaviour</td></tr>
+      <tr><td><b>Through walls</b></td><td>Best</td><td>Weaker</td><td>Weakest</td></tr>
+      <tr><td><b>Speed</b></td><td>Lower ceiling - up to 600 Mbps in the best case</td><td>Over 2 Gbps in the best case</td><td>Wide channels with the least congestion</td></tr>
+      <tr><td><b>Congestion</b></td><td>Worst: microwaves, Bluetooth, cordless phones, every neighbour</td><td>Better, more channels</td><td>Best - new spectrum, few devices</td></tr>
+    </table>
+    <p>The physical reason is the same one that governs every radio: <b>higher frequency carries more data per
+    second and is absorbed faster by matter</b>. So the practical rule is 2.4 GHz for distance and walls, 5 or
+    6 GHz for throughput in the same room.</p>
+    <h3>Channels: the arithmetic</h3>
+    <div class="big60 r">
+      <b>Correction, and it is a good one to know.</b> Channel 1 on 802.11b is often written as
+      <b>2142 MHz</b>, and that is a transposition: it is <b>2412 MHz</b>. In the 2.4 GHz band the centre
+      frequency is <b>2407 + 5 x channel</b>, so channel 1 = 2412, channel 6 = 2437, channel 11 = 2462 MHz.
+    </div>
+    <div class="kv">
+      <div class="k">Band</div><div>2.4 GHz really means <b>2400-2500 MHz</b>; 5 GHz means roughly 5150-5850 MHz.</div>
+      <div class="k">Channel width</div><div>802.11b/g channels are <b>22 MHz</b> wide and only 5 MHz apart, so adjacent channels <b>overlap</b>. That is the whole reason 1, 6 and 11 are the only three that do not interfere.</div>
+      <div class="k">Why that number matters</div><div>Three non-overlapping channels in 2.4 GHz is why a crowded building needs 5 GHz: there are many more channels, and they are 20 MHz apart.</div>
+      <div class="k">What "channel 1 is 2412 MHz" buys you</div><div>It explains overlap without a diagram: 2412 +/- 11 MHz covers 2401-2423, and channel 2 at 2417 overlaps it entirely.</div>
+    </div>
+    <h3>Interference you can actually fix</h3>
+    <ul>
+      <li><b>Your own neighbours.</b> A site survey shows other networks on your channel. Move to 1, 6 or 11, or to 5 GHz.</li>
+      <li><b>Microwave ovens</b> leak in the 2.4 GHz band. "The Wi-Fi drops when someone heats lunch" is a diagnosis, not a joke.</li>
+      <li><b>Bluetooth and cordless phones</b> share the band. Same fix: change channel or band.</li>
+      <li><b>Thick walls, mirrors, metal, water.</b> Nothing to configure - the answer is another access point, not a faster plan.</li>
+    </ul>
+    <div class="big60 y">
+      <b>The interference that is not about strength.</b> On my own network the fix was not another access point but
+      stopping the radio choosing its own channel. A very wide channel cannot fit on 5 GHz without including
+      frequencies shared with radar, and the radar protection <i>pauses transmission</i> when it hears a sweep —
+      hundreds of milliseconds, with zero packet loss. It looks like a slow server. A fixed channel and a fixed
+      width fixed it permanently.
+    </div>
+    </section><section id="bands-game" class=""><h2>Drill: 2.4 or 5?</h2><p class="lede">Twelve statements, two buckets. This is the fastest way to make the trade-off automatic.</p><div class="game" id="gBands"><div class="gtitle"><b>Band sorter</b></div><p class="ghint">Click a statement, then the band it describes.</p><div id="bandsHost"></div></div></section><section id="wifi-security" class=""><h2>Wireless security: WEP, WPA, WPA2, WPA3</h2><p class="lede">Four generations, three of which exist only to fix the one before. Read this as a history of mistakes, because that is what it is.</p>
+    <table>
+      <tr><th>Standard</th><th>Key / mechanism</th><th>Status and why</th></tr>
+      <tr><td><b><span class="ac" data-full="Wired Equivalent Privacy" data-desc="the broken predecessor to WPA">WEP</span></b></td><td>40-bit key (64-bit with the IV)</td><td><b>Broken.</b> The key can be recovered from captured traffic in minutes. Treat a WEP network as open.</td></tr>
+      <tr><td><b><span class="ac" data-full="Wi-Fi Protected Access" data-desc="the encryption standard for wireless networks">WPA</span></b></td><td>128-bit keys, TKIP</td><td>Obsolete. A stopgap that ran on the same hardware as WEP.</td></tr>
+      <tr><td><b><span class="ac" data-full="Wi-Fi Protected Access 2" data-desc="the long-standing Wi-Fi encryption standard - PSK at home, Enterprise with RADIUS at work">WPA2</span></b></td><td>AES-CCMP, 256-bit key material derived from the passphrase</td><td>The long-standing floor. Still fine for a home or a small office; Personal = one shared passphrase, Enterprise = 802.1X with a <span class="ac" data-full="Remote Authentication Dial-In User Service" data-desc="the central server that decides whether a Wi-Fi or VPN user may in, and logs that they did">RADIUS</span> server.</td></tr>
+      <tr><td><b><span class="ac" data-full="Wi-Fi Protected Access 3" data-desc="current Wi-Fi security: replaces the offline-crackable handshake, adds forward secrecy">WPA3</span></b></td><td>SAE handshake, forward secrecy</td><td>Current. Removes the offline dictionary attack on a captured handshake: guessing the passphrase now needs a live attempt, one at a time.</td></tr>
+    </table>
+    <h3>The two modes, and the sentence that shows you understand them</h3>
+    <div class="kv">
+      <div class="k">WPA2/WPA3-Personal (PSK)</div><div>One passphrase everybody types. Fine for a house. Unmanageable in an organisation, because removing one person means changing everyone's key.</div>
+      <div class="k">WPA2/WPA3-Enterprise</div><div><b>802.1X</b>: each user or device authenticates with its own credentials against a <b>RADIUS</b> server. Revoking one account is one account.</div>
+    </div>
+    <h3>Companions that are not security on their own</h3>
+    <ul>
+      <li><b><span class="ac" data-full="Media Access Control" data-desc="a NIC&#x27;s 48-bit hardware address; only meaningful on the local link">MAC</span> filtering</b> - allow only listed hardware addresses. Defeated in a minute by spoofing a MAC. A speed bump, not a lock.</li>
+      <li><b>Hiding the <span class="ac" data-full="Service Set Identifier" data-desc="the Wi-Fi network name devices see and join">SSID</span></b> - the name is in every frame a client sends anyway. It stops casual browsing, nothing more.</li>
+      <li><b>WPS</b> - the push-button pairing that was meant to make life easy, and became a way in. Turn it off where you can.</li>
+      <li><b>A guest network</b> - genuinely useful: it separates visitors and <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span> devices from your machines. That is segmentation, and segmentation is a real control.</li>
+    </ul>
+    <div class="big60">
+      <b>The interview answer in one line:</b> WEP is broken, WPA is obsolete, WPA2 is the floor, WPA3 is
+      current - and none of them protect you from a bad passphrase or a device that has never been patched.
+    </div>
+    </section><section id="security-game" class=""><h2>Drill: put the standards in order</h2><p class="lede">Weakest to strongest, with the mechanism attached. A common exam question asks which is most secure.</p><div class="game" id="gWifiSec"><div class="gtitle"><b>Order the security generations</b></div><p class="ghint">Click two tiles to swap them, then check.</p><div id="wifiSecHost"></div></div></section><section id="wan" class=""><h2>WANs: joining sites you do not own the wire between</h2><p class="lede">A wide area network is a rented link, and everything about how it behaves comes from that.</p>
+    <p>A <b><span class="ac" data-full="Wide Area Network" data-desc="a network spanning sites, rather than one building">WAN</span></b> makes several sites behave like one network across links you lease rather than cables you
+    own. Each site still has its own <span class="ac" data-full="Local Area Network" data-desc="one local network - office, floor, home">LAN</span>, its own demarcation point, and its own router; the <span class="ac" data-full="Internet Service Provider" data-desc="the company that sells you the connection to the internet">ISP</span> carries
+    traffic between them.</p>
+    <div class="kv">
+      <div class="k">Leased line / MPLS</div><div>The provider gives you a private, guaranteed path between sites. Predictable, expensive, slow to change. <b>MPLS</b> labels packets so the provider can steer them without reading the whole address.</div>
+      <div class="k">SD-WAN</div><div>Software decides per application which link to use - broadband, fibre, even <span class="ac" data-full="Long Term Evolution" data-desc="the 4G cellular standard; what your phone shows when it is not on 5G">LTE</span> - instead of one expensive circuit. Cheaper, and it moves the intelligence into policy.</div>
+      <div class="k">Point-to-point <span class="ac" data-full="Virtual Private Network" data-desc="an encrypted tunnel across an untrusted network">VPN</span></div><div>Two sites joined by an encrypted tunnel over ordinary internet. The modern replacement for a leased line when the traffic is not latency-critical.</div>
+      <div class="k">PPP / PPPoE</div><div><b>PPP</b> is the classic point-to-point data link protocol: authentication, compression, error detection over a serial link. <b>PPPoE</b> wraps PPP inside <span class="ac" data-full="Ethernet" data-desc="the dominant wired LAN standard: it defines the frame layout and the rules for sharing the wire.">Ethernet</span>, which is how a great many <span class="ac" data-full="Digital Subscriber Line" data-desc="broadband over ordinary phone copper">DSL</span> connections still log in.</div>
+    </div>
+    <div class="big60">
+      <b>Where this shows up on a helpdesk:</b> a user at a branch office says the shared drive is slow. The
+      local LAN is fine, the server is fine, and the WAN link is saturated or the latency is high. That is a
+      different ticket from "the network is down", and the fix is traffic shaping or a better circuit - not a
+      new switch.
+    </div>
+    </section><section id="wan-game" class=""><h2>Drill: which WAN technology</h2><p class="lede">Four descriptions, four technologies. The exam asks them as definitions.</p><div class="game" id="gWan"><div class="gtitle"><b><span class="ac" data-full="Wide Area Network" data-desc="a network spanning sites, rather than one building">WAN</span> technology match</b></div><p class="ghint">Click a technology, then what it is.</p><div id="wanHost"></div></div></section><section id="cellular-iot" class=""><h2>Cellular, and the IoT devices you will be asked to support</h2><p class="lede">The two ends of the wireless spectrum: a licensed phone network, and a five-dollar sensor with a default password.</p>
+    <h3>Cellular</h3>
+    <p>Cellular is a licensed radio network organised into <b>cells</b>, each with its own frequencies so
+    neighbouring cells do not drown each other. It is the only access technology that moves with the device,
+    which is why a laptop with a <b><span class="ac" data-full="Wireless Wide Area Network" data-desc="cellular data rather than Wi-Fi - LTE and 5G">WWAN</span></b> card works where no access point exists. The device is identified
+    by a <b><span class="ac" data-full="Subscriber Identity Module" data-desc="the chip that identifies a device to a mobile network; eSIM is the soldered-in version">SIM</span></b> - now often an <b>eSIM</b> soldered in - and the connection is usually <b>metered</b>,
+    which is why the <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span> asks before downloading a large update.</p>
+    <h3>IoT</h3>
+    <p>The Internet of Things is ordinary network clients with unusual constraints: cheap, battery-powered,
+    rarely patched, and often installed by someone who is not an <span class="ac" data-full="Information Technology" data-desc="using computers, networks and software to get work done - and the job of keeping them working">IT</span> person. That combination is the security
+    problem in one sentence.</p>
+    <table>
+      <tr><th>Protocol</th><th>Where it lives</th><th>Why it exists</th></tr>
+      <tr><td><b>ZigBee / Thread</b></td><td>2.4 GHz mesh, low power</td><td>Many small devices, years on a battery, self-forming mesh</td></tr>
+      <tr><td><b>Z-Wave</b></td><td>Sub-GHz mesh</td><td>Less interference from Wi-Fi, longer reach per device</td></tr>
+      <tr><td><b>LoRaWAN</b></td><td>Sub-GHz, long range</td><td>Kilometres at a few hundred bits per second - sensors in a field, not video</td></tr>
+      <tr><td><b><span class="ac" data-full="Near Field Communication" data-desc="centimetre-range radio for taps and pairing: cards, phones, badges">NFC</span> / Bluetooth LE</b></td><td>Centimetres to metres</td><td>Tap-to-pair, wearables, tags</td></tr>
+      <tr><td><b>MQTT / CoAP</b></td><td>Application layer</td><td>Small messages over unreliable links; publish/subscribe instead of request/response</td></tr>
+    </table>
+    <div class="big60">
+      <b>The one piece of advice worth memorising:</b> put <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span> devices on their own network or <span class="ac" data-full="Virtual LAN" data-desc="a logical network carved out of a switch, independent of cabling">VLAN</span>. They
+      cannot be patched reliably, so the control that actually works is stopping them from reaching anything
+      that matters.
+    </div>
+    </section><section id="cheat" class=""><h2>One-page cheat sheet</h2><p class="lede">Everything on this page that an interviewer or an exam could ask for, without the explanation.</p>
+    <table>
+      <tr><th>Thing</th><th>The fact</th></tr>
+      <tr><td>Dial-up</td><td>Modem over <span class="ac" data-full="Plain Old Telephone Service" data-desc="the analogue phone network dial-up modems used">POTS</span>, call held open, 110 bps to 14.4 kbps, line busy while connected</td></tr>
+      <tr><td>Baud</td><td>Signal changes per second - not bits per second</td></tr>
+      <tr><td>Broadband</td><td>Always on, faster than dial-up; the definition is relational</td></tr>
+      <tr><td>T1</td><td>24 x 64 kbps = 1.536 Mbps payload, 1.544 Mbps line</td></tr>
+      <tr><td>T3</td><td>28 T1s = 44 Mbps</td></tr>
+      <tr><td><span class="ac" data-full="Asymmetric Digital Subscriber Line" data-desc="DSL with faster downloads than uploads">ADSL</span> / <span class="ac" data-full="Symmetric Digital Subscriber Line" data-desc="DSL with equal upload and download">SDSL</span></td><td>Asymmetric (fast down) / symmetric (same both ways)</td></tr>
+      <tr><td><span class="ac" data-full="Digital Subscriber Line Access Multiplexer" data-desc="the telephone-exchange box that collects many DSL lines onto one fast uplink">DSLAM</span></td><td>Provider-side <span class="ac" data-full="Digital Subscriber Line" data-desc="broadband over ordinary phone copper">DSL</span> aggregation equipment</td></tr>
+      <tr><td>CMTS</td><td>Provider-side cable modem termination system; the segment is shared</td></tr>
+      <tr><td>ONT</td><td>Customer-side fibre termination; converts light to copper signalling</td></tr>
+      <tr><td><span class="ac" data-full="Fibre To The Node" data-desc="fibre to a street cabinet, copper from there to the house">FTTN</span> / <span class="ac" data-full="Fibre To The Building" data-desc="fibre reaches the building; copper covers the last metres inside">FTTB</span> / <span class="ac" data-full="Fibre To The Home" data-desc="fibre all the way to the living room - the fastest common residential option">FTTH</span></td><td>Fibre to the node / building / home - where the glass stops</td></tr>
+      <tr><td>Demarcation point</td><td>Where the provider's responsibility ends; on your side it is your problem</td></tr>
+      <tr><td>Modem vs router</td><td>Converts the signal vs moves traffic between networks and is the gateway</td></tr>
+      <tr><td>802.11n / ac / ax</td><td>Wi-Fi 4 / 5 / 6; 6E adds the 6 GHz band</td></tr>
+      <tr><td>2.4 vs 5 GHz</td><td>Further and through walls vs faster and shorter; 2.4 has three non-overlapping channels (1, 6, 11)</td></tr>
+      <tr><td>Channel 1</td><td>2412 MHz; centre = 2407 + 5 x channel; channels are 22 MHz wide, 5 MHz apart</td></tr>
+      <tr><td><span class="ac" data-full="Wired Equivalent Privacy" data-desc="the broken predecessor to WPA">WEP</span> / <span class="ac" data-full="Wi-Fi Protected Access" data-desc="the encryption standard for wireless networks">WPA</span> / <span class="ac" data-full="Wi-Fi Protected Access 2" data-desc="the long-standing Wi-Fi encryption standard - PSK at home, Enterprise with RADIUS at work">WPA2</span> / <span class="ac" data-full="Wi-Fi Protected Access 3" data-desc="current Wi-Fi security: replaces the offline-crackable handshake, adds forward secrecy">WPA3</span></td><td>40-bit broken / 128-bit obsolete / AES-CCMP the floor / SAE current</td></tr>
+      <tr><td>Personal vs Enterprise</td><td>One shared passphrase vs 802.1X against <span class="ac" data-full="Remote Authentication Dial-In User Service" data-desc="the central server that decides whether a Wi-Fi or VPN user may in, and logs that they did">RADIUS</span>, one credential per user</td></tr>
+      <tr><td><span class="ac" data-full="Media Access Control" data-desc="a NIC&#x27;s 48-bit hardware address; only meaningful on the local link">MAC</span> filtering</td><td>Spoofable; a speed bump, not a control</td></tr>
+      <tr><td><span class="ac" data-full="Wide Area Network" data-desc="a network spanning sites, rather than one building">WAN</span> / SD-WAN</td><td>Rented links between sites / software choosing the link per application</td></tr>
+      <tr><td>PPPoE</td><td>PPP carried inside <span class="ac" data-full="Ethernet" data-desc="the dominant wired LAN standard: it defines the frame layout and the rules for sharing the wire.">Ethernet</span>; how most DSL connections authenticate</td></tr>
+    </table>
+    </section><section id="blitz" class=""><h2>Drill: the 75-second recall</h2><p class="lede">Access technologies, the arithmetic, and the Wi-Fi facts. Pure memorisation, so make it a race.</p><div class="game" id="gBlitz"><div class="gtitle"><b>Last mile blitz</b></div><p class="ghint">Pick the right answer before the clock runs out. Wrong answers cost time, not points.</p><div id="blitzHost"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 83 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 83 cards</b></div><p class="ghint">One question per card: <b>66</b> ask you to define a term, <b>17</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 5 quiz — 25 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 2, Module 5 — Connecting to the Internet.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by <b>pi-agent</b> driving <b>DeepSeek-V4.1-Flash-1017</b>
+  (Unsloth <code>UD-Q3_K_XL</code>) on the author's own machine, under his direction and review. No Claude,
+  OpenAI or other hosted model wrote any of it, and no page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c2m5 ---- */
+
+/* ---- access technology to medium ---- */
+matchGame('#accessHost',[
+  {t:'Dial-up',m:'the ordinary phone line, as audio'},
+  {t:'DSL',m:'the phone copper pair, at frequencies voice does not use'},
+  {t:'Cable',m:'coaxial television plant'},
+  {t:'Fibre',m:'glass, carrying light'},
+  {t:'Cellular',m:'licensed radio spectrum in cells'},
+  {t:'Satellite',m:'radio to a satellite in orbit'}]);
+
+/* ---- which medium carries which piece of equipment ---- */
+sortGame('#mediumHost',
+  [{id:'cu',name:'Copper / phone'},{id:'cx',name:'Coax'},{id:'fi',name:'Fibre'}],
+  [{t:'DSLAM',b:'cu'},
+   {t:'ADSL over an existing phone pair',b:'cu'},
+   {t:'T1 on two pairs',b:'cu'},
+   {t:'CMTS',b:'cx'},
+   {t:'Cable modem',b:'cx'},
+   {t:'The shared neighbourhood segment',b:'cx'},
+   {t:'ONT',b:'fi'},
+   {t:'FTTH drop cable',b:'fi'},
+   {t:'Long-haul links between cities',b:'fi'}]);
+
+/* ---- the path from the street to the laptop ---- */
+orderGame('#demarcHost','Put the path in order, from the provider inward.',[
+  'The provider\'s cabling arrives, and the demarcation point marks where its responsibility ends',
+  'The modem (or ONT) converts the provider\'s signal into Ethernet',
+  'The router becomes the default gateway, runs DHCP and NAT, and routes between networks',
+  'The access point bridges wireless clients onto the wired network'
+],'demarc');
+
+/* ---- 802.11 standard <-> marketing name ---- */
+matchGame('#wifiStdHost',[
+  {t:'802.11n',m:'Wi-Fi 4'},
+  {t:'802.11ac',m:'Wi-Fi 5'},
+  {t:'802.11ax',m:'Wi-Fi 6'},
+  {t:'802.11ax + 6 GHz',m:'Wi-Fi 6E'},
+  {t:'Wi-Fi 5',m:'5 GHz only, 80 and 160 MHz channels'},
+  {t:'Wi-Fi 6',m:'OFDMA and uplink MU-MIMO - efficiency, not peak speed'}]);
+
+/* ---- 2.4 vs 5 GHz ---- */
+sortGame('#bandsHost',
+  [{id:'lo',name:'2.4 GHz'},{id:'hi',name:'5 GHz'}],
+  [{t:'Best range and wall penetration',b:'lo'},
+   {t:'Three non-overlapping channels: 1, 6, 11',b:'lo'},
+   {t:'Microwave ovens and Bluetooth interfere here',b:'lo'},
+   {t:'600 Mbps is the realistic ceiling',b:'lo'},
+   {t:'Channel 1 is 2412 MHz',b:'lo'},
+   {t:'More channels, more throughput',b:'hi'},
+   {t:'Shorter range - about 12 m indoors',b:'hi'},
+   {t:'80 and 160 MHz bonded channels',b:'hi'},
+   {t:'Less congested, but penetrates walls badly',b:'hi'},
+   {t:'802.11ac works here and nowhere else',b:'hi'}]);
+
+/* ---- wireless security, weakest to strongest ---- */
+orderGame('#wifiSecHost','Put the wireless security standards in order, weakest first.',[
+  'WEP - 40-bit key, recoverable from captured traffic in minutes',
+  'WPA - 128-bit keys and TKIP, a stopgap on the same hardware',
+  'WPA2 - AES-CCMP, the long-standing floor',
+  'WPA3 - SAE, forward secrecy, no offline dictionary attack'
+],'wifisec');
+
+/* ---- WAN technologies ---- */
+matchGame('#wanHost',[
+  {t:'Leased line / MPLS',m:'a private guaranteed path between sites, expensive and slow to change'},
+  {t:'SD-WAN',m:'software picks the link per application, across cheap circuits'},
+  {t:'Point-to-point VPN',m:'an encrypted tunnel between two sites over ordinary internet'},
+  {t:'PPPoE',m:'PPP carried inside Ethernet, used to log in to DSL'},
+  {t:'PPP',m:'authentication, compression and error detection on a point-to-point link'}]);
+
+/* ---- the 75-second recall blitz ---- */
+blitz('#blitzHost',[
+  {q:'What does a modem convert?',o:['The provider\'s signal to Ethernet','Ethernet to Wi-Fi','IP addresses to MAC addresses','DNS names to addresses'],a:'The provider\'s signal to Ethernet'},
+  {q:'Baud measures what?',o:['Signal changes per second','Bits per second','Bytes per second','Packets per second'],a:'Signal changes per second'},
+  {q:'A T1 line carries how much?',o:['1.544 Mbps','64 kbps','44 Mbps','10 Mbps'],a:'1.544 Mbps'},
+  {q:'How many T1s make a T3?',o:['28','24','12','44'],a:'28'},
+  {q:'ADSL is asymmetric. What does that mean?',o:['Download is faster than upload','Upload is faster than download','Both directions are equal','It works on coax'],a:'Download is faster than upload'},
+  {q:'What terminates fibre at the customer premises?',o:['ONT','CMTS','DSLAM','ONT is the provider\'s'],a:'ONT'},
+  {q:'FTTH means what?',o:['Fibre to the home','Fibre to the hub','Fast transfer to host','Fibre to the handoff'],a:'Fibre to the home'},
+  {q:'What is the demarcation point?',o:['Where the provider\'s responsibility ends','Where Wi-Fi starts','The DNS server','The first router'],a:'Where the provider\'s responsibility ends'},
+  {q:'802.11ax is sold as what?',o:['Wi-Fi 6','Wi-Fi 5','Wi-Fi 4','Wi-Fi 6E'],a:'Wi-Fi 6'},
+  {q:'Which band has three non-overlapping channels in 2.4 GHz?',o:['1, 6 and 11','1, 2 and 3','2, 4 and 6','1, 5 and 9'],a:'1, 6 and 11'},
+  {q:'Channel 1 in the 2.4 GHz band is centred on what?',o:['2412 MHz','2142 MHz','2400 MHz','2437 MHz'],a:'2412 MHz'},
+  {q:'Which is the weakest wireless security?',o:['WEP','WPA','WPA2','WPA3'],a:'WEP'},
+  {q:'WPA2-Enterprise authenticates with what?',o:['802.1X and a RADIUS server','One shared passphrase','MAC filtering','A hidden SSID'],a:'802.1X and a RADIUS server'},
+  {q:'MAC filtering is best described as…',o:['A speed bump - spoofable','Strong encryption','A firewall','Two-factor authentication'],a:'A speed bump - spoofable'},
+  {q:'PPPoE is what?',o:['PPP inside an Ethernet frame','A VPN protocol','A Wi-Fi standard','A cable modem standard'],a:'PPP inside an Ethernet frame'},
+  {q:'Which is the right fix for an IoT device you cannot patch?',o:['Put it on its own network or VLAN','Give it a static IP','Hide the SSID','Enable WPS'],a:'Put it on its own network or VLAN'}
+],75,'The last mile, from memory. Seventy-five seconds - do it twice.');
+
+flashcards('#cardHost', [{"t": "Ad-Hoc network", "d": "devices talking directly to each other with no access point or infrastructure in between. Simple to set up, awkward to secure, and it scales badly.", "mod": "m5", "cue": "define", "q": "Ad-Hoc network"}, {"t": "ADSL", "d": "DSL where the download speed is deliberately much higher than the upload, matching how most households actually use a connection.", "mod": "m5", "cue": "expand", "q": "What does ADSL stand for?", "a": "Asymmetric Digital Subscriber Line"}, {"t": "Baud rate", "d": "how many signal changes per second a line can carry. Not the same as bits per second, though the two are often conflated; each change can encode more than one bit.", "mod": "m5", "cue": "define", "q": "Baud rate"}, {"t": "Bluetooth", "d": "a short-range radio standard for pairing personal devices: headphones, keyboards, phones in a car. Low power, low range, its own little piconet.", "mod": "m5", "cue": "define", "q": "Bluetooth"}, {"t": "Broadband", "d": "any always-on connection faster than dial-up. The definition is relational rather than technical, which is why the word keeps meaning more over time.", "mod": "m5", "cue": "define", "q": "Broadband"}, {"t": "Cable modem termination system", "d": "the equipment at the cable provider's end that speaks to all the cable modems in a neighbourhood and connects them to the provider's network.", "mod": "m5", "cue": "define", "q": "Cable modem termination system"}, {"t": "Cable modem", "d": "the device at the customer end that modulates data onto the coaxial cable TV plant and back. Shares bandwidth with neighbours on the same segment.", "mod": "m5", "cue": "define", "q": "Cable modem"}, {"t": "Channels", "d": "the subdivisions of a wireless frequency band that devices transmit on. On 2.4 GHz only a few do not overlap, which is why crowded Wi-Fi gets slow.", "mod": "m5", "cue": "define", "q": "Channels"}, {"t": "Demarcate", "d": "to mark the boundary between the provider's responsibility and the customer's.", "mod": "m5", "cue": "define", "q": "Demarcate"}, {"t": "Demarcation point", "d": "that boundary in physical terms: the box where the provider's cabling ends and the building's own wiring begins. Knowing where it is tells you who to call.", "mod": "m5", "cue": "define", "q": "Demarcation point"}, {"t": "Dial-up", "d": "the original consumer internet: a modem dialling a phone number and squealing down a voice line, occupying the line while connected. Slow, metered by the minute, and gone.", "mod": "m5", "cue": "define", "q": "Dial-up"}, {"t": "DSL", "d": "Data carried over ordinary telephone copper at frequencies the voice service does not use, so phone and internet share one pair.", "mod": "m5", "cue": "expand", "q": "What does DSL stand for?", "a": "Digital Subscriber Line"}, {"t": "DSLAM", "d": "The exchange-side equipment that terminates many customer DSL lines and aggregates them onto the provider's backbone.", "mod": "m5", "cue": "expand", "q": "What does DSLAM stand for?", "a": "Digital Subscriber Line Access Multiplexer"}, {"t": "Duplex communication", "d": "whether a link can carry traffic in one direction or both, and whether both at once. See simplex, half and full duplex.", "mod": "m5", "cue": "define", "q": "Duplex communication"}, {"t": "Frequency band", "d": "a range of radio frequencies treated as one channel or allocation. Wi-Fi's 2.4 GHz, 5 GHz and 6 GHz bands differ in range, congestion and penetration.", "mod": "m5", "cue": "define", "q": "Frequency band"}, {"t": "FTTB", "d": "Fibre run to the building's equipment room, with the last stretch to each unit over copper or coax.", "mod": "m5", "cue": "expand", "q": "What does FTTB stand for?", "a": "Fibre To The Building"}, {"t": "FTTH", "d": "Fibre all the way into the living space. The best of the FTTx family, and the one that makes symmetrical gigabit ordinary.", "mod": "m5", "cue": "expand", "q": "What does FTTH stand for?", "a": "Fibre To The Home"}, {"t": "FTTN", "d": "Fibre to a street cabinet, then existing copper to the premises. Cheaper to deploy than FTTH and slower as a result.", "mod": "m5", "cue": "expand", "q": "What does FTTN stand for?", "a": "Fibre To The Node"}, {"t": "FTTP", "d": "Fibre to the customer's property, the general term covering FTTH and FTTB.", "mod": "m5", "cue": "expand", "q": "What does FTTP stand for?", "a": "Fibre To The Premises"}, {"t": "FTTX", "d": "the umbrella term for all the fibre-to-the-something topologies; the X is wherever the fibre stops.", "mod": "m5", "cue": "expand", "q": "What does FTTX stand for?", "a": "Fibre To The X"}, {"t": "Full duplex", "d": "transmitting and receiving at the same time. Standard on switched Ethernet, and the reason a modern link has no collisions to detect.", "mod": "m5", "cue": "define", "q": "Full duplex"}, {"t": "HDSL", "d": "High-bit-rate DSL: an early symmetrical DSL variant used mainly for business links and repeater spans, largely superseded by newer DSL flavours.", "mod": "m5", "cue": "expand", "q": "What does HDSL stand for?", "a": "High-bit-rate Digital Subscriber Line"}, {"t": "ISP", "d": "the company that sells you access to the internet and connects your traffic to the rest of it.", "mod": "m5", "cue": "expand", "q": "What does ISP stand for?", "a": "Internet Service Provider"}, {"t": "Line coding", "d": "how bits are turned into electrical or optical signal levels on a link — the vocabulary the two ends agree to speak.", "mod": "m5", "cue": "define", "q": "Line coding"}, {"t": "MAC filtering", "d": "allowing only listed hardware addresses on a wireless network. Trivially defeated by spoofing a MAC, so it is a speed bump rather than security.", "mod": "m5", "cue": "define", "q": "MAC filtering", "x": "MAC = Media Access Control"}, {"t": "Mesh networks", "d": "several access points cooperating so devices roam between them as one network, with traffic finding a path back through the mesh instead of needing a cable to each node.", "mod": "m5", "cue": "define", "q": "Mesh networks"}, {"t": "Metered connection", "d": "a link where usage is counted against a cap or billed by volume, which is why Windows and phones ask before downloading large updates.", "mod": "m5", "cue": "define", "q": "Metered connection"}, {"t": "Modulation", "d": "encoding digital data into an analogue carrier by varying its amplitude, frequency or phase. Every radio and every DSL line does this.", "mod": "m5", "cue": "define", "q": "Modulation"}, {"t": "Non-metered connection", "d": "a link with no usage cap or volume billing, where downloading a big update costs nothing extra.", "mod": "m5", "cue": "define", "q": "Non-metered connection"}, {"t": "Optical Network Terminator", "d": "the device on the customer's side that terminates the fibre and converts it to something the premises can use.", "mod": "m5", "cue": "define", "q": "Optical Network Terminator"}, {"t": "Pairing", "d": "the one-time exchange that lets two Bluetooth devices trust each other, after which they can reconnect without repeating it.", "mod": "m5", "cue": "define", "q": "Pairing"}, {"t": "Point-To-Point VPN", "d": "a tunnel between two specific endpoints, such as two offices or a laptop and a head office, rather than a general remote-access pool.", "mod": "m5", "cue": "define", "q": "Point-To-Point VPN", "x": "VPN = Virtual Private Network"}, {"t": "Short-range wireless network", "d": "a personal-area network over a few metres: Bluetooth, NFC, infrared. For peripherals, not for building coverage.", "mod": "m5", "cue": "define", "q": "Short-range wireless network"}, {"t": "Simplex communication", "d": "one direction only, permanently: a keyboard to a computer, a broadcaster to listeners. No reply path at all.", "mod": "m5", "cue": "define", "q": "Simplex communication"}, {"t": "SDSL", "d": "DSL with equal upload and download speeds, needed by anything that publishes rather than consumes — servers, video calls, big uploads.", "mod": "m5", "cue": "expand", "q": "What does SDSL stand for?", "a": "Symmetric Digital Subscriber Line"}, {"t": "T-Carrier technologies", "d": "the telephone-company digital hierarchy (T1, T3) for carrying many voice channels as one digital stream; still behind a lot of business circuits and still on the exam.", "mod": "m5", "cue": "define", "q": "T-Carrier technologies"}, {"t": "VLAN", "d": "splitting one physical switch into several logical networks, so departments can be separated without buying separate hardware. Broadcasts stay inside their VLAN.", "mod": "m5", "cue": "expand", "q": "What does VLAN stand for?", "a": "Virtual LAN"}, {"t": "VLAN header", "d": "the extra tag added to a frame to say which VLAN it belongs to. Without it, a switch port cannot tell the logical networks apart.", "mod": "m5", "cue": "define", "q": "VLAN header", "x": "VLAN = Virtual LAN"}, {"t": "Wide area network", "d": "a network spanning sites that are not in one place, built from links you rent or buy rather than cables you own.", "mod": "m5", "cue": "define", "q": "Wide area network"}, {"t": "WPA", "d": "the encryption family that replaced WEP. WPA2 is the long-standing default; WPA3 is current and fixes weaknesses in the handshake.", "mod": "m5", "cue": "expand", "q": "What does WPA stand for?", "a": "Wi-Fi Protected Access"}, {"t": "Wired Equivalence Privacy (WEP)", "d": "the original Wi-Fi encryption. Broken for years — its keys can be recovered from captured traffic in minutes — so treat any WEP network as open.", "mod": "m5", "cue": "define", "q": "WEP", "x": "WEP = Wired Equivalent Privacy"}, {"t": "Wireless access point", "d": "the device that bridges wireless clients onto a wired network, beacons the network name, and authenticates and encrypts the radio link.", "mod": "m5", "cue": "define", "q": "Wireless access point"}, {"t": "Wireless LANS (WLANS)", "d": "a LAN whose last hop is radio instead of cable, defined by the 802.11 family of standards.", "mod": "m5", "cue": "define", "q": "WLANS", "x": "WLANS = Wireless LANS"}, {"t": "Wireless networking", "d": "moving data over radio instead of conductors, which buys mobility and costs you interference, shared medium and a much easier job for eavesdroppers.", "mod": "m5", "cue": "define", "q": "Wireless networking"}, {"t": "Half-duplex", "d": "transmitting or receiving, but not both at once. Hubs and older wireless forced it, which is why collisions and contention existed.", "mod": "m5", "cue": "define", "q": "Half-duplex"}, {"t": "Service Set Identifier (SSID)", "d": "the name a wireless network advertises. It identifies the network to humans, not to anything else - hiding it stops neither a scanner nor a client.", "mod": "m5", "cue": "define", "q": "SSID", "x": "SSID = Service Set Identifier"}, {"t": "Basic Service Set Identifier (BSSID)", "d": "the MAC address of one access point's radio, which is what a client actually associates with. One SSID can cover many BSSIDs, and roaming is a client moving between them.", "mod": "m5", "cue": "define", "q": "BSSID", "x": "BSSID = Basic Service Set Identifier"}, {"t": "Basic Service Set (BSS)", "d": "one access point and the clients associated with it - the fundamental wireless cell.", "mod": "m5", "cue": "define", "q": "BSS", "x": "BSS = Basic Service Set"}, {"t": "Extended Service Set (ESS)", "d": "several access points sharing one SSID and a distribution system, so a client can roam between them. What people mean by 'the Wi-Fi' in an office.", "mod": "m5", "cue": "define", "q": "ESS", "x": "ESS = Extended Service Set"}, {"t": "Wi-Fi Protected Access 2 with Pre-Shared Key (WPA2)", "d": "the home Wi-Fi security mode: one passphrase everyone types, turned into per-session keys. Fine for a house, unmanageable for an organisation, because removing one person means changing everyone's.", "mod": "m5", "cue": "define", "q": "WPA2", "x": "WPA2 = Wi-Fi Protected Access 2"}, {"t": "Multiple Input Multiple Output (MIMO)", "d": "using several antennas at both ends to send parallel streams. The mechanism behind most of the speed difference between an old access point and a new one.", "mod": "m5", "cue": "define", "q": "MIMO", "x": "MIMO = Multiple Input Multiple Output"}, {"t": "Near Field Communication (NFC)", "d": "very short-range radio for taps and pairing: cards, phones, badges. The range is centimetres, which is as much the security property as the limitation.", "mod": "m5", "cue": "define", "q": "NFC", "x": "NFC = Near Field Communication"}, {"t": "Wireless Wide Area Network (WWAN)", "d": "wide-area connectivity over cellular rather than Wi-Fi: LTE and 5G. The fallback that lets a laptop work where no access point exists.", "mod": "m5", "cue": "define", "q": "WWAN", "x": "WWAN = Wireless Wide Area Network"}, {"t": "Subscriber Identity Module (SIM)", "d": "the chip identifying a device to a mobile network. eSIM is the same idea soldered in, which changes how a device is provisioned.", "mod": "m5", "cue": "define", "q": "SIM", "x": "SIM = Subscriber Identity Module"}, {"t": "Carrier-Sense Multiple Access with Collision Avoidance (CSMA/CA)", "d": "the wireless access method: listen, wait a random backoff, then ask to send. Wireless cannot detect collisions the way wired Ethernet does, so it avoids them instead.", "mod": "m5", "cue": "define", "q": "CSMA/CA", "x": "CSMA/CA = Carrier-Sense Multiple Access with Collision Avoidance"}, {"t": "Plain Old Telephone Service (POTS)", "d": "the analogue phone line, and the medium dial-up and DSL were built on. Still the reason a fax or an alarm panel needs a line nobody wants to pay for.", "mod": "m5", "cue": "define", "q": "POTS", "x": "POTS = Plain Old Telephone Service"}, {"t": "Network Attached Storage (NAS)", "d": "a box on the network that serves files over SMB or NFS. Storage without a server operating system, which makes it the usual answer for a small office and the usual single point of failure.", "mod": "m5", "cue": "define", "q": "NAS", "x": "NAS = Network Attached Storage"}, {"t": "802.11a", "d": "an early 5 GHz standard, fast for its time and short-ranged, incompatible with the 2.4 GHz gear of the era.", "mod": "m5", "cue": "define", "q": "802.11a", "src": "aplus"}, {"t": "802.11b", "d": "the original mass-market Wi-Fi: 2.4 GHz, slow, and famous for interfering with everything else in that band.", "mod": "m5", "cue": "define", "q": "802.11b", "src": "aplus"}, {"t": "802.11g", "d": "2.4 GHz at 802.11a speeds, which made it the standard for years and made the 2.4 GHz band crowded.", "mod": "m5", "cue": "define", "q": "802.11g", "src": "aplus"}, {"t": "802.11n", "d": "introduced multiple antennas and channel bonding (MIMO), usable on both bands, and the first standard fast enough to replace wire for most people.", "mod": "m5", "cue": "define", "q": "802.11n", "src": "aplus"}, {"t": "802.11ac", "d": "5 GHz only, wider channels, faster still; the standard behind most \"gigabit\" home Wi-Fi.", "mod": "m5", "cue": "define", "q": "802.11ac", "src": "aplus"}, {"t": "802.11ax", "d": "the standard marketed as Wi-Fi 6, built to serve many clients at once efficiently rather than to raise the peak rate; Wi-Fi 6E adds the 6 GHz band.", "mod": "m5", "cue": "define", "q": "802.11ax", "src": "aplus"}, {"t": "2.4 GHz band", "d": "long range, better wall penetration, and only three non-overlapping channels, so it is crowded by neighbours, microwaves and Bluetooth.", "mod": "m5", "cue": "define", "q": "2.4 GHz band", "src": "aplus"}, {"t": "5 GHz band", "d": "shorter range, more channels, far less interference; the band to prefer when signal strength allows.", "mod": "m5", "cue": "define", "q": "5 GHz band", "src": "aplus"}, {"t": "6 GHz band", "d": "the newest Wi-Fi space: clean, wide channels, short range, and only usable by 6E hardware.", "mod": "m5", "cue": "define", "q": "6 GHz band", "src": "aplus"}, {"t": "Channel width", "d": "how much spectrum one transmission occupies; wider is faster and collides with more neighbours, which is why 2.4 GHz should stay narrow.", "mod": "m5", "cue": "define", "q": "Channel width", "src": "aplus"}, {"t": "Pre-shared key", "d": "Wi-Fi security where everyone uses the same passphrase; simple, and it means one leaked password rekeys nothing and compromises everyone.", "mod": "m5", "cue": "define", "q": "Pre-shared key", "src": "aplus"}, {"t": "WPA2-Enterprise", "d": "Wi-Fi security where each user authenticates individually against a RADIUS server, so access can be revoked per person and per device.", "mod": "m5", "cue": "define", "q": "WPA2-Enterprise", "x": "WPA2 = Wi-Fi Protected Access 2", "src": "aplus"}, {"t": "WPA3", "d": "current Wi-Fi security: replaces the offline-crackable handshake, adds forward secrecy, and improves open-network encryption.", "mod": "m5", "cue": "expand", "q": "What does WPA3 stand for?", "a": "Wi-Fi Protected Access 3", "src": "aplus"}, {"t": "Service set identifier", "d": "the Wi-Fi network name devices see and join.", "mod": "m5", "cue": "define", "q": "Service set identifier", "src": "aplus"}, {"t": "Basic service set identifier", "d": "the MAC address of a specific access point's radio, the actual identity behind a network name.", "mod": "m5", "cue": "define", "q": "Basic service set identifier", "src": "aplus"}, {"t": "Hidden network", "d": "a network that stops broadcasting its name; clients must be told it exists. Obscurity, not security — the name is still visible to anyone listening.", "mod": "m5", "cue": "define", "q": "Hidden network", "src": "aplus"}, {"t": "Omnidirectional antenna", "d": "radiates in all directions on the horizontal plane; right for covering a room from the middle.", "mod": "m5", "cue": "define", "q": "Omnidirectional antenna", "src": "aplus"}, {"t": "Directional antenna", "d": "concentrates signal in one direction for more range or a point-to-point link; useless behind it.", "mod": "m5", "cue": "define", "q": "Directional antenna", "src": "aplus"}, {"t": "GSM and CDMA", "d": "the two rival second-generation cellular technologies; GSM used SIM cards and became the global standard, CDMA was common in North America.", "mod": "m5", "cue": "define", "q": "GSM and CDMA", "src": "aplus"}, {"t": "LTE", "d": "the fourth-generation cellular standard proper, all-IP and much faster than 3G; what \"4G\" mostly means in practice.", "mod": "m5", "cue": "expand", "q": "What does LTE stand for?", "a": "Long Term Evolution", "src": "aplus"}, {"t": "5G", "d": "the current cellular generation: higher throughput, far lower latency, and much denser deployment of small cells.", "mod": "m5", "cue": "expand", "q": "What does 5G stand for?", "a": "Fifth Generation", "src": "aplus"}, {"t": "Satellite internet", "d": "connectivity anywhere with a view of the sky, at the cost of latency — geostationary links are unusable for real-time work, low-earth-orbit constellations much less so.", "mod": "m5", "cue": "define", "q": "Satellite internet", "src": "aplus"}, {"t": "Tethering", "d": "sharing a phone's cellular connection with another device, over USB, Bluetooth or Wi-Fi.", "mod": "m5", "cue": "define", "q": "Tethering", "src": "aplus"}, {"t": "Mobile hotspot", "d": "a phone or dedicated device broadcasting a cellular connection as Wi-Fi for nearby devices.", "mod": "m5", "cue": "define", "q": "Mobile hotspot", "src": "aplus"}, {"t": "Near-field communication", "d": "very short range radio for tapping: payments, transit cards, badges. Range measured in centimetres is the security feature.", "mod": "m5", "cue": "define", "q": "Near-field communication", "src": "aplus"}, {"t": "RFID", "d": "radio tags read at a distance for inventory and access; passive tags need no battery, which is why they are everywhere and why they can be read without consent.", "mod": "m5", "cue": "expand", "q": "What does RFID stand for?", "a": "Radio Frequency Identification", "src": "aplus"}]);
+
+quiz('#quizHost', [{"k": "c2m5q1", "lo": "LO1", "q": "What actually separates broadband from dial-up?", "o": ["broadband is encrypted", "dial-up establishes a call and holds the line; broadband is always on", "dial-up is wireless", "broadband always uses fibre"], "a": 1, "why": "The original meaning is exactly this: an always-on link rather than a call you place. Speed is a consequence, not the definition."}, {"k": "c2m5q2", "lo": "LO1", "q": "A customer's download speed collapses every evening and recovers by morning. Which access type explains it?", "o": ["DSL, because distance from the exchange changes", "cable, because the neighbourhood shares the segment", "fibre, because light degrades", "satellite, because of the orbit"], "a": 1, "why": "Cable is a shared medium: your neighbours are on the same wire, so peak-hour contention is a real fault mode. DSL is distance-limited, not time-limited."}, {"k": "c2m5q3", "lo": "LO1", "q": "Which technology keeps working when the phone line is in use, and why?", "o": ["dial-up, because it retries", "DSL, because it runs at frequencies the voice service does not use", "dial-up, because it has two channels", "neither - the line is exclusive"], "a": 1, "why": "That frequency split is what made DSL an upgrade rather than a replacement, and it is why the phone kept working after dial-up stopped being normal."}, {"k": "c2m5q4", "lo": "LO2", "q": "What does a modem actually do?", "o": ["routes packets between networks", "converts the provider's signal into Ethernet, and back", "hands out IP addresses", "resolves names to addresses"], "a": 1, "why": "Modulator-demodulator: it translates between the carrier's signalling and Ethernet. Routing, DHCP and DNS all belong to other boxes - often the same box at home, which is the confusion."}, {"k": "c2m5q5", "lo": "LO2", "q": "A fibre customer has no internet, and the ONT shows no lights. Where does the ticket go?", "o": ["the customer's router", "the provider, at or before the demarcation point", "the DNS resolver", "the access point"], "a": 1, "why": "No light at the ONT means no signal arriving, which is on the provider's side of the demarc. Nothing inside the building can fix it."}, {"k": "c2m5q6", "lo": "LO2", "q": "Where is the demarcation point in a typical office?", "o": ["the first switch", "the patch panel or smart jack where the provider's wiring ends", "the wireless access point", "the firewall"], "a": 1, "why": "It is the ownership boundary, not a device you configure. Knowing where it is decides who you call and who pays."}, {"k": "c2m5q7", "lo": "LO2", "q": "What is a DSLAM?", "o": ["the provider-side equipment that terminates many DSL lines", "the customer's modem", "a Wi-Fi controller", "a cable TV amplifier"], "a": 0, "why": "Digital Subscriber Line Access Multiplexer, at the exchange or cabinet. In FTTN it is the box the copper runs back to."}, {"k": "c2m5q8", "lo": "LO3", "q": "802.11ax is sold under which name?", "o": ["Wi-Fi 4", "Wi-Fi 5", "Wi-Fi 6", "Wi-Fi 7"], "a": 2, "why": "ax is Wi-Fi 6. The 6E variant is the same standard with the 6 GHz band added."}, {"k": "c2m5q9", "lo": "LO3", "q": "What does Wi-Fi 6E add over Wi-Fi 6?", "o": ["a faster CPU in the access point", "the 6 GHz band, with many more channels", "a new encryption standard", "a longer range"], "a": 1, "why": "Same standard, new spectrum. That is why 6E is the biggest practical jump for a crowded building and no help at all if your clients do not support it."}, {"k": "c2m5q10", "lo": "LO3", "q": "Which standard first brought MIMO and channel bonding to Wi-Fi?", "o": ["802.11g", "802.11n", "802.11ac", "802.11b"], "a": 1, "why": "802.11n, Wi-Fi 4, on both bands. Everything after it is an improvement on the same two ideas."}, {"k": "c2m5q11", "lo": "LO3", "q": "A laptop with an 802.11n radio joins a Wi-Fi 6 network. What happens?", "o": ["it cannot join", "it joins at 802.11n rates, and only its own traffic is affected", "the whole network drops to 802.11n", "the access point refuses it"], "a": 1, "why": "Each client negotiates the best standard it supports. The cost is shared airtime, not a network-wide downgrade."}, {"k": "c2m5q12", "lo": "LO4", "q": "Why are channels 1, 6 and 11 the ones people recommend on 2.4 GHz?", "o": ["they are the fastest", "they are the only three that do not overlap at 22 MHz wide and 5 MHz apart", "they are reserved by the FCC", "they are the only legal ones"], "a": 1, "why": "Five MHz spacing with 22 MHz channels means adjacent channels interfere. 1, 6 and 11 are far enough apart to coexist."}, {"k": "c2m5q13", "lo": "LO4", "q": "Channel 6 in the 2.4 GHz band is centred on which frequency?", "o": ["2437 MHz", "2412 MHz", "2462 MHz", "2407 MHz"], "a": 0, "why": "Centre = 2407 + 5 x channel. Channel 1 = 2412, 6 = 2437, 11 = 2462 MHz."}, {"k": "c2m5q14", "lo": "LO4", "q": "Why does 5 GHz usually beat 2.4 GHz in the same room, but lose through two walls?", "o": ["5 GHz has a longer wavelength", "higher frequency carries more data and is absorbed faster by matter", "5 GHz has fewer channels", "5 GHz is always less congested"], "a": 1, "why": "One physical trade-off explains both halves of the sentence. It is also why the right answer to poor coverage is another access point, not a faster plan."}, {"k": "c2m5q15", "lo": "LO4", "q": "Wi-Fi drops every day around noon in one office. What is the first thing to check?", "o": ["the DHCP scope", "a microwave oven in the 2.4 GHz band", "the DNS forwarders", "the firewall rules"], "a": 1, "why": "Microwave ovens leak in 2.4 GHz. A regular lunchtime pattern is a signature, not a coincidence."}, {"k": "c2m5q16", "lo": "LO4", "q": "A user says the connection is slow. Their laptop links at 2.4 GHz, two rooms away, with 20 other networks visible. What do you change first?", "o": ["the ISP plan", "move them to 5 GHz, or add an access point closer to them", "the subnet mask", "the DNS servers"], "a": 1, "why": "Signal and co-channel interference come before anything the provider sells you. The page's trap: buying a faster plan for a Wi-Fi problem."}, {"k": "c2m5q17", "lo": "LO5", "q": "Which wireless security standard is broken outright?", "o": ["WEP", "WPA", "WPA2", "WPA3"], "a": 0, "why": "WEP's key can be recovered from captured traffic in minutes. Its 40-bit key is the reason the standard was replaced twice over."}, {"k": "c2m5q18", "lo": "LO5", "q": "What does WPA3's SAE handshake actually remove?", "o": ["the need for a passphrase", "the offline dictionary attack on a captured handshake", "the need for encryption", "the 2.4 GHz band"], "a": 1, "why": "An attacker can no longer capture a handshake and grind passphrases offline. Guessing now costs a live attempt per guess."}, {"k": "c2m5q19", "lo": "LO5", "q": "A manager asks whether MAC filtering secures the office Wi-Fi. What is the honest answer?", "o": ["yes, it is strong encryption", "no - a MAC address is trivially spoofed, so it is a speed bump", "yes, if the SSID is hidden too", "no, because Wi-Fi has no MAC addresses"], "a": 1, "why": "It raises the effort slightly and stops nobody who wants in. WPA2/WPA3-Enterprise with per-user credentials is the actual control."}, {"k": "c2m5q20", "lo": "LO5", "q": "What does SD-WAN change about a branch network?", "o": ["it encrypts everything automatically", "software chooses the best link per application instead of one leased line", "it replaces the router", "it removes the need for a WAN"], "a": 1, "why": "It moves path selection into policy across cheap circuits - broadband, fibre, LTE - instead of paying for one guaranteed circuit to carry everything."}, {"k": "c2m5q21", "lo": "LO5", "q": "An IoT thermostat cannot be patched. What is the control that actually works?", "o": ["change its default password and stop there", "put it on its own network or VLAN, with no route to anything that matters", "hide the SSID", "enable WPS"], "a": 1, "why": "Segmentation limits the blast radius of something you cannot fix. It is the same principle as a guest network, applied deliberately."}, {"k": "c2m5q22", "lo": "LO1", "q": "Which of these is NOT a reason a fibre connection can still feel slow?", "o": ["the router is old", "the Wi-Fi signal is weak", "the link is shared with neighbours on coax", "the ISP's peering is congested"], "a": 2, "why": "Coax sharing is a cable property. A fibre link can still feel slow because of the router, the Wi-Fi, or congestion further out - which is why 'you have fibre' is not an answer to a slow ticket."}, {"k": "c2m5q23", "lo": "LO3", "q": "What does the 'E' in Wi-Fi 6E stand for, practically?", "o": ["Extended range", "the 6 GHz band", "Enterprise security", "Enhanced MIMO"], "a": 1, "why": "It is spectrum, nothing else. Same standard, a third band, many more channels and much less interference."}, {"k": "c2m5q24", "lo": "LO2", "q": "In a home, one box is modem, router and access point. In an office they are separate. Why does that matter for support?", "o": ["it does not", "each function fails differently, so the diagnosis and the owner of the fix differ", "home equipment is always better", "the office needs no modem"], "a": 1, "why": "No sync is a provider problem; no address is DHCP; no name resolution is DNS; weak signal is the access point. Four symptoms, four owners."}, {"k": "c2m5q25", "lo": "LO4", "q": "Which statement about baud and bits per second is correct?", "o": ["they are always the same", "baud counts signal changes; bits per second counts data", "baud is always higher", "baud only applies to fibre"], "a": 1, "why": "They coincide only when each signal change carries exactly one bit - true of early modems, false of everything since."}]);
+
+</script>
+</body>
+</html>

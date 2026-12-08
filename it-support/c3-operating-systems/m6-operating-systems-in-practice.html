@@ -1,0 +1,1778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Operating Systems and You: Becoming a Power User — Operating Systems in Practice, Module 6 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+/* ============================================================
+   Field Plates — the 2026-11-10 visual pass.
+   Tokens: none added. Every colour below is an Anchor token.
+   ============================================================ */
+
+/* ---- M6: grain ---- */
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- the mark, at any size ---- */
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+/* ---------- M1: masthead ---------- */
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+/* ---------- the front door is a document, not a stack of boxes ---------- */
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+/* ---------- M2/M3: plate cards ---------- */
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+/* ---------- M4: module tiles ---------- */
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+/* ---------- module page header ---------- */
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+/* ---------- M5: the route ---------- */
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 3 — Operating Systems and You · Module 6 — Operating Systems in Practice</span>
+  <nav><a href="index.html">Course 3</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-navigating-the-system.html">M1</a><a href="m2-users-and-permissions.html">M2</a><a href="m3-package-software-management.html">M3</a><a href="m4-filesystems.html">M4</a><a href="m5-process-management.html">M5</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M12 16.5V20M8 20h8"/></svg></span><div style="min-width:0"><p class="pe">Course 3 &middot; Module 6</p><h1>Operating Systems in Practice</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>connect to a machine remotely over <span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span> and <span class="ac" data-full="Remote Desktop Protocol" data-desc="Windows&#x27; remote graphical session on port 3389 - you see the other machine&#x27;s desktop">RDP</span></li><li>take and restore a disk image</li><li>use the built-in diagnostic and monitoring tools</li><li>explain what a virtual machine and a snapshot buy you</li><li>decide when reinstalling beats repairing</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 7 facts</span>
+        <div class="kv lfacts"><div class="k">SSH</div><div>encrypted remote shell on port 22. Key-based authentication beats passwords; scp copies files over the same channel.</div><div class="k">RDP</div><div>Windows Remote Desktop on 3389. It gives you the desktop, needs a route to the host, and needs the right edition of Windows.</div><div class="k">Imaging</div><div>a byte-for-byte copy of a disk or partition, restorable to new hardware. Used for deployment and as a rollback point before a risky change.</div><div class="k">Virtualisation</div><div>a hypervisor runs whole machines as files. Snapshots are fast rollback, not backup - they live on the same disk.</div><div class="k">Windows diagnostics</div><div>Event Viewer, Reliability Monitor, Resource Monitor, sfc /scannow, chkdsk, dism.</div><div class="k">Linux diagnostics</div><div>journalctl, dmesg, smartctl for disk health, top and free for load.</div><div class="k">When to reinstall</div><div>when the fault is systemic, reproduces on a clean profile, and rebuilding is cheaper than tracing - after the data is backed up.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Calling a snapshot a backup. Delete the disk and the snapshot goes with it.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="remote" class=""><h2>Remote access: SSH and RDP</h2><p class="lede">Two protocols, two very different things on the other end of them.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th></th><th>SSH</th><th>RDP</th></tr>
+      <tr><td><b>What you get</b></td><td>A shell — text commands on the remote machine</td>
+          <td>The whole desktop, as though you were in front of it</td></tr>
+      <tr><td><b>Port</b></td><td>22</td><td>3389</td></tr>
+      <tr><td><b>Platform</b></td><td>Linux and macOS by default; Windows has a client and an
+          optional server</td>
+          <td>Windows; the <b>host</b> needs a Professional, Enterprise or Education edition — Home
+          cannot be connected to</td></tr>
+      <tr><td><b>Authentication</b></td><td>Keys preferred, passwords possible</td>
+          <td>A Windows account, plus anything else the policy requires</td></tr>
+      <tr><td><b>Bandwidth</b></td><td>Trivial — it is text</td>
+          <td>Heavy — it is a screen</td></tr>
+      <tr><td><b>The catch</b></td><td>You must be able to reach port 22 on the host</td>
+          <td>You must be able to reach 3389, and exposing it to the internet is how machines get
+          ransomwared</td></tr>
+    </table>
+    </div>
+    <p><span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span> is a <b>client and a server</b>, and the server is just software — a daemon listening as a
+    background process, checking whether anyone is trying to connect, and authenticating them.
+    Nothing about it is a special physical machine.</p>
+    <div class="kv">
+      <div class="k">Keys, in one paragraph</div><div>You generate a pair: a <b>public</b> key you
+        place on the server and a <b>private</b> key that never leaves your machine. The server
+        challenges you, your client answers using the private key, and possession of that file is
+        what proves you are you. There is no password on the wire to guess or to steal.</div>
+      <div class="k">Where it dies</div><div>Before you debug keys, confirm you can reach the host at
+        all: is the daemon running (<span class="mono">systemctl status ssh</span>), is the guest
+        actually routable from the host, and is there a firewall or <span class="ac" data-full="Network Address Translation" data-desc="lets many private hosts share one public address">NAT</span> between them. A key problem
+        says "permission denied"; a network problem says "connection timed out". Different
+        diagnoses.</div>
+      <div class="k"><span class="ac" data-full="Remote Desktop Protocol" data-desc="Windows&#x27; remote graphical session on port 3389 - you see the other machine&#x27;s desktop">RDP</span>'s real risk</div><div>An RDP port open to the internet is one of the most
+        attacked surfaces there is. The professional answer is a <span class="ac" data-full="Virtual Private Network" data-desc="an encrypted tunnel across an untrusted network">VPN</span> or a gateway in front of it, not
+        a port forward.</div>
+    </div>
+    </section><section id="sshfile" class=""><h2>Moving a file: ssh is the door, scp carries the box</h2><p class="lede">The framing that fixes this topic, plus the sequence that actually works with Windows built-ins.</p>
+    <p>The usual mistake is treating <span class="mono">ssh</span> and <span class="mono">scp</span>
+    as two alternatives. They are not.</p>
+    <div class="kv">
+      <div class="k">ssh</div><div>The encrypted transport and the login. It gives you a terminal.</div>
+      <div class="k">scp and sftp</div><div>File-copy programs that run over that same connection,
+        through the same <span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span> daemon. Install the server once and both the terminal and the file copy
+        work.</div>
+      <div class="k">PuTTY</div><div>A terminal only — it cannot move a file. In the PuTTY suite the
+        file movers are <span class="mono">pscp</span> and <span class="mono">psftp</span>, or WinSCP
+        as a <span class="ac" data-full="Graphical User Interface" data-desc="windows, icons and pointers rather than typed commands">GUI</span> wrapper.</div>
+      <div class="k">And yet</div><div>Windows does not need PuTTY at all. Windows 10 and 11 ship
+        <span class="mono">ssh</span>, <span class="mono">scp</span> and
+        <span class="mono">ssh-keygen</span> in
+        <span class="mono">C:\Windows\System32\OpenSSH</span>.</div>
+    </div>
+    <p>One sentence to keep: <b>the daemon is the door, ssh and PuTTY are what walks through it, scp
+    is what carries the box.</b></p>
+    <h3>The sequence, Windows built-ins only</h3>
+    <div class="kv">
+      <div class="k">0 · on the guest</div><div>Confirm the daemon is running:
+        <span class="mono">sudo systemctl status ssh --no-pager</span></div>
+      <div class="k">1 · on Windows, once</div><div>Generate the pair:
+        <span class="mono">ssh-keygen -t ed25519 -C "windows-to-linux-guest"</span></div>
+      <div class="k">2 · install the PUBLIC key</div><div>There is no
+        <span class="mono">ssh-copy-id</span> in cmd, so append it over ssh and fix the permissions in
+        the same command: <span class="mono">~/.ssh</span> <b>700</b>,
+        <span class="mono">authorized_keys</span> <b>600</b>. sshd silently refuses a key file other
+        people can write, and the error message does not mention permissions at all.</div>
+      <div class="k">3 · copy</div><div><span class="mono">scp "DemoSSH.txt"
+        user@192.168.18.9:/home/user/Desktop/</span></div>
+      <div class="k">4 · prove it was the key</div><div><span class="mono">ssh -v user@192.168.18.9
+        2&gt;&amp;1 | Select-String "Offering public key|Authenticated to"</span>. If it says
+        <span class="mono">Authenticated to … using "publickey"</span>, key auth worked. If it never
+        mentions <span class="mono">publickey</span>, the session fell back to a password and the lab
+        proved nothing.</div>
+    </div>
+    <div class="big60">
+      <b>Step 4 is the point of the exercise.</b> Key authentication that has not been verified is a
+      hope — the connection succeeds either way. The verbose line is the only evidence that the
+      objective was met.
+    </div>
+    <button class="aud" data-audio="audio/c3m6-ssh.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 42s</button></section><section id="sharing" class=""><h2>VPNs and shared folders</h2><p class="lede">Two other ways to reach files that are not on your machine.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th></th><th>VPN</th><th>Shared folder</th></tr>
+      <tr><td><b>What it does</b></td><td>An encrypted tunnel that puts your machine logically inside
+          a private network</td>
+          <td>Exposes one folder on the network for named people or groups</td></tr>
+      <tr><td><b>Scope</b></td><td>The whole network, as though you were on site</td>
+          <td>One path, on one server</td></tr>
+      <tr><td><b>Typical use</b></td><td>Working from home and reaching internal systems</td>
+          <td>Team documents on a file server, mapped drive, departmental share</td></tr>
+      <tr><td><b>The risk</b></td><td>The tunnel is only as good as the account behind it; a
+          compromised laptop is now inside the network</td>
+          <td>Permissions are the whole control — and a share that everyone can write to is a
+          ransomware target</td></tr>
+    </table>
+    </div>
+    <p>Shared folders are the mundane version of the same problem <span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span> solves: access to files on
+    another machine. They differ in what they expose — SSH gives a shell and a pipe for copying, a
+    share mounts into the filesystem and looks like a local path to the user.</p>
+    </section><section id="logging" class=""><h2>Logs: what is recorded, and where to look</h2><p class="lede">A log is a dated record of something that happened. The skill is narrowing forty thousand events to the twenty that matter.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th></th><th>Windows — Event Viewer</th><th>Linux — /var/log</th></tr>
+      <tr><td><b>The everything log</b></td><td>The default view: a summary of recent significant
+          events</td>
+          <td><span class="mono">/var/log/syslog</span> — nearly everything, and usually the first
+          file to read</td></tr>
+      <tr><td><b>Security</b></td><td><b>Windows Logs → Security</b> — logons, lockouts, privilege
+          use</td>
+          <td><span class="mono">/var/log/auth.log</span> — authentication and sudo</td></tr>
+      <tr><td><b>Kernel and boot</b></td><td>System log</td>
+          <td><span class="mono">/var/log/kern.log</span>, <span class="mono">/var/log/dmesg</span></td></tr>
+      <tr><td><b>Applications</b></td><td><b>Applications and Services</b> — per-component logs
+          rather than system-wide</td>
+          <td>Per-application files, or the journal</td></tr>
+      <tr><td><b>Filtering</b></td><td><b>Custom View</b> — a saved filter across every log Event
+          Viewer knows about</td>
+          <td><span class="mono">journalctl -u ssh --since "1 hour ago"</span>,
+          <span class="mono">grep</span></td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">/var means variable</div><div>The directory for data that changes constantly —
+        logs, spools, databases. Which is also why it is the directory that fills up.</div>
+      <div class="k"><span class="ac" data-full="Log" data-desc="a dated record of something that happened: a login, a failure, a change.">Log</span> rotation</div><div>Old logs are retired and new ones started on a schedule,
+        so a chatty service cannot fill the disk it is logging to. Linux:
+        <span class="mono">logrotate</span>. Windows: the log's own maximum size and overwrite
+        policy, set per log.</div>
+      <div class="k">Centralised logging</div><div>Ship every machine's logs to one collector. On one
+        machine you read logs; across a fleet you search them, and having them in one place is what
+        makes "it broke at 03:12 on all six servers" a query instead of an evening.</div>
+      <div class="k">Unix epoch</div><div>Time as one number: seconds since midnight on 1 January
+        1970. It is why two systems can disagree about a timestamp and both be technically right —
+        one is showing local time, one is showing the count.</div>
+    </div>
+    <button class="aud" data-audio="audio/c3m6-logs.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 44s</button></section><section id="events" class=""><h2>Reading an event id as evidence, not as a conclusion</h2><p class="lede">Three corrections that turn a recitable answer into a diagnosis.</p>
+    <p>The class handout for the Event Viewer exercise is a reasonable starting point and wrong in
+    three specific places. These are the corrections.</p>
+    <h3>1 · A failed logon is not a lockout</h3>
+    <p><b>4625</b> records a failed logon. <b>4740</b> records an account being locked out (and
+    <b>4767</b> its unlock). "It eventually locked the account" cannot be supported by 4625 alone —
+    the Sub Status inside the event is what tells you which failure you are looking at.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Sub Status</th><th>What it means</th></tr>
+      <tr><td><span class="mono">0xC000006A</span></td><td>Correct username, wrong password</td></tr>
+      <tr><td><span class="mono">0xC000006D</span></td><td>Bad username or bad password</td></tr>
+      <tr><td><span class="mono">0xC0000234</span></td><td>The account is locked out</td></tr>
+      <tr><td><span class="mono">0xC0000072</span></td><td>The account is disabled</td></tr>
+      <tr><td><span class="mono">0xC000015B</span></td><td>This logon type is not granted (for
+          example, no local logon right)</td></tr>
+    </table>
+    </div>
+    <h3>2 · Event 41 does not tell you why the machine rebooted</h3>
+    <p><b>Kernel-Power 41</b> means one thing: the system shut down without a clean shutdown. The
+    useful part is the <b>BugcheckCode</b> field:</p>
+    <div class="kv">
+      <div class="k">BugcheckCode 0</div><div>No dump was written — power was cut, the box was reset,
+        or the machine lost power. Look at <span class="ac" data-full="Power Supply Unit" data-desc="converts wall AC into the DC rails the components need; its wattage is a ceiling, not a consumption">PSU</span>, <span class="ac" data-full="Uninterruptible Power Supply" data-desc="battery backup that rides out a short outage and allows a clean shutdown">UPS</span>, wall power, thermals, loose connectors.</div>
+      <div class="k">BugcheckCode ≠ 0</div><div>A bluescreen happened. The dump is in
+        <span class="mono">C:\Windows\Minidump</span>, with the matching <b>1001</b> BugCheck
+        event.</div>
+      <div class="k">Check 1074 first</div><div>1074 records a shutdown <i>initiated by a process</i>
+        — usually Windows Update. A 1074 at 03:14 means it was patching and there is no hardware
+        fault to find.</div>
+      <div class="k">6008 pairs with 41</div><div>"The previous system shutdown was unexpected." Two
+        events confirming one fact is still one fact.</div>
+    </div>
+    <h3>3 · Event Viewer is not always the first tool</h3>
+    <p>A <span class="ac" data-full="Universal Serial Bus" data-desc="the standard connector and protocol for peripherals - and the only one most machines still have loads of">USB</span> device that does not work is a Device Manager problem before it is an Event Viewer
+    problem: the device is present, it has a hardware ID, and either a driver matched it or did not.
+    Reading the log first is how a five-minute fix becomes an hour — and it is the giveaway that
+    someone has memorised a script instead of a method.</p>
+    <div class="big60">
+      <b>The follow-up that separates the two:</b> "what if the log is empty?" A scripted answer
+      stops. A real one says: then the fault is upstream of the logging — the service is not running,
+      auditing is not enabled, or the log has already rotated past the window. Turning auditing on and
+      reproducing the fault is the next step.
+    </div>
+    </section><section id="imaging" class=""><h2>Three levels of recoverable thing</h2><p class="lede">File-level backup, disk image, disk clone. Knowing which one a situation needs is the actual skill.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Level</th><th>What it recovers</th><th>What it costs</th></tr>
+      <tr><td><b>File-level backup</b><br><span class="mono">rsync</span>, Restic, dumps</td>
+          <td>Your <b>data</b> — not a bootable operating system</td>
+          <td>Cheap, incremental, granular</td></tr>
+      <tr><td><b>Disk image</b><br><span class="mono">.img</span>, <span class="mono">.vhd</span>,
+          Clonezilla image</td>
+          <td>The <b>whole system</b>: bootable, with the history of several points in time</td>
+          <td>Storage plus restore time</td></tr>
+      <tr><td><b>Disk clone</b><br>device → device</td>
+          <td>Nothing — it <i>is</i> the replacement, now</td>
+          <td>A whole drive, one moment, no history</td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">The short forms</div><div>An <b>image is a backup of a machine</b>. A
+        <b>clone is a copy of a drive</b>. Imaging preserves recoverability; cloning preserves
+        bootability.</div>
+      <div class="k">A clone is not a backup</div><div>After a clone you do not have two copies of the
+        machine — you have the same machine on a different disk. When that disk dies, the clone dies
+        with it.</div>
+      <div class="k">The sentence that survives an interview</div><div>A backup that has never been
+        restore-tested is a hope, not a backup.</div>
+    </div>
+    <h3>What an image buys that a clone cannot</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Question</th><th>Image</th><th>Clone</th></tr>
+      <tr><td>Keeping the original drive in service?</td><td>Yes</td><td>No — the clone replaces
+          it</td></tr>
+      <tr><td>More than one point in time?</td><td>Yes — full plus incrementals</td>
+          <td>No, one instant</td></tr>
+      <tr><td>Must the artefact leave the building?</td><td>Yes — it is a file, hash it and take it
+          offsite</td>
+          <td>No</td></tr>
+      <tr><td>Recover a single document later?</td><td>Yes — mount the image</td><td>No</td></tr>
+      <tr><td>Deploy to fifty machines?</td><td>Yes — one image, many machines</td>
+          <td>No, one disk per machine</td></tr>
+      <tr><td>Is the drive suspect?</td><td><b>Image first</b>, then work from the copy</td>
+          <td><b>Never</b></td></tr>
+      <tr><td>Straight disk upgrade, must boot today?</td><td>Works, slower</td>
+          <td>The expected route</td></tr>
+    </table>
+    </div>
+    <button class="aud" data-audio="audio/c3m6-image.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 46s</button></section><section id="corrections" class=""><h2>Three claims about imaging that are not quite true</h2><p class="lede">Each one sounds right, and each one fails the follow-up question.</p>
+    <div class="kv">
+      <div class="k">1 · "including the master boot record"</div><div>That is a legacy-<span class="ac" data-full="Basic Input/Output System" data-desc="firmware that starts the machine, runs the power-on self-test and hands control to the bootloader">BIOS</span>
+        description. On a <span class="ac" data-full="Unified Extensible Firmware Interface" data-desc="the modern replacement for BIOS: faster boot, drives over 2 TB, Secure Boot">UEFI</span> machine — nearly everything built since about 2012 — there is no <span class="ac" data-full="Master Boot Record" data-desc="the old partition table: four primary partitions, and nothing above 2 TB">MBR</span>
+        boot code. There is a <b><span class="ac" data-full="GUID Partition Table" data-desc="the modern partition table, paired with UEFI; many partitions, no 2 TB ceiling">GPT</span></b> partition table and an <b>EFI System Partition</b> holding the
+        bootloader. Say "the partition table and boot records", and know which of the two you
+        have.</div>
+      <div class="k">2 · "imaging is slower because of compression, cloning is faster"</div><div>Not
+        a rule. Speed is set by how much data crosses the wire. Modern tools clone
+        <b>used blocks only</b>, so a 2 TB disk holding 200 GB clones in minutes — while a raw
+        <span class="mono">dd</span> sector-by-sector of the same disk takes hours. And a compressed
+        image over a network can beat a clone written to a slow <span class="ac" data-full="Universal Serial Bus" data-desc="the standard connector and protocol for peripherals - and the only one most machines still have loads of">USB</span> drive. The honest framing: a
+        clone must finish before you can boot, an image must finish before you can walk away.</div>
+      <div class="k">3 · "requires an equal or larger drive"</div><div>Conservative, not absolute.
+        Most real tools restore onto a <b>smaller</b> disk when the used data fits and the tool shrinks
+        the partition. Equal-or-larger applies to raw sector copies. The governing number is
+        <b>used</b> space, not drive size.</div>
+    </div>
+    <h3>Two things nobody mentions until it bites</h3>
+    <div class="kv">
+      <div class="k">Never clone a dying drive</div><div>Clone it and you hammer the failing disk and
+        can destroy the last readable copy. Image it with a tool that tolerates read errors —
+        <span class="mono">ddrescue</span> retries, skips bad sectors and writes a map — then work from
+        the image.</div>
+      <div class="k">Hardware coupling</div><div>A cloned Windows install carries the storage
+        controller drivers and the machine identity. Move it to very different hardware and you get
+        <span class="mono">INACCESSIBLE_BOOT_DEVICE</span> or an activation failure. Restoring to
+        dissimilar hardware needs driver injection, or
+        <span class="mono">sysprep /generalize</span>.</div>
+    </div>
+    <p class="src">Source: Kyle's 2026-12-04 class sheet,
+    <span class="mono">resources/it-support/class-notes/2026-12-04-ssh-eventviewer-imaging.md</span>
+    §3. The articulate it corrects is the Blackboard activity from the same session.</p>
+    </section><section id="vm" class=""><h2>Virtual machines and the snapshot trap</h2><p class="lede">A whole computer as software — and one word people use for backup that is not backup.</p>
+    <div class="kv">
+      <div class="k">Virtual machine</div><div>A complete computer running as software: virtual <span class="ac" data-full="Central Processing Unit" data-desc="the chip that executes instructions: fetch, decode, execute, store, at billions of cycles a second">CPU</span>,
+        virtual disk, virtual network card, its own operating system. The disk is a file on the
+        host.</div>
+      <div class="k">Hypervisor</div><div>The layer that runs the machines and shares the real
+        hardware between them — Type 1 on the metal, Type 2 on top of a desktop <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span>.</div>
+      <div class="k"><span class="ac" data-full="Snapshot" data-desc="a saved state of a virtual machine you can roll back to in seconds. Fast rollback, not backup, because it lives on the same disk as the thing it…">Snapshot</span></div><div>A saved state you can roll back to in seconds. It captures
+        the disk as it was at that instant, so "the upgrade broke it" becomes a two-minute
+        undo.</div>
+      <div class="k">The trap</div><div>A snapshot lives on the same disk as the machine it protects.
+        Lose the disk and the snapshot goes with it. It is fast rollback, <b>not backup</b> — the
+        module's trap in one sentence.</div>
+    </div>
+    <div class="big60">
+      <b>What virtualisation actually buys a support desk:</b> a disposable machine. Try the risky
+      change, snapshot, break it, roll back, and the real hardware never knew. That is why "reproduce
+      it in a <span class="ac" data-full="Virtual Machine" data-desc="a whole computer emulated in software, sharing the host&#x27;s CPU and memory">VM</span>" is the professional version of "I think it was the update".
+    </div>
+    </section><section id="diagnose" class=""><h2>The built-in tools worth knowing</h2><p class="lede">One table for each system, in rough order of usefulness.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Job</th><th>Windows</th><th>Linux</th></tr>
+      <tr><td>What happened and when</td><td>Event Viewer</td>
+          <td><span class="mono">journalctl</span>, <span class="mono">/var/log/syslog</span></td></tr>
+      <tr><td>Why did it crash or slow down</td><td>Reliability Monitor (a per-day stability history,
+          with the crash and the install that preceded it on the same timeline)</td>
+          <td><span class="mono">dmesg</span> for the kernel's own account</td></tr>
+      <tr><td>What is using the machine right now</td><td>Task Manager, Resource Monitor</td>
+          <td><span class="mono">top</span>, <span class="mono">free -h</span>,
+          <span class="mono">iostat</span></td></tr>
+      <tr><td>Is the system fileset intact</td><td><span class="mono">sfc /scannow</span> (protected
+          system files), <span class="mono">DISM /Online /Cleanup-Image /RestoreHealth</span> (the
+          component store sfc repairs from)</td>
+          <td><span class="mono">fsck</span> on an unmounted filesystem</td></tr>
+      <tr><td>Is the disk healthy</td><td><span class="mono">chkdsk</span>, manufacturer's SMART
+          tool</td>
+          <td><span class="mono">smartctl -a /dev/sda</span></td></tr>
+      <tr><td>Where did the disk space go</td><td>TreeSize or WinDirStat</td>
+          <td><span class="mono">df -h</span>, then <span class="mono">du -sh *</span></td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">sfc then DISM</div><div>sfc repairs system files from the component store; if
+        the store itself is damaged, DISM repairs the store. Running sfc first on a broken store is
+        why "sfc found errors it could not fix" happens.</div>
+      <div class="k">chkdsk is not a routine</div><div>It is a repair tool for a filesystem that has
+        reason to be suspect. Running it on every boot is not maintenance.</div>
+      <div class="k">smartctl before the failure</div><div>Reallocated sector counts and pending
+        sectors rise before a drive dies. Reading them on a schedule is how a replacement is ordered
+        before the outage rather than after.</div>
+    </div>
+    </section><section id="reinstall" class=""><h2>When reinstalling beats repairing</h2><p class="lede">A judgement call with three conditions, and one thing you do first every time.</p>
+    <p>Reinstalling is not a defeat and it is not a first move. It is the right answer when all three
+    of these are true:</p>
+    <div class="kv">
+      <div class="k">1 · The fault is systemic</div><div>It reproduces on a clean profile, with the
+        application closed, and after the standard repairs. That rules out a single bad setting or a
+        single corrupt profile.</div>
+      <div class="k">2 · It reproduces on a clean install</div><div>Or is likely to: if you cannot say
+        what you would change on the next attempt, you will rebuild into the same fault.</div>
+      <div class="k">3 · Rebuilding is cheaper than tracing</div><div>Compare the time to rebuild
+        against the time already spent. On a standard workstation with an image, a rebuild is
+        twenty minutes; tracing an obscure fault can be a day.</div>
+    </div>
+    <div class="big60">
+      <b>And the thing that comes before all three:</b> the data. Confirm the user's files are backed
+      up, offline storage is disconnected during the rebuild, and the licence and configuration are
+      recorded. Rebuilding a machine whose data was only on it is not a repair, it is a loss.
+    </div>
+    <p>The professional framing for the user is not "I could not fix it". It is: "the fault is in the
+    installation rather than in any one setting, so a rebuild is the reliable fix and takes about
+    twenty minutes once your files are safe." That is a plan, and it is true.</p>
+    </section><section id="cheat" class=""><h2>The facts this module is examined on</h2><p class="lede">Ports, event identifiers and the imaging distinctions. If this table is automatic, the module is done.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Fact</th><th>Value</th></tr>
+      <tr><td><span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span> port</td><td>22</td></tr>
+      <tr><td><span class="ac" data-full="Remote Desktop Protocol" data-desc="Windows&#x27; remote graphical session on port 3389 - you see the other machine&#x27;s desktop">RDP</span> port</td><td>3389</td></tr>
+      <tr><td>SSH key permissions</td><td><span class="mono">~/.ssh</span> 700,
+          <span class="mono">authorized_keys</span> 600</td></tr>
+      <tr><td>Windows SSH tools location</td>
+          <td><span class="mono">C:\Windows\System32\OpenSSH</span> — no PuTTY needed</td></tr>
+      <tr><td>Failed logon event</td><td>4625</td></tr>
+      <tr><td>Account locked out / unlocked</td><td>4740 / 4767</td></tr>
+      <tr><td>Wrong-password Sub Status</td><td><span class="mono">0xC000006A</span></td></tr>
+      <tr><td>Account-locked Sub Status</td><td><span class="mono">0xC0000234</span></td></tr>
+      <tr><td>Unclean shutdown</td><td>Kernel-Power 41 — read the BugcheckCode</td></tr>
+      <tr><td>Shutdown initiated by a process</td><td>1074 (usually Windows Update)</td></tr>
+      <tr><td>Bluescreen event</td><td>1001 BugCheck, dump in
+          <span class="mono">C:\Windows\Minidump</span></td></tr>
+      <tr><td>The everything log on Linux</td><td><span class="mono">/var/log/syslog</span></td></tr>
+      <tr><td>Imaging vs cloning, one line each</td>
+          <td>An image is a backup of a machine; a clone is a copy of a drive</td></tr>
+      <tr><td>Is a clone a backup?</td><td>No</td></tr>
+      <tr><td>Is a snapshot a backup?</td><td>No — it lives on the disk it protects</td></tr>
+      <tr><td>A dying drive: clone or image?</td><td>Image it, with
+          <span class="mono">ddrescue</span>, then work from the copy</td></tr>
+    </table>
+    </div>
+    </section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 24 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 24 cards</b></div><p class="ghint">One question per card: <b>24</b> ask you to define a term, <b>0</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 6 quiz — 22 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 3, Module 6 — Operating Systems in Practice.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by <b>pi-agent</b> driving <b>DeepSeek-V4.1-Flash-1017</b>
+  (Unsloth <code>UD-Q3_K_XL</code>) on the author's own machine, under his direction and review. No Claude,
+  OpenAI or other hosted model wrote any of it, and no page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c3m6 ---- */
+
+/* ---- which tool or port ---- */
+matchGame('#remHost',[
+  {t:'Encrypted remote shell, port 22',m:'SSH'},
+  {t:'Whole Windows desktop, port 3389',m:'RDP'},
+  {t:'Copy a file over the SSH channel',m:'scp'},
+  {t:'PuTTY\'s file copy tool',m:'pscp'},
+  {t:'The Windows log console',m:'Event Viewer'},
+  {t:'The general Linux log',m:'/var/log/syslog'},
+  {t:'A byte-for-byte copy of a whole disk, restorable',m:'disk image'},
+  {t:'A copy of one drive onto another, replacing it',m:'disk clone'}]);
+
+/* ---- fact blitz ---- */
+blitz('#factHost',[
+  {q:'SSH listens on which port?',o:['22','23','80','3389'],a:'22'},
+  {q:'RDP listens on which port?',o:['3389','22','443','8080'],a:'3389'},
+  {q:'Which event records a failed logon?',o:['4625','4740','41','1074'],a:'4625'},
+  {q:'Which event records an account lockout?',o:['4740','4625','4767','6008'],a:'4740'},
+  {q:'Event 41 means what?',o:['unclean shutdown','bluescreen cause','a failed logon','a policy change'],a:'unclean shutdown'},
+  {q:'A 1074 event usually means what?',o:['a process shut the machine down, often Windows Update','a hardware fault','a password change','a driver crash'],a:'a process shut the machine down, often Windows Update'},
+  {q:'Where is the general Linux log?',o:['/var/log/syslog','/var/log/messages.log','/etc/log','/var/syslog'],a:'/var/log/syslog'},
+  {q:'Which file holds authentication events on Linux?',o:['/var/log/auth.log','/var/log/user.log','/var/log/syslog','/etc/secure'],a:'/var/log/auth.log'},
+  {q:'What does logrotate do?',o:['retires old logs and starts new ones','deletes syslog','compresses the disk','rotates users'],a:'retires old logs and starts new ones'},
+  {q:'Is a clone a backup?',o:['no','yes','only if compressed','only on UEFI'],a:'no'},
+  {q:'Is a snapshot a backup?',o:['no - it lives on the same disk','yes','only with dedupe','only for VMs'],a:'no - it lives on the same disk'},
+  {q:'An image of a machine is best described as what?',o:['a file holding the whole system','a copy of one drive','a file-level backup','a snapshot'],a:'a file holding the whole system'},
+  {q:'What should you do with a failing drive first?',o:['image it with ddrescue','clone it','format it','run chkdsk'],a:'image it with ddrescue'},
+  {q:'Which tool repairs Windows system files?',o:['sfc /scannow','chkdsk','diskpart','tasklist'],a:'sfc /scannow'},
+  {q:'Which command reads disk health on Linux?',o:['smartctl -a','df -h','lsblk','free -h'],a:'smartctl -a'},
+  {q:'What does a snapshot give you?',o:['fast rollback','offsite backup','a second copy on another disk','a bootable clone'],a:'fast rollback'}
+],100,'Sixteen facts, one hundred seconds. Ports, event ids and the image-versus-clone line.');
+
+/* ---- sort the level ---- */
+sortGame('#levelHost',
+  [{id:'file',name:'File-level backup'},{id:'image',name:'Disk image'},{id:'clone',name:'Disk clone'}],
+  [{t:'Recovers the data, not a bootable system',b:'file'},
+   {t:'Recovers the whole system, bootable',b:'image'},
+   {t:'Is the replacement drive, now',b:'clone'},
+   {t:'Can be hashed and sent offsite',b:'image'},
+   {t:'Supports full, differential and incremental',b:'image'},
+   {t:'Usually per-volume',b:'image'},
+   {t:'Usually whole-disk, both drives attached',b:'clone'},
+   {t:'One disk per machine, no history',b:'clone'},
+   {t:'A single document can be recovered from it',b:'image'},
+   {t:'Cheap, incremental, granular',b:'file'}]);
+
+flashcards('#cardHost', [{"t": "Secure Shell (SSH)", "d": "an encrypted remote shell on port 22: the client on your machine, the server listening on theirs, and everything between them unreadable.", "mod": "m6", "cue": "define", "q": "SSH", "x": "SSH = Secure Shell"}, {"t": "SSH key pair", "d": "two linked keys. The public half is placed on the server, the private half stays with you, and possession of the private key is what proves who you are, so there is no password to guess.", "mod": "m6", "cue": "define", "q": "SSH key pair", "x": "SSH = Secure Shell"}, {"t": "scp", "d": "copy a file between machines over the same encrypted channel SSH uses, from either end.", "mod": "m6", "cue": "define", "q": "scp"}, {"t": "pscp", "d": "PuTTY's version of scp for Windows. Worth knowing only because it is in handouts; Windows ships its own `ssh` and `scp` in `C:\\Windows\\System32\\OpenSSH`.", "mod": "m6", "cue": "define", "q": "pscp"}, {"t": "Remote Desktop Protocol (RDP)", "d": "Windows' remote desktop on port 3389: you get the whole desktop, not a shell, which needs the right Windows edition on the host and a route to it.", "mod": "m6", "cue": "define", "q": "RDP", "x": "RDP = Remote Desktop Protocol"}, {"t": "Virtual private network (VPN)", "d": "an encrypted tunnel that puts your machine logically inside a private network, so a remote worker can reach internal resources as though they were on site.", "mod": "m6", "cue": "define", "q": "VPN", "x": "VPN = Virtual Private Network"}, {"t": "Log", "d": "a dated record of something that happened: a login, a failure, a change.", "mod": "m6", "cue": "define", "q": "Log"}, {"t": "Event Viewer", "d": "the Windows console that holds the system, application and security logs, plus custom views built as filters across all of them.", "mod": "m6", "cue": "define", "q": "Event Viewer"}, {"t": "syslog", "d": "the general Linux log, `/var/log/syslog` on Debian and Ubuntu: nearly everything, and normally the first file to read when a machine misbehaves.", "mod": "m6", "cue": "define", "q": "syslog"}, {"t": "/var/log", "d": "the directory holding Linux logs: `auth.log` for authentication, `kern.log` for the kernel, `dmesg` for boot messages.", "mod": "m6", "cue": "define", "q": "/var/log"}, {"t": "Log rotation", "d": "retiring old logs and starting new ones on a schedule, so a chatty service cannot fill the disk it is logging to.", "mod": "m6", "cue": "define", "q": "Log rotation"}, {"t": "Centralised logging", "d": "shipping every machine's logs to one collector, so a fleet can be searched and compared in one place instead of one machine at a time.", "mod": "m6", "cue": "define", "q": "Centralised logging"}, {"t": "Unix epoch", "d": "time as a single number: seconds since midnight on 1 January 1970. It is why two systems can disagree about a timestamp and both be right.", "mod": "m6", "cue": "define", "q": "Unix epoch"}, {"t": "Disk imaging", "d": "a copy of a disk or partition taken at the block level, so it can be restored onto new hardware and produce an identical machine. The basis of deployment and of a rollback point before a risky change.", "mod": "m6", "cue": "define", "q": "Disk imaging"}, {"t": "Disk cloning", "d": "copying one disk onto another so the second is a working copy of the first. Useful for a one-off migration; imaging is what scales to a fleet.", "mod": "m6", "cue": "define", "q": "Disk cloning"}, {"t": "dd", "d": "the low-level Linux copy tool that moves bytes with no opinion about filesystems, which is why it can clone a disk and also why pointing it at the wrong device destroys it.", "mod": "m6", "cue": "define", "q": "dd"}, {"t": "Virtual machine", "d": "a whole computer running as software, with virtual hardware, its own OS and its own disk as a file on the host.", "mod": "m6", "cue": "define", "q": "Virtual machine"}, {"t": "Hypervisor", "d": "the layer that runs virtual machines and shares the real hardware between them.", "mod": "m6", "cue": "define", "q": "Hypervisor"}, {"t": "Snapshot", "d": "a saved state of a virtual machine you can roll back to in seconds. Fast rollback, not backup, because it lives on the same disk as the thing it protects.", "mod": "m6", "cue": "define", "q": "Snapshot"}, {"t": "System file checker (sfc)", "d": "the Windows command (`sfc /scannow`) that checks protected system files against their known-good versions and repairs what it can.", "mod": "m6", "cue": "define", "q": "System file checker (sfc)"}, {"t": "chkdsk", "d": "the Windows disk check: verifies the filesystem's structures and can recover readable data from a damaged one.", "mod": "m6", "cue": "define", "q": "chkdsk"}, {"t": "journalctl", "d": "the command that reads the systemd journal on Linux, with filters by unit, priority and time.", "mod": "m6", "cue": "define", "q": "journalctl"}, {"t": "dmesg", "d": "the kernel's own message buffer: hardware detected, drivers loaded, and the errors that never reach an application log.", "mod": "m6", "cue": "define", "q": "dmesg"}, {"t": "smartctl", "d": "reads a disk's own health data (SMART attributes), which is how a failing drive is found before it fails.", "mod": "m6", "cue": "define", "q": "smartctl"}]);
+
+quiz('#quizHost', [{"k": "c3m6q1", "lo": "LO1", "q": "What is the difference between what SSH and RDP give you?", "o": ["SSH is encrypted, RDP is not", "SSH gives a shell; RDP gives the whole desktop", "SSH is for Linux, RDP for macOS", "there is none"], "a": 1, "why": "A shell versus a screen. That difference also explains the bandwidth and the attack surface."}, {"k": "c3m6q2", "lo": "LO1", "q": "Which port does SSH listen on, and which does RDP use?", "o": ["22 and 3389", "23 and 3389", "22 and 443", "21 and 3389"], "a": 0, "why": "22 is SSH (23 is telnet, unencrypted), 3389 is RDP."}, {"k": "c3m6q3", "lo": "LO1", "q": "A Windows Home machine cannot be connected to over RDP. Why?", "o": ["the port is blocked", "RDP hosting requires a Professional, Enterprise or Education edition", "Home lacks a firewall", "RDP is Linux only"], "a": 1, "why": "A Home edition can run the client but cannot host the session. That is a licensing limit, not a configuration one."}, {"k": "c3m6q4", "lo": "LO1", "q": "Why is key authentication better than a password over SSH?", "o": ["it is faster to type", "there is no password on the wire to guess or steal, and the private key never leaves your machine", "it uses less bandwidth", "it works on more ports"], "a": 1, "why": "The server holds the public half. Compromising the server gives an attacker nothing usable for logging in elsewhere."}, {"k": "c3m6q5", "lo": "LO2", "q": "What does scp actually use to move the file?", "o": ["its own daemon", "the SSH connection and the same sshd on the target", "FTP", "SMB"], "a": 1, "why": "One daemon, two jobs: install sshd and you have both the terminal and the file copy. That is why scp is not a separate service to configure."}, {"k": "c3m6q6", "lo": "LO2", "q": "Which statement about PuTTY is correct?", "o": ["it copies files", "it is a terminal only; pscp and psftp move files", "it replaces sshd", "it is the Windows SSH server"], "a": 1, "why": "PuTTY is a terminal emulator. The file movers in its suite are separate executables."}, {"k": "c3m6q7", "lo": "LO2", "q": "Your key connection works. How do you prove it used the key rather than a password?", "o": ["it just works", "ssh -v and look for 'Authenticated to ... using \"publickey\"'", "check the server log only", "disable the account password"], "a": 1, "why": "The connection succeeds either way. The verbose line is the only evidence, which is why the lab step exists."}, {"k": "c3m6q8", "lo": "LO2", "q": "authorized_keys is wrong but the key is correct. What is the most likely cause?", "o": ["the key is the wrong type", "the file or .ssh directory is writable by group or others, so sshd refuses it", "the server needs a restart", "the private key must be copied to the server"], "a": 1, "why": "700 on the directory and 600 on the file. sshd refuses looser permissions and the error never mentions them."}, {"k": "c3m6q9", "lo": "LO3", "q": "Which event id records a failed logon?", "o": ["4740", "4625", "4767", "41"], "a": 1, "why": "4625 is the failed logon. 4740 is the lockout, 4767 the unlock. Confusing them is the most common error in this topic."}, {"k": "c3m6q10", "lo": "LO3", "q": "Sub Status 0xC0000234 means what?", "o": ["wrong password", "the account is locked out", "the account is disabled", "the logon type is not granted"], "a": 1, "why": "0xC000006A is the wrong password, 0xC0000072 disabled, 0xC000015B logon type not granted."}, {"k": "c3m6q11", "lo": "LO3", "q": "Event 41 fired. What have you learned?", "o": ["the machine bluescreened", "the machine shut down without a clean shutdown — and nothing else yet", "the PSU failed", "Windows updated"], "a": 1, "why": "It records the fact, not the reason. BugcheckCode 0 points at power, non-zero at a crash with a dump."}, {"k": "c3m6q12", "lo": "LO3", "q": "Which event tells you a process initiated the shutdown?", "o": ["41", "6008", "1074", "1001"], "a": 2, "why": "1074 names the process. A 1074 at 03:14 usually means Windows Update, and there is no hardware fault to chase."}, {"k": "c3m6q13", "lo": "LO3", "q": "A USB device does not work. What is the right first tool?", "o": ["Event Viewer", "Device Manager — the device and its driver status", "Reliability Monitor", "sfc"], "a": 1, "why": "Present and no driver is a Device Manager question. Reading logs first is how a five-minute fix becomes an hour."}, {"k": "c3m6q14", "lo": "LO3", "q": "Which Linux file holds nearly everything and should be read first?", "o": ["/var/log/auth.log", "/var/log/kern.log", "/var/log/syslog", "/var/log/dmesg"], "a": 2, "why": "syslog is the comprehensive one; auth.log, kern.log and dmesg are the focused ones for a specific question."}, {"k": "c3m6q15", "lo": "LO3", "q": "What problem does centralised logging solve?", "o": ["disk space", "being able to search and correlate events across a fleet instead of one machine at a time", "log encryption", "time zones"], "a": 1, "why": "One machine's log answers what happened here. A collector answers what happened everywhere at 03:12."}, {"k": "c3m6q16", "lo": "LO4", "q": "Which one-line distinction is correct?", "o": ["an image is a copy of a drive; a clone is a backup of a machine", "an image is a backup of a machine; a clone is a copy of a drive", "they are the same thing at different speeds", "a clone is a compressed image"], "a": 1, "why": "An image is a file with history that can travel. A clone is a disk replacing another disk, one instant, no history."}, {"k": "c3m6q17", "lo": "LO4", "q": "A drive is failing but still readable. What do you do?", "o": ["clone it immediately", "image it with a tool that tolerates read errors, then work from the image", "run chkdsk on it", "format it"], "a": 1, "why": "Cloning hammers a failing disk and can destroy the last readable copy. ddrescue retries, skips and maps the bad sectors."}, {"k": "c3m6q18", "lo": "LO4", "q": "Why is a virtual machine snapshot not a backup?", "o": ["it is too large", "it lives on the same disk as the machine it protects", "it expires", "it is not compressed"], "a": 1, "why": "Lose the disk and the snapshot goes with it. It is fast rollback — valuable, and not a second copy."}, {"k": "c3m6q19", "lo": "LO4", "q": "Which claim about cloning is NOT reliable?", "o": ["a clone replaces the drive", "cloning is always faster than imaging", "a clone is one moment in time", "a clone carries hardware identity"], "a": 1, "why": "Speed depends on data volume and path, not on the technique. Modern clones copy used blocks only; dd copies every sector."}, {"k": "c3m6q20", "lo": "LO4", "q": "A restored Windows install fails with INACCESSIBLE_BOOT_DEVICE on different hardware. Why?", "o": ["the image is corrupt", "the install carries storage-controller drivers and machine identity from the old hardware", "Windows is not licensed for VMs", "the disk is too small"], "a": 1, "why": "Restoring to dissimilar hardware needs driver injection, or sysprep /generalize before imaging."}, {"k": "c3m6q21", "lo": "LO5", "q": "Which of these is NOT a reason to reinstall?", "o": ["the fault reproduces on a clean profile", "it is cheaper than tracing an obscure fault", "the user would prefer a new machine", "you can name what will be different afterwards"], "a": 2, "why": "Preference is not a diagnosis. Rebuild when it is systemic, reproducible and cheaper — and never before the data is safe."}, {"k": "c3m6q22", "lo": "LO5", "q": "What comes before any rebuild?", "o": ["a new licence", "confirmation the user's data is safe, offline storage is disconnected and configuration is recorded", "a BIOS update", "a fresh image"], "a": 1, "why": "Rebuilding a machine whose data was only on it is a loss, not a repair. That is the one unconditional step."}]);
+
+</script>
+</body>
+</html>

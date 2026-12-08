@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>The Bits and Bytes of Computer Networking — Troubleshooting and the Future of Networking, Module 6 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+/* ============================================================
+   Field Plates — the 2026-11-10 visual pass.
+   Tokens: none added. Every colour below is an Anchor token.
+   ============================================================ */
+
+/* ---- M6: grain ---- */
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- the mark, at any size ---- */
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+/* ---------- M1: masthead ---------- */
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+/* ---------- the front door is a document, not a stack of boxes ---------- */
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+/* ---------- M2/M3: plate cards ---------- */
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+/* ---------- M4: module tiles ---------- */
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+/* ---------- module page header ---------- */
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+/* ---------- M5: the route ---------- */
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 2 — Bits and Bytes · Module 6 — Troubleshooting and the Future of Networking</span>
+  <nav><a href="index.html">Course 2</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-introduction.html">M1</a><a href="m2-network-layer.html">M2</a><a href="m3-transport-application.html">M3</a><a href="m4-networking-services.html">M4</a><a href="m5-connecting-internet.html">M5</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19.6 4.4a4.6 4.6 0 0 1-5.9 5.9L5.2 18.8a1.5 1.5 0 0 1-2.1-2.1l8.5-8.5A4.6 4.6 0 0 1 17.5 2.3Z"/></svg></span><div style="min-width:0"><p class="pe">Course 2 &middot; Module 6</p><h1>Troubleshooting and the Future of Networking</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>use ping, traceroute, nslookup, ipconfig and netstat to localise a fault</li><li>read an <span class="ac" data-full="IPv6" data-desc="the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse…">IPv6</span> address and explain why it exists</li><li>explain what dual-stack means</li><li>describe the <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span> and cloud trends and the problems they create</li><li>given a symptom, choose the next command</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 9 facts</span>
+        <div class="kv lfacts"><div class="k">ping</div><div><span class="ac" data-full="Internet Control Message Protocol" data-desc="error and diagnostic messages; ping and traceroute are built on it">ICMP</span> echo request and reply: is the host reachable, and how long is the round trip. Many firewalls drop it, so no reply is not proof of a dead host.</div><div class="k">traceroute / tracert</div><div>shows every hop, so you can see where latency jumps or the path stops.</div><div class="k">nslookup / dig</div><div>asks <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span> directly. It separates &#x27;the name does not resolve&#x27; from &#x27;the host is down&#x27;.</div><div class="k">ipconfig / ip</div><div>your address, mask, gateway and DNS servers, and whether <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span> gave them. `ipconfig /release` then `/renew` is the first DHCP fix.</div><div class="k">netstat / ss</div><div>which ports are listening and which connections exist - the difference between &#x27;the service is down&#x27; and &#x27;the firewall blocks it&#x27;.</div><div class="k">IPv6</div><div>128 bits, eight groups of four hex digits, `::` collapses one run of zeros. Autoconfigured, and large enough that <span class="ac" data-full="Network Address Translation" data-desc="lets many private hosts share one public address">NAT</span> stops being necessary.</div><div class="k">Dual stack</div><div>running <span class="ac" data-full="IPv4" data-desc="the 32-bit address the internet still mostly runs on: four octets written in dotted decimal, about 4.29 billion in total, which is why private ranges…">IPv4</span> and IPv6 at the same time, which is how the transition is actually happening.</div><div class="k">IoT</div><div>cheap network devices with weak defaults and no patch cycle. Segment them onto their own network.</div><div class="k">The order</div><div>link light and cable, then local address, then gateway, then DNS, then a remote <span class="ac" data-full="Internet Protocol" data-desc="the connectionless layer 3 protocol that addresses and routes packets between networks.">IP</span>, then the application.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Reading a failed ping as a dead host. Plenty of hosts and firewalls drop ICMP and answer everything else perfectly.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="start" class=""><h2>Troubleshooting is a sequence, not a bag of commands</h2><p class="lede">Six questions, asked in this order, each one ruling out a layer. The commands are just how you ask.</p>
+    <p>Every "the network is broken" ticket is the same question at a different layer. Answer them in order
+    and you never change two things at once or chase a fault you already ruled out.</p>
+    <table>
+      <tr><th>#</th><th>Question</th><th>How you ask it</th><th>What a failure proves</th></tr>
+      <tr><td>1</td><td>Is the link up?</td><td>Link light, cable, adapter enabled, right <span class="ac" data-full="Service Set Identifier" data-desc="the Wi-Fi network name devices see and join">SSID</span></td><td>Layer 1, or the switch port - nothing above it can work</td></tr>
+      <tr><td>2</td><td>Do I have a valid local address?</td><td><span class="mono">ipconfig /all</span>, <span class="mono">ip a</span></td><td>A <span class="mono">169.254</span> address means <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span> never answered</td></tr>
+      <tr><td>3</td><td>Can I reach the gateway?</td><td><span class="mono">ping</span> the default gateway</td><td>The <span class="ac" data-full="Local Area Network" data-desc="one local network - office, floor, home">LAN</span>, the switch, the <span class="ac" data-full="Virtual LAN" data-desc="a logical network carved out of a switch, independent of cabling">VLAN</span> or the access point</td></tr>
+      <tr><td>4</td><td>Can I reach the internet by address?</td><td><span class="mono">ping 8.8.8.8</span></td><td>Routing, <span class="ac" data-full="Network Address Translation" data-desc="lets many private hosts share one public address">NAT</span> or the provider - not <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span></td></tr>
+      <tr><td>5</td><td>Can I resolve a name?</td><td><span class="mono">nslookup example.com</span></td><td>DNS and nothing else, because 4 already passed</td></tr>
+      <tr><td>6</td><td>Is it the application?</td><td>The app's own port, its logs, another client</td><td>The network is fine; the service or the client is not</td></tr>
+    </table>
+    <div class="big60">
+      <b>The classic two-ping test.</b> <span class="mono">ping 8.8.8.8</span> works and
+      <span class="mono">ping google.com</span> fails. That pair is not ambiguous: addressing and routing are
+      fine, and the fault is name resolution. Say that sentence in an interview and you have demonstrated
+      the method, not a memorised command.
+    </div>
+    <div class="kv">
+      <div class="k">When every rung passes</div><div>On my own network, video playback stalled for hundreds of milliseconds at a time with zero packet loss. Every rung above came back clean and the server measured idle. The cause was the radio: it had picked a channel shared with radar, and the radar protection pauses transmission instead of dropping packets. The lesson is that the last rung is not another command — it is a measurement of the right thing. One ping says almost nothing; a hundred replies with a spread in them says where to look.</div>
+    </div>
+    <p class="src">Course 2 Module 6 covers verifying connectivity with ping and <span class="ac" data-full="Internet Control Message Protocol" data-desc="error and diagnostic messages; ping and traceroute are built on it">ICMP</span>, traceroute, testing
+    port connectivity, DNS tools, the hosts file, then <span class="ac" data-full="IPv6" data-desc="the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse…">IPv6</span>, the cloud and <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span>. A+ Core 1 objective 5.0 is
+    the same territory from the exam's side.</p>
+    </section><section id="icmp" class=""><h2>ICMP: how the network tells you what went wrong</h2><p class="lede">Ping is not a protocol of its own. It is one message type inside <span class="ac" data-full="Internet Control Message Protocol" data-desc="error and diagnostic messages; ping and traceroute are built on it">ICMP</span>, and knowing the rest is what turns a timeout into a diagnosis.</p>
+    <p><b>ICMP</b> - Internet Control Message <span class="ac" data-full="Protocol" data-desc="an agreed set of rules for communication. Also a header field: in IP it names what is inside the packet (TCP is 6, UDP is 17, ICMP is 1), and in a…">Protocol</span> - is the reporting channel for <span class="ac" data-full="Internet Protocol" data-desc="the connectionless layer 3 protocol that addresses and routes packets between networks.">IP</span>. It carries no user
+    data; it carries reasons. Destination unreachable, time exceeded, redirect, and the echo request and
+    reply that ping uses.</p>
+    <table>
+      <tr><th>Field</th><th>What it holds</th></tr>
+      <tr><td><b>Type</b></td><td>The kind of message - 8 is echo request, 0 is echo reply, 3 is destination unreachable, 11 is time exceeded</td></tr>
+      <tr><td><b>Code</b></td><td>A finer reason inside that type, such as which kind of unreachable</td></tr>
+      <tr><td><b>Checksum</b></td><td>Integrity of the ICMP message itself</td></tr>
+      <tr><td><b>Rest of header</b></td><td>Type-specific extra data - for time exceeded, unused; for others, a pointer or a gateway</td></tr>
+      <tr><td><b>Data</b></td><td>The whole IP header plus the first <b>eight bytes</b> of the packet that failed, so the sender can tell exactly which transmission the error refers to</td></tr>
+    </table>
+    <h3>What ping proves, and what it does not</h3>
+    <div class="kv">
+      <div class="k">Reply</div><div>The host is reachable, the path works in both directions, and you get a round-trip time. <span class="ac" data-full="Time To Live" data-desc="8 bits; every router decrements it, and at zero the packet is dropped">TTL</span> in the reply hints at the operating system and the hop count.</div>
+      <div class="k">No reply</div><div><b>Not proof the host is down.</b> Plenty of hosts and firewalls drop ICMP and answer everything else perfectly. Silence means "unknown", not "dead".</div>
+      <div class="k">Loopback first</div><div><span class="mono">ping 127.0.0.1</span> tests your own stack. If that fails, nothing else on the list is worth running.</div>
+      <div class="k">Platform difference</div><div>Linux and macOS ping until you stop it. Windows sends <b>four</b> echo requests and stops - which is why "it only sends four" is not a fault.</div>
+    </div>
+    </section><section id="traceroute" class=""><h2>Traceroute: finding the hop where it dies</h2><p class="lede">One mechanism, three names, and an output that answers where rather than whether.</p>
+    <p>Traceroute abuses <b><span class="ac" data-full="Time To Live" data-desc="8 bits; every router decrements it, and at zero the packet is dropped">TTL</span></b> deliberately. It sends a packet with TTL 1: the first router decrements it
+    to zero, discards it, and sends back an <span class="ac" data-full="Internet Control Message Protocol" data-desc="error and diagnostic messages; ping and traceroute are built on it">ICMP</span> <b>time exceeded</b>. Then TTL 2, and so on. Each step
+    reveals one more hop. It sends <b>three</b> probes per hop, which is why each line shows three times.</p>
+    <table>
+      <tr><th>Platform</th><th>Command</th><th>What it sends by default</th></tr>
+      <tr><td>Linux / macOS</td><td><span class="mono">traceroute</span></td><td><span class="ac" data-full="User Datagram Protocol" data-desc="connectionless transport; fast, no delivery guarantee">UDP</span> to high port numbers</td></tr>
+      <tr><td>Windows</td><td><span class="mono">tracert</span></td><td>ICMP echo requests</td></tr>
+      <tr><td>Either</td><td><span class="mono">mtr</span> (Linux/macOS), <span class="mono">pathping</span> (Windows)</td><td>Continuous or sampled tracing, so you see change over time</td></tr>
+    </table>
+    <div class="kv">
+      <div class="k">Reading it</div><div>The hop where the times jump or the replies stop is the answer. A single <span class="mono">*</span> in the middle is often a router configured not to answer - the path can still work.</div>
+      <div class="k">Asterisks all the way</div><div>Usually ICMP filtering, not a dead network. Check whether the destination itself answers a ping before concluding anything.</div>
+      <div class="k">Asymmetry</div><div>The path out is not the path back. Traceroute only shows the outbound direction.</div>
+    </div>
+    </section><section id="order-game" class=""><h2>Drill: the ladder, in order</h2><p class="lede">Six rungs. If you can order them, you can answer how-would-you-troubleshoot for any X.</p><div class="game" id="gLadder"><div class="gtitle"><b>Order the troubleshooting ladder</b></div><p class="ghint">Click two tiles to swap them, then check.</p><div id="ladderHost"></div></div></section><section id="ports" class=""><h2>Testing a port: is the service listening, or is something blocking it?</h2><p class="lede">Ping says the host is up. These tools say whether the application behind it is answering.</p>
+    <table>
+      <tr><th>Tool</th><th>Platform</th><th>What it answers</th></tr>
+      <tr><td><span class="mono">Test-NetConnection host -Port 443</span></td><td>Windows (PowerShell)</td><td>Reachability plus a <span class="ac" data-full="Transmission Control Protocol" data-desc="connection-oriented transport; guarantees order and delivery">TCP</span> handshake to that port. Without <span class="mono">-Port</span> it behaves like a chatty ping.</td></tr>
+      <tr><td><span class="mono">nc -z host 443</span></td><td>Linux / macOS</td><td>Zero-I/O scan: did the TCP connection open. Add <span class="mono">-v</span> for a sentence instead of silence.</td></tr>
+      <tr><td><span class="mono">netstat -ano</span> / <span class="mono">ss -tulpn</span></td><td>Windows / Linux</td><td>Which ports are <b>listening</b> on this machine, and which process owns them. The difference between "the service is down" and "the firewall blocks it".</td></tr>
+      <tr><td><span class="mono">telnet host 25</span></td><td>Anything, if installed</td><td>A crude port test, and a way to read a mail server's greeting banner. Disabled by default on modern Windows.</td></tr>
+    </table>
+    <div class="big60">
+      <b>Three different failures, three different sentences.</b> Connection <i>refused</i> means something
+      answered and said no - usually nothing listening. A <i>timeout</i> means nothing answered at all -
+      usually a firewall dropping silently. A <i>reset</i> mid-conversation means something killed the
+      session. Naming which one you saw is the whole skill.
+    </div>
+    <p class="src">The same logic is why <span class="mono">netstat</span> matters on the server side: if the
+    port is not in LISTEN, no amount of firewall work will help.</p>
+    </section><section id="dns-tools" class=""><h2>DNS tools, the hosts file, and public resolvers</h2><p class="lede">Proving that a name resolves, proving which server answered, and knowing what is checked before <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span> even runs.</p>
+    <h3>nslookup, and its interactive mode</h3>
+    <p><span class="mono">nslookup example.com</span> asks your configured resolver and prints the answer plus
+    which server gave it. Interactive mode (<span class="mono">nslookup</span> on its own, then
+    <span class="mono">set type=MX</span>) lets you query record types one after another, and
+    <span class="mono">set debug</span> shows everything the tool can see.</p>
+    <div class="kv">
+      <div class="k">The test that separates two faults</div><div><span class="mono">nslookup name</span> fails and <span class="mono">nslookup name 8.8.8.8</span> works: your resolver is the problem, not the domain.</div>
+      <div class="k">Reverse lookup</div><div><span class="mono">nslookup 8.8.8.8</span> asks for the <span class="ac" data-full="Pointer record" data-desc="reverse DNS: address to name, used by mail servers to check a sender">PTR</span>. If it fails while forward lookup works, the address block's owner has no PTR - common, and not your fault.</div>
+      <div class="k">Caching</div><div><span class="mono">ipconfig /flushdns</span> clears the local cache. It does nothing to the <span class="ac" data-full="Internet Service Provider" data-desc="the company that sells you the connection to the internet">ISP</span>'s resolver, which is why "I flushed it" often changes nothing.</div>
+      <div class="k">dig</div><div>The same job with more control and cleaner output. <span class="mono">dig +short</span> for the answer, <span class="mono">dig @8.8.8.8</span> to choose the server.</div>
+    </div>
+    <h3>The hosts file still runs first</h3>
+    <p>Before any DNS query, the <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span> checks a local file: <span class="mono">C:\Windows\System32\drivers\etc\hosts</span>
+    on Windows, <span class="mono">/etc/hosts</span> on Linux and macOS. Each line is an address followed by
+    names. It is how <span class="mono">localhost</span> resolves without a server, and it is a favourite target
+    for malware because an entry there overrides DNS entirely.</p>
+    <p>It is also a legitimate troubleshooting tool: an entry in the hosts file forces one machine to resolve a
+    name to a specific address, which proves whether DNS is the fault without touching a server.</p>
+    <h3>Public resolvers, for testing and as a backup</h3>
+    <p><span class="mono">8.8.8.8</span> and <span class="mono">8.8.4.4</span> are Google's.
+    <span class="mono">4.2.2.1</span> through <span class="mono">4.2.2.6</span> are Level 3's, unofficial for
+    years and still widely memorised. Use one to test, not as a permanent substitute for a resolver your
+    organisation controls - and never one you cannot name the operator of.</p>
+    </section><section id="tools-game" class=""><h2>Drill: which tool answers that question</h2><p class="lede">Six symptoms, six commands. This is the given-a-symptom-choose-the-command objective.</p><div class="game" id="gTools"><div class="gtitle"><b>Symptom to tool</b></div><p class="ghint">Click a symptom, then the command you would run.</p><div id="toolsHost"></div></div></section><section id="ipv6" class=""><h2>IPv6: the address that ends the shortage</h2><p class="lede">128 bits instead of 32, a notation you have to be able to shorten by hand, and no <span class="ac" data-full="Network Address Translation" data-desc="lets many private hosts share one public address">NAT</span> required.</p>
+    <p><span class="ac" data-full="IPv4" data-desc="the 32-bit address the internet still mostly runs on: four octets written in dotted decimal, about 4.29 billion in total, which is why private ranges…">IPv4</span> ran out because 4.29 billion addresses is not many when every phone, laptop, thermostat and
+    camera wants one. <span class="ac" data-full="IPv6" data-desc="the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse…">IPv6</span> uses <b>128 bits</b> - eight groups of four hexadecimal digits - which is
+    2<sup>96</sup> times the IPv4 space. That is not an improvement; it is a different order of magnitude.</p>
+    <h3>The two shortening rules</h3>
+    <div class="kv">
+      <div class="k">Rule 1</div><div>Drop <b>leading</b> zeros inside any group. <span class="mono">0db8</span> becomes <span class="mono">db8</span>, <span class="mono">0000</span> becomes <span class="mono">0</span>. Trailing zeros must stay.</div>
+      <div class="k">Rule 2</div><div>Replace <b>one</b> run of consecutive all-zero groups with <span class="mono">::</span>. Only one, ever - two double-colons would make the address ambiguous.</div>
+      <div class="k">Worked</div><div><span class="mono">2001:0db8:0000:0000:0000:ff00:0012:3456</span> → <span class="mono">2001:db8:0:0:0:ff00:12:3456</span> → <span class="mono">2001:db8::ff00:12:3456</span></div>
+    </div>
+    <div class="big60 r">
+      <b>Correction, and it is worth knowing exactly.</b> The IPv6 loopback is sometimes written as
+      "31 zeros with the final digit being 1". It is <b>127 zeros and a 1</b> - the address is 128 bits, and
+      every bit except the last is zero. Shortened, that is <span class="mono">::1</span>, which is why the
+      error hides.
+    </div>
+    <h3>The ranges worth recognising</h3>
+    <table>
+      <tr><th>Prefix</th><th>What it is</th><th>Its IPv4 counterpart</th></tr>
+      <tr><td><span class="mono">::1/128</span></td><td>Loopback</td><td>127.0.0.1</td></tr>
+      <tr><td><span class="mono">FE80::/10</span></td><td>Link-local - every interface makes one automatically, not routable</td><td>169.254.0.0/16</td></tr>
+      <tr><td><span class="mono">FF00::/8</span></td><td>Multicast (IPv6 has no broadcast)</td><td>224.0.0.0/4</td></tr>
+      <tr><td><span class="mono">2001:db8::/32</span></td><td>Documentation and examples only</td><td>192.0.2.0/24</td></tr>
+      <tr><td><span class="mono">::ffff:0:0/96</span></td><td>IPv4-mapped, so an IPv4 address can be written in IPv6 form</td><td>-</td></tr>
+    </table>
+    <h3>What is genuinely different, in four lines</h3>
+    <ul>
+      <li><b>No broadcast.</b> Multicast and, for finding neighbours, <b>NDP</b> - neighbour discovery - which does what <span class="ac" data-full="Address Resolution Protocol" data-desc="the protocol that finds the MAC address for an IP already known to be on the local link: broadcast the question, and the owner answers directly.">ARP</span> did.</li>
+      <li><b>No NAT required.</b> There are enough addresses for every device to have a real one. A firewall still decides what may reach it.</li>
+      <li><b><span class="ac" data-full="Stateless Address Autoconfiguration" data-desc="IPv6 builds its own address from a router advertisement plus its interface identifier - no DHCP server">SLAAC</span>.</b> A host can build its own address from the network prefix the router advertises, with no <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span> server at all. DHCPv6 exists, but it is optional.</li>
+      <li><b>The header is simpler.</b> Fixed 40 bytes, no header checksum, and extension headers chained through the <b>Next Header</b> field. <b>Hop Limit</b> is <span class="ac" data-full="Time To Live" data-desc="8 bits; every router decrements it, and at zero the packet is dropped">TTL</span> with an honest name.</li>
+    </ul>
+    </section><section id="ipv6-game" class=""><h2>Drill: shorten and expand</h2><p class="lede">Rule 1, rule 2, and the one-run-only trap. Do it by hand until it is boring.</p><div class="game" id="gV6"><div class="gtitle"><b><span class="ac" data-full="IPv6" data-desc="the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse…">IPv6</span> notation</b></div><p class="ghint">Click an address, then its shortened or expanded form.</p><div id="v6Host"></div></div></section><section id="dual-stack" class=""><h2>Living with both: dual stack, tunnels and the transition</h2><p class="lede">How the internet is actually moving, which is not by switching over on a Tuesday.</p>
+    <p><b>Dual stack</b> is the answer: a host or a network runs <span class="ac" data-full="IPv4" data-desc="the 32-bit address the internet still mostly runs on: four octets written in dotted decimal, about 4.29 billion in total, which is why private ranges…">IPv4</span> and <span class="ac" data-full="IPv6" data-desc="the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse…">IPv6</span> at the same time, and the
+    operating system prefers IPv6 when it works. Almost every modern client does this, which is why IPv6 can
+    be "deployed" without anyone noticing.</p>
+    <table>
+      <tr><th>Mechanism</th><th>What it does</th><th>Where you meet it</th></tr>
+      <tr><td><b>Dual stack</b></td><td>Both protocols, natively, on the same interface</td><td>Any modern <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span> and most ISPs</td></tr>
+      <tr><td><b>IPv6 tunnel</b></td><td>IPv6 packets carried inside IPv4 packets, unwrapped at the far end</td><td>An <span class="ac" data-full="Internet Service Provider" data-desc="the company that sells you the connection to the internet">ISP</span> that has not deployed IPv6</td></tr>
+      <tr><td><b>Tunnel broker</b></td><td>A service that provides the tunnel endpoints so you need no extra equipment</td><td>Home labs and small networks</td></tr>
+      <tr><td><b>6in4 / TSP / AYIYA</b></td><td>The competing tunnel protocols - configured, negotiated, or "anything in anything"</td><td>Legacy tunnel setups; 6in4 is the common one</td></tr>
+      <tr><td><b>NAT64 / DNS64</b></td><td>Lets an IPv6-only client reach an IPv4-only server by translating at the edge</td><td>Mobile carriers that went IPv6-first</td></tr>
+    </table>
+    <div class="big60">
+      <b>Why this matters on a helpdesk:</b> a dual-stack machine can resolve a name to an <span class="ac" data-full="IPv6 Address record" data-desc="the DNS record mapping a name to an IPv6 address; A is the IPv4 one">AAAA</span> record, fail to
+      route IPv6, and stall for seconds before falling back to IPv4. "It is slow to start and then fine" is a
+      real IPv6 symptom, not a mystery.
+    </div>
+    </section><section id="cloud" class=""><h2>The cloud, and what somebody else's computer actually means</h2><p class="lede">Virtualisation is the mechanism; the service models are just a line drawn at who administers what.</p>
+    <p>Cloud computing is renting computing - servers, storage, services - from a provider's data centre,
+    on demand. The mechanism underneath is <b>virtualisation</b>: a <b>hypervisor</b> runs many guest
+    operating systems on one physical host, each believing it has the hardware to itself.</p>
+    <table>
+      <tr><th>Model</th><th>You manage</th><th>The provider manages</th><th>Example</th></tr>
+      <tr><td><b><span class="ac" data-full="Infrastructure as a Service" data-desc="you rent the compute, storage and network">IaaS</span></b></td><td>The <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span>, the runtime, the application, the data</td><td>Hardware, network, storage, the hypervisor</td><td>A virtual machine in Azure or AWS</td></tr>
+      <tr><td><b><span class="ac" data-full="Platform as a Service" data-desc="the vendor runs the runtime; you bring the app">PaaS</span></b></td><td>The application and its data</td><td>Everything below, including the OS and scaling</td><td>App Service, Heroku</td></tr>
+      <tr><td><b><span class="ac" data-full="Software as a Service" data-desc="you use the software; the vendor runs everything">SaaS</span></b></td><td>Your data, your users and your access rules</td><td>All of it</td><td>Microsoft 365, Google Workspace</td></tr>
+    </table>
+    <div class="kv">
+      <div class="k">Private / public / hybrid</div><div>Private: your infrastructure, cloud-style automation. Public: shared provider infrastructure. Hybrid: both, joined - which is where most organisations actually end up.</div>
+      <div class="k"><span class="ac" data-full="Virtual Desktop Infrastructure" data-desc="each user&#x27;s desktop runs as a VM in the data centre; the endpoint is a thin client">VDI</span></div><div>Each user's desktop runs as a virtual machine in a data centre. Central control, central cost, and a thin client becomes enough.</div>
+      <div class="k">The trap</div><div>Shared responsibility moves <b>operations</b>, never <b>accountability</b>. A leaked shared password is your incident even though the servers are somebody else's.</div>
+      <div class="k">The support reality</div><div>Cloud outages happen and you cannot fix them - you can only communicate, fail over, and know which of your services depend on which provider.</div>
+    </div>
+    </section><section id="cloud-game" class=""><h2>Drill: IaaS, PaaS or SaaS</h2><p class="lede">Nine statements, three buckets. The exam asks exactly this.</p><div class="game" id="gCloud"><div class="gtitle"><b>Cloud model sorter</b></div><p class="ghint">Click a statement, then the model it belongs to.</p><div id="cloudHost"></div></div></section><section id="cheat" class=""><h2>One-page cheat sheet</h2><p class="lede">The commands and the numbers, without the explanation.</p>
+    <table>
+      <tr><th>Question</th><th>The command</th><th>What to read in the answer</th></tr>
+      <tr><td>Is my own stack working?</td><td><span class="mono">ping 127.0.0.1</span> / <span class="mono">ping ::1</span></td><td>Loopback failure = the local stack, nothing further matters</td></tr>
+      <tr><td>Do I have a valid address?</td><td><span class="mono">ipconfig /all</span>, <span class="mono">ip a</span></td><td>169.254 = <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span> never answered</td></tr>
+      <tr><td>Is the host reachable?</td><td><span class="mono">ping host</span></td><td>No reply is not proof of death - <span class="ac" data-full="Internet Control Message Protocol" data-desc="error and diagnostic messages; ping and traceroute are built on it">ICMP</span> may be filtered</td></tr>
+      <tr><td>Where does the path break?</td><td><span class="mono">tracert</span> / <span class="mono">traceroute</span></td><td>The hop where times jump or replies stop</td></tr>
+      <tr><td>Is the service listening?</td><td><span class="mono">Test-NetConnection host -Port N</span>, <span class="mono">nc -z host N</span></td><td>Refused = nothing listening; timeout = filtered</td></tr>
+      <tr><td>Which port is open here?</td><td><span class="mono">netstat -ano</span>, <span class="mono">ss -tulpn</span></td><td>LISTEN means the service is up, whatever the firewall says</td></tr>
+      <tr><td>Does the name resolve?</td><td><span class="mono">nslookup name</span>, <span class="mono">dig</span></td><td>Which server answered, and whether it is yours</td></tr>
+      <tr><td>Is my resolver the problem?</td><td><span class="mono">nslookup name 8.8.8.8</span></td><td>Works externally, fails locally = your resolver</td></tr>
+      <tr><td>Did I already cache a bad answer?</td><td><span class="mono">ipconfig /flushdns</span></td><td>Only clears the local cache, not the <span class="ac" data-full="Internet Service Provider" data-desc="the company that sells you the connection to the internet">ISP</span>'s</td></tr>
+      <tr><td>What is in <span class="ac" data-full="IPv6" data-desc="the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse…">IPv6</span>?</td><td><span class="mono">ipconfig</span>, <span class="mono">ip -6 addr</span></td><td>FE80:: = link-local, which every interface has</td></tr>
+    </table>
+    <table>
+      <tr><th>Number</th><th>Value</th></tr>
+      <tr><td>IPv6 address length</td><td>128 bits, eight groups of four hex digits</td></tr>
+      <tr><td>IPv6 loopback</td><td><span class="mono">::1</span> - 127 zeros and a 1</td></tr>
+      <tr><td>IPv6 link-local</td><td><span class="mono">FE80::/10</span></td></tr>
+      <tr><td>IPv6 multicast</td><td><span class="mono">FF00::/8</span></td></tr>
+      <tr><td>Documentation prefix</td><td><span class="mono">2001:db8::/32</span></td></tr>
+      <tr><td>IPv6 header</td><td>Fixed 40 bytes, Next Header chain, Hop Limit instead of <span class="ac" data-full="Time To Live" data-desc="8 bits; every router decrements it, and at zero the packet is dropped">TTL</span></td></tr>
+      <tr><td>ICMP echo request / reply</td><td>Type 8 / type 0</td></tr>
+      <tr><td>ICMP time exceeded</td><td>Type 11 - what traceroute deliberately provokes</td></tr>
+      <tr><td>Traceroute probes per hop</td><td>Three</td></tr>
+      <tr><td>Windows ping default</td><td>Four echo requests</td></tr>
+    </table>
+    </section><section id="blitz" class=""><h2>Drill: the 75-second recall</h2><p class="lede"><span class="ac" data-full="Internet Control Message Protocol" data-desc="error and diagnostic messages; ping and traceroute are built on it">ICMP</span> types, the tools, <span class="ac" data-full="IPv6" data-desc="the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse…">IPv6</span> notation and the cloud models. Memorisation, so make it a race.</p><div class="game" id="gBlitz"><div class="gtitle"><b>Troubleshooting blitz</b></div><p class="ghint">Pick the right answer before the clock runs out. Wrong answers cost time, not points.</p><div id="blitzHost"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 47 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 47 cards</b></div><p class="ghint">One question per card: <b>44</b> ask you to define a term, <b>3</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 6 quiz — 25 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 2, Module 6 — Troubleshooting and the Future of Networking.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by <b>pi-agent</b> driving <b>DeepSeek-V4.1-Flash-1017</b>
+  (Unsloth <code>UD-Q3_K_XL</code>) on the author's own machine, under his direction and review. No Claude,
+  OpenAI or other hosted model wrote any of it, and no page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c2m6 ---- */
+
+/* ---- the ladder ---- */
+orderGame('#ladderHost','Put the troubleshooting ladder in order.',[
+  'Is the link up? Cable, link light, adapter enabled, right network',
+  'Do I have a valid address? ipconfig /all - and 169.254 means DHCP did not answer',
+  'Can I reach the default gateway? That tests the LAN, switch and VLAN',
+  'Can I reach the internet by address? 8.8.8.8 - that tests routing, NAT and the provider',
+  'Can I resolve a name? nslookup - and only now is DNS the suspect',
+  'Is the application itself answering? Its port, its logs, another client'
+],'ladder');
+
+/* ---- symptom to tool ---- */
+matchGame('#toolsHost',[
+  {t:'The site loads by IP but not by name',m:'nslookup'},
+  {t:'It is slow at one point in the path, not everywhere',m:'tracert / traceroute'},
+  {t:'The service may be listening but the firewall blocks it',m:'Test-NetConnection -Port / nc -z'},
+  {t:'Which process owns port 8080 on this server',m:'netstat -ano / ss -tulpn'},
+  {t:'A name resolves here and not there',m:'nslookup name 8.8.8.8'},
+  {t:'I changed a record and my machine still has the old answer',m:'ipconfig /flushdns'}]);
+
+/* ---- IPv6 notation ---- */
+matchGame('#v6Host',[
+  {t:'2001:0db8:0000:0000:0000:ff00:0012:3456',m:'2001:db8::ff00:12:3456'},
+  {t:'0000:0000:0000:0000:0000:0000:0000:0001',m:'::1'},
+  {t:'fe80:0000:0000:0000:0202:b3ff:fe1e:8329',m:'fe80::202:b3ff:fe1e:8329'},
+  {t:'::1',m:'the loopback - 127 zeros and a 1'},
+  {t:'FE80::/10',m:'link-local, made by every interface automatically'},
+  {t:'FF00::/8',m:'multicast - IPv6 has no broadcast'},
+  {t:'2001:db8::/32',m:'documentation and examples only'}]);
+
+/* ---- cloud models ---- */
+sortGame('#cloudHost',
+  [{id:'i',name:'IaaS'},{id:'p',name:'PaaS'},{id:'s',name:'SaaS'}],
+  [{t:'You get virtual machines and still patch the OS',b:'i'},
+   {t:'A droplet, an EC2 instance, a VM in Azure',b:'i'},
+   {t:'You push code and get a URL; the runtime is theirs',b:'p'},
+   {t:'Heroku, App Service, Elastic Beanstalk',b:'p'},
+   {t:'The finished application in a browser',b:'s'},
+   {t:'Microsoft 365, Google Workspace, Salesforce',b:'s'},
+   {t:'You still own the data, the identities and the access rules in all three',b:'s'}]);
+
+/* ---- the 75-second recall blitz ---- */
+blitz('#blitzHost',[
+  {q:'What does ICMP actually do?',o:['Reports why a packet failed','Carries user data','Resolves names','Assigns addresses'],a:'Reports why a packet failed'},
+  {q:'What is an ICMP echo request?',o:['Type 8','Type 0','Type 11','Type 3'],a:'Type 8'},
+  {q:'A ping gets no reply. What have you proved?',o:['Nothing - ICMP may be filtered','The host is off','The DNS is broken','The gateway is down'],a:'Nothing - ICMP may be filtered'},
+  {q:'How does traceroute discover hops?',o:['It raises the TTL one hop at a time','It asks DNS','It scans ports','It reads the routing table'],a:'It raises the TTL one hop at a time'},
+  {q:'How many probes per hop does traceroute send?',o:['Three','One','Four','Eight'],a:'Three'},
+  {q:'On Windows, the traceroute command is…',o:['tracert','traceroute','tracepath','tracert -all'],a:'tracert'},
+  {q:'Which tool tells you whether a TCP port is open?',o:['Test-NetConnection -Port','ipconfig','nslookup','ping'],a:'Test-NetConnection -Port'},
+  {q:'A connection is refused. What does that usually mean?',o:['Something answered and nothing is listening','A firewall dropped it silently','The DNS is wrong','The cable is out'],a:'Something answered and nothing is listening'},
+  {q:'What does ipconfig /flushdns clear?',o:['The local DNS cache','The ISP resolver','The hosts file','The ARP table'],a:'The local DNS cache'},
+  {q:'Where does the OS look before DNS?',o:['The hosts file','The ARP table','The routing table','The DHCP lease'],a:'The hosts file'},
+  {q:'How long is an IPv6 address?',o:['128 bits','64 bits','32 bits','256 bits'],a:'128 bits'},
+  {q:'What is ::1?',o:['The loopback','The default gateway','A link-local address','A multicast group'],a:'The loopback'},
+  {q:'How many runs of zeros can :: replace?',o:['One','Two','As many as you like','None'],a:'One'},
+  {q:'Which prefix is link-local in IPv6?',o:['FE80::/10','FF00::/8','2001:db8::/32','::1/128'],a:'FE80::/10'},
+  {q:'What is dual stack?',o:['Running IPv4 and IPv6 at the same time','Two NICs','Two DNS servers','A VPN and a LAN'],a:'Running IPv4 and IPv6 at the same time'},
+  {q:'In SaaS, what does the customer still own?',o:['The data, identities and access rules','The hypervisor','The OS','The network'],a:'The data, identities and access rules'}
+],75,'Tools, IPv6 and the cloud, from memory. Seventy-five seconds.');
+
+flashcards('#cardHost', [{"t": "IPv6", "d": "the 128-bit successor to IPv4: eight groups of four hex digits, enough addresses for every device to hold a real one, with `::` allowed to collapse one run of zero groups. Autoconfigured by the router, and it needs no NAT.", "mod": "m6", "cue": "define", "q": "IPv6"}, {"t": "Hosts file", "d": "the plain-text file the OS checks before any DNS query: one address per line followed by the names it belongs to. It is why localhost resolves with no server, and why a line in it overrides DNS entirely.", "mod": "m6", "cue": "define", "q": "Hosts file"}, {"t": "Cloud computing", "d": "renting computing — servers, storage, services — from someone else's data centre, on demand, paying for what you use instead of owning hardware.", "mod": "m6", "cue": "define", "q": "Cloud computing"}, {"t": "Flow label field", "d": "an IPv6 header field that lets a router recognise packets belonging to the same flow and treat them consistently, without inspecting deeper headers.", "mod": "m6", "cue": "define", "q": "Flow label field"}, {"t": "Hexadecimal", "d": "base 16, using 0-9 and A-F. The natural shorthand for binary: one hex digit is exactly four bits, which is why MAC addresses, IPv6 and colour codes are written that way.", "mod": "m6", "cue": "define", "q": "Hexadecimal"}, {"t": "Hop limit field", "d": "IPv6's version of TTL: a counter decremented at every router and discarded at zero. The rename is honest, since it counts hops, not seconds.", "mod": "m6", "cue": "define", "q": "Hop limit field"}, {"t": "Hybrid cloud", "d": "running some workloads in-house and some in a public cloud, with the two joined so they work together. The realistic end state for most organisations.", "mod": "m6", "cue": "define", "q": "Hybrid cloud"}, {"t": "Hypervisor", "d": "the software layer that runs virtual machines, handing each one a share of CPU, memory and devices as if it were alone on the hardware. Type 1 runs on bare metal; type 2 runs on top of an operating system.", "mod": "m6", "cue": "define", "q": "Hypervisor"}, {"t": "ICMP", "d": "The layer 3 helper protocol for reporting problems — unreachable destinations, time exceeded, echo request and reply. Ping and traceroute are ICMP.", "mod": "m6", "cue": "expand", "q": "What does ICMP stand for?", "a": "Internet Control Message Protocol"}, {"t": "ICMP payload", "d": "the data carried inside an ICMP message, which for ping is a timestamp and a sequence number so the round trip can be measured.", "mod": "m6", "cue": "define", "q": "ICMP payload", "x": "ICMP = Internet Control Message Protocol"}, {"t": "IaaS", "d": "renting raw virtual machines, networks and storage and managing everything above them yourself. Most control, most work.", "mod": "m6", "cue": "expand", "q": "What does IaaS stand for?", "a": "Infrastructure as a Service"}, {"t": "Instantiation", "d": "creating a running instance of something defined on paper: a virtual machine from a template, an object from a class.", "mod": "m6", "cue": "define", "q": "Instantiation"}, {"t": "IPv6 tunnel", "d": "carrying IPv6 packets inside IPv4 packets so IPv6 can cross a network that only speaks IPv4, with the tunnel endpoints unwrapping them at the far side.", "mod": "m6", "cue": "define", "q": "IPv6 tunnel"}, {"t": "IPv6 tunnel brokers", "d": "services that give you a tunnelled IPv6 connection when your ISP does not provide native IPv6.", "mod": "m6", "cue": "define", "q": "IPv6 tunnel brokers"}, {"t": "Next header field", "d": "the IPv6 header field naming what follows: another extension header, or the transport protocol carrying the payload (TCP, UDP, ICMPv6).", "mod": "m6", "cue": "define", "q": "Next header field"}, {"t": "Platform as a service", "d": "renting a managed runtime — the OS, database and scaling handled for you — so you deploy code without administering machines.", "mod": "m6", "cue": "define", "q": "Platform as a service"}, {"t": "Private cloud", "d": "cloud-style automation and self-service running on infrastructure one organisation controls, usually in its own data centre.", "mod": "m6", "cue": "define", "q": "Private cloud"}, {"t": "Public cloud", "d": "cloud resources owned by a provider and shared across many customers, reached over the internet. Cheap and elastic, at the cost of control and a dependency.", "mod": "m6", "cue": "define", "q": "Public cloud"}, {"t": "SaaS", "d": "finished software you subscribe to and reach through a browser; someone else runs all of it. Gmail, and most of what people mean by \"the cloud\".", "mod": "m6", "cue": "expand", "q": "What does SaaS stand for?", "a": "Software as a Service"}, {"t": "Virtualization", "d": "running several isolated operating systems on one physical machine by sharing the hardware between them, which is what makes cloud economics work.", "mod": "m6", "cue": "define", "q": "Virtualization"}, {"t": "Platform as a Service (PaaS)", "d": "a managed runtime you deploy code into without managing the servers: App Service, Heroku, Elastic Beanstalk. Saves operational work and hands the platform's constraints to the vendor.", "mod": "m6", "cue": "define", "q": "PaaS", "x": "PaaS = Platform as a Service"}, {"t": "Virtual Desktop Infrastructure (VDI)", "d": "running each user's desktop as a virtual machine in a data centre and streaming the screen to them. Central control and central cost, and the reason a thin client can be enough.", "mod": "m6", "cue": "define", "q": "VDI", "x": "VDI = Virtual Desktop Infrastructure"}, {"t": "ping", "d": "sends ICMP echo requests and reports replies and round-trip time; the first test of \"is anything there at all\".", "mod": "m6", "cue": "define", "q": "ping", "src": "aplus"}, {"t": "tracert", "d": "maps the routers along a path by sending packets with rising hop limits and watching where each one dies.", "mod": "m6", "cue": "define", "q": "tracert", "src": "aplus"}, {"t": "pathping", "d": "tracert plus per-hop loss statistics, so you can tell which hop is actually dropping traffic rather than merely slow.", "mod": "m6", "cue": "define", "q": "pathping", "src": "aplus"}, {"t": "ipconfig", "d": "Windows command for local addressing: /all for full detail, /release and /renew for DHCP, /flushdns to clear the resolver cache.", "mod": "m6", "cue": "define", "q": "ipconfig", "src": "aplus"}, {"t": "ifconfig and ip", "d": "the Unix equivalents; `ip addr`, `ip route` and `ip link` are the modern replacements for ifconfig, which is deprecated.", "mod": "m6", "cue": "define", "q": "ifconfig and ip", "src": "aplus"}, {"t": "nslookup", "d": "queries DNS directly, so you can separate \"the name does not resolve\" from \"the service is down\".", "mod": "m6", "cue": "define", "q": "nslookup", "src": "aplus"}, {"t": "netstat", "d": "lists active connections and listening ports; the quickest way to see what a machine is actually talking to.", "mod": "m6", "cue": "define", "q": "netstat", "src": "aplus"}, {"t": "ARP cache", "d": "the local table of IP-to-MAC mappings; `arp -a` prints it, and a wrong entry explains one host being unreachable while its neighbours are fine.", "mod": "m6", "cue": "define", "q": "ARP cache", "x": "ARP = Address Resolution Protocol", "src": "aplus"}, {"t": "Wi-Fi analyzer", "d": "software that shows nearby networks, channels and signal strength, which is how you find the channel nobody is using.", "mod": "m6", "cue": "define", "q": "Wi-Fi analyzer", "src": "aplus"}, {"t": "Protocol analyzer", "d": "a packet capture and inspection tool (Wireshark being the usual one); the only way to see what is really on the wire.", "mod": "m6", "cue": "define", "q": "Protocol analyzer", "src": "aplus"}, {"t": "Baseline", "d": "a record of normal performance, taken while everything works, so later you can prove what changed rather than guess.", "mod": "m6", "cue": "define", "q": "Baseline", "src": "aplus"}, {"t": "Change management", "d": "the documented process of requesting, approving, scheduling and rolling back changes, which exists because most outages are self-inflicted.", "mod": "m6", "cue": "define", "q": "Change management", "src": "aplus"}, {"t": "Full backup", "d": "copies everything, every time. Slowest to take, fastest to restore.", "mod": "m6", "cue": "define", "q": "Full backup", "src": "aplus"}, {"t": "Incremental backup", "d": "copies only what changed since the last backup of any kind; fast to take, slow to restore because every increment in the chain is needed.", "mod": "m6", "cue": "define", "q": "Incremental backup", "src": "aplus"}, {"t": "Differential backup", "d": "copies everything changed since the last full backup; slower than incremental, but restoring needs only the full plus the latest differential.", "mod": "m6", "cue": "define", "q": "Differential backup", "src": "aplus"}, {"t": "Uninterruptible power supply", "d": "battery backup that rides out short outages and gives a machine time to shut down cleanly instead of losing writes.", "mod": "m6", "cue": "define", "q": "Uninterruptible power supply", "src": "aplus"}, {"t": "Electrostatic discharge", "d": "the static spark that destroys components invisibly; grounded wrist straps and bags exist because it often does not show up until later.", "mod": "m6", "cue": "define", "q": "Electrostatic discharge", "src": "aplus"}, {"t": "Safety data sheet", "d": "the document listing hazards, handling and disposal for a chemical such as toner or a battery; required, and the thing to read before improvising.", "mod": "m6", "cue": "define", "q": "Safety data sheet", "src": "aplus"}, {"t": "Virtual desktop infrastructure", "d": "running each user's desktop as a virtual machine in the data centre, so the endpoint is a thin client and management is central.", "mod": "m6", "cue": "define", "q": "Virtual desktop infrastructure", "src": "aplus"}, {"t": "Sandbox", "d": "an isolated environment for running something untrusted, so damage is contained even if it misbehaves.", "mod": "m6", "cue": "define", "q": "Sandbox", "src": "aplus"}, {"t": "Container", "d": "a packaged application with its dependencies sharing the host kernel instead of a whole virtual machine; far lighter than virtualisation, less isolated.", "mod": "m6", "cue": "define", "q": "Container", "src": "aplus"}, {"t": "Rapid elasticity", "d": "cloud capacity that grows and shrinks with demand, which is the actual reason cloud works economically.", "mod": "m6", "cue": "define", "q": "Rapid elasticity", "src": "aplus"}, {"t": "Resource pooling", "d": "a provider's hardware shared among many customers, who neither know nor care which physical machine they landed on.", "mod": "m6", "cue": "define", "q": "Resource pooling", "src": "aplus"}, {"t": "Measured service", "d": "metered billing by consumption, so cost tracks use rather than capacity purchased.", "mod": "m6", "cue": "define", "q": "Measured service", "src": "aplus"}, {"t": "Availability zone", "d": "an independent, isolated datacentre within a region; spreading across zones survives one of them failing.", "mod": "m6", "cue": "define", "q": "Availability zone", "src": "aplus"}]);
+
+quiz('#quizHost', [{"k": "c2m6q1", "lo": "LO1", "q": "You can ping 8.8.8.8 but not google.com. What is the fault?", "o": ["the default gateway", "name resolution", "the switch port", "the NAT table"], "a": 1, "why": "Address-level connectivity already works, so the fault is between the name and the address. That pair of pings is the fastest DNS test there is."}, {"k": "c2m6q2", "lo": "LO1", "q": "What does traceroute vary to find each hop?", "o": ["the destination port", "the TTL", "the source address", "the packet size"], "a": 1, "why": "Rising TTL makes each router in turn discard the packet and report back with ICMP time exceeded. Three probes per hop is why each line has three times."}, {"k": "c2m6q3", "lo": "LO1", "q": "A ping to a server on another subnet gets no reply, but its web page loads. What is the most likely explanation?", "o": ["the server is down", "ICMP is filtered somewhere on the path", "the switch is failing", "the subnet mask is wrong"], "a": 1, "why": "The page proves the host and the path work. Silence to ICMP is a firewall decision, and this is exactly why no-reply is not proof of a dead host."}, {"k": "c2m6q4", "lo": "LO1", "q": "Which command tells you whether anything is listening on port 443 of a remote host?", "o": ["ping host", "nslookup host", "Test-NetConnection host -Port 443", "tracert host"], "a": 2, "why": "It performs a TCP handshake to that port. Ping and traceroute work at layer 3 and say nothing about a listening service."}, {"k": "c2m6q5", "lo": "LO1", "q": "A service is reported down. netstat shows nothing in LISTEN on its port. What does that tell you?", "o": ["the firewall is blocking it", "the service is not running, so firewall work is premature", "the address is wrong", "DNS has failed"], "a": 1, "why": "Nothing is listening, so there is nothing for a firewall rule to allow. Start the service, then test the port from outside."}, {"k": "c2m6q6", "lo": "LO1", "q": "What is the difference between a refused connection and a timeout?", "o": ["nothing, both mean down", "refused means something answered and said no; timeout means nothing answered", "timeout is always DNS", "refused means the host is off"], "a": 1, "why": "Refused is an active rejection - usually no listener. A timeout is silence - usually a firewall dropping the packets. Different cause, different next step."}, {"k": "c2m6q7", "lo": "LO2", "q": "How many bits are in an IPv6 address?", "o": ["32", "64", "128", "256"], "a": 2, "why": "128 bits, written as eight groups of four hex digits. That is 2^96 times the IPv4 space."}, {"k": "c2m6q8", "lo": "LO2", "q": "Which shortening of 2001:0db8:0000:0000:0000:ff00:0012:3456 is correct?", "o": ["2001:db8::ff00:12:3456", "2001:db8:0:0:0:ff00:12:3456::", "2001:db8:::ff00:12:3456", "2001:db8::ff00::12:3456"], "a": 0, "why": "Leading zeros dropped, one run of zero groups replaced by ::. Two double-colons would be ambiguous, and :: never appears three times."}, {"k": "c2m6q9", "lo": "LO2", "q": "What address is ::1?", "o": ["the IPv6 loopback - 127 zeros and a 1", "the default gateway", "a link-local address", "the multicast group"], "a": 0, "why": "All 128 bits are zero except the last. It is the exact counterpart of 127.0.0.1, and it proves the local stack works."}, {"k": "c2m6q10", "lo": "LO2", "q": "Which prefix is link-local in IPv6?", "o": ["FE80::/10", "FF00::/8", "2001:db8::/32", "::ffff:0:0/96"], "a": 0, "why": "Link-local is how a host talks on its own segment before anything is configured - the IPv6 equivalent of the 169.254 address, except here it is normal."}, {"k": "c2m6q11", "lo": "LO2", "q": "Why does IPv6 not need NAT?", "o": ["it has enough addresses for every device to have a real one", "it encrypts everything", "it has no private ranges", "it uses MAC addresses instead"], "a": 0, "why": "NAT existed to stretch a shortage. IPv6 removes the shortage. A firewall is still what decides what may reach a device - which is the point people miss."}, {"k": "c2m6q12", "lo": "LO3", "q": "What is dual stack?", "o": ["two NICs in one machine", "running IPv4 and IPv6 at the same time on the same interface", "two DNS servers", "a VPN over a LAN"], "a": 1, "why": "It is how the transition actually happens: both protocols live side by side and the OS prefers IPv6 when it works."}, {"k": "c2m6q13", "lo": "LO3", "q": "An IPv6 tunnel does what?", "o": ["carries IPv6 packets inside IPv4 packets across an IPv4-only network", "encrypts IPv4", "translates names", "doubles the MTU"], "a": 0, "why": "Encapsulation, with the endpoints unwrapping at the far side. Tunnel brokers exist because setting up those endpoints yourself is the hard part."}, {"k": "c2m6q14", "lo": "LO3", "q": "A dual-stack machine is slow to start connections and then fine. What is worth checking?", "o": ["the CPU", "whether IPv6 is resolving but not routing, so every connection waits for a fallback", "the disk", "the DNS TTL"], "a": 1, "why": "A classic real-world symptom: AAAA records resolve, IPv6 has no working path, and the client stalls before falling back to IPv4."}, {"k": "c2m6q15", "lo": "LO4", "q": "Which model gives you a managed runtime, with the OS and scaling handled for you?", "o": ["IaaS", "PaaS", "SaaS", "on-premises"], "a": 1, "why": "You own the application and its data; the platform owns everything below. The line between the models is who administers what."}, {"k": "c2m6q16", "lo": "LO4", "q": "What does a hypervisor do?", "o": ["routes packets between virtual networks", "runs guest operating systems on one physical host", "encrypts storage", "balances DNS"], "a": 1, "why": "It is the mechanism behind cloud economics: many isolated guests, one machine, each believing it has the hardware."}, {"k": "c2m6q17", "lo": "LO4", "q": "Your SaaS provider has an outage. What is your responsibility?", "o": ["nothing - it is their problem", "communicate, fail over where you can, and know which services depend on them", "reboot the provider", "change the DNS TTL"], "a": 1, "why": "Shared responsibility moves operations, never accountability. You cannot fix their platform; you can own the response."}, {"k": "c2m6q18", "lo": "LO4", "q": "Which is the right control for IoT devices you cannot patch?", "o": ["change the default password and stop", "put them on their own network or VLAN with no route to anything that matters", "hide the SSID", "enable WPS"], "a": 1, "why": "Segmentation limits what a compromised device can reach, which is the only durable control when the device itself cannot be fixed."}, {"k": "c2m6q19", "lo": "LO5", "q": "A user's machine has an address of 169.254.31.7. What do you check first?", "o": ["the DNS server", "the DHCP service, scope and VLAN", "the default gateway", "the browser cache"], "a": 1, "why": "The machine gave itself a link-local address because nobody answered. The ask never arrived, so the fault is DHCP, the VLAN, or the switch port."}, {"k": "c2m6q20", "lo": "LO5", "q": "The site works from the office and not from home. Which tool first?", "o": ["nslookup from home", "netstat on the server", "tracert from the office", "disk space"], "a": 0, "why": "The difference is the path or the resolver, and a name lookup from the failing location splits those two immediately."}, {"k": "c2m6q21", "lo": "LO5", "q": "You changed a DNS record ten minutes ago and one user still gets the old address. What do you do?", "o": ["change the record again", "flush that machine's DNS cache, and explain the TTL", "reboot the server", "renew the DHCP lease"], "a": 1, "why": "The record is right; the cache is old. Flushing fixes that machine. Everyone else waits out the TTL, which is why you lower it before a migration."}, {"k": "c2m6q22", "lo": "LO5", "q": "A branch office says the shared drive is slow but the internet is fine. What is the most likely cause?", "o": ["the local switch", "the WAN link is saturated or has high latency", "the DNS server", "the server's disk"], "a": 1, "why": "Local browsing fine plus a specific internal service slow points at the link between sites, not at either end's LAN."}, {"k": "c2m6q23", "lo": "LO5", "q": "ping 127.0.0.1 fails. What have you learned?", "o": ["the internet is down", "the local TCP/IP stack is broken, and nothing further is worth testing", "the DNS is broken", "the cable is unplugged"], "a": 1, "why": "Loopback never leaves the machine. If it fails, the problem is the host's own stack - a driver, a service, or the OS - not the network."}, {"k": "c2m6q24", "lo": "LO5", "q": "Which of these is the correct order for a connectivity fault?", "o": ["DNS, gateway, address, link", "link, address, gateway, internet by address, name", "name, address, link, gateway", "internet by address, link, DNS, gateway"], "a": 1, "why": "Each rung rules out everything above it. Doing it in this order is what stops you changing two things at once."}, {"k": "c2m6q25", "lo": "LO1", "q": "Which command shows which ports are listening on the machine you are sitting at?", "o": ["netstat -ano, or ss -tulpn", "tracert", "nslookup", "ping"], "a": 0, "why": "That is the server-side half of port troubleshooting. If the port is not listening locally, no remote test will ever succeed."}]);
+
+</script>
+</body>
+</html>

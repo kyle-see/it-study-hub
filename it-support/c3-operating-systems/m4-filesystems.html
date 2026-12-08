@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Operating Systems and You: Becoming a Power User — Filesystems, Module 4 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+/* ============================================================
+   Field Plates — the 2026-11-10 visual pass.
+   Tokens: none added. Every colour below is an Anchor token.
+   ============================================================ */
+
+/* ---- M6: grain ---- */
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- the mark, at any size ---- */
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+/* ---------- M1: masthead ---------- */
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+/* ---------- the front door is a document, not a stack of boxes ---------- */
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+/* ---------- M2/M3: plate cards ---------- */
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+/* ---------- M4: module tiles ---------- */
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+/* ---------- module page header ---------- */
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+/* ---------- M5: the route ---------- */
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 3 — Operating Systems and You · Module 4 — Filesystems</span>
+  <nav><a href="index.html">Course 3</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-navigating-the-system.html">M1</a><a href="m2-users-and-permissions.html">M2</a><a href="m3-package-software-management.html">M3</a><a href="m5-process-management.html">M5</a><a href="m6-operating-systems-in-practice.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.2" rx="7" ry="2.8"/><path d="M5 6.2v11.6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6.2"/><path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8"/></svg></span><div style="min-width:0"><p class="pe">Course 3 &middot; Module 4</p><h1>Filesystems</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>tell a disk from a partition from a filesystem from a mount point</li><li>name the common filesystems and where each is used</li><li>partition and format a disk on Windows and Linux</li><li>explain journaling and inodes</li><li>diagnose a full disk and find what is using the space</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 8 facts</span>
+        <div class="kv lfacts"><div class="k">The stack</div><div>disk, then partition table, then partitions, then a filesystem on each, then a mount point that attaches it to the tree.</div><div class="k">Partition tables</div><div><span class="ac" data-full="Master Boot Record" data-desc="the old partition table: four primary partitions, and nothing above 2 TB">MBR</span>: four primary partitions and a 2 TB limit. <span class="ac" data-full="GUID Partition Table" data-desc="the modern partition table, paired with UEFI; many partitions, no 2 TB ceiling">GPT</span>: 128 partitions, huge disks, and what <span class="ac" data-full="Unified Extensible Firmware Interface" data-desc="the modern replacement for BIOS: faster boot, drives over 2 TB, Secure Boot">UEFI</span> expects.</div><div class="k">Filesystems</div><div><span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span> (Windows, journaling, permissions), <span class="ac" data-full="Fourth Extended Filesystem" data-desc="the default Linux filesystem for most distributions">ext4</span> (Linux default), XFS (large files), <span class="ac" data-full="Apple File System" data-desc="the default macOS filesystem: snapshots, encryption, copy-on-write">APFS</span> (macOS), <span class="ac" data-full="Extensible File Allocation Table" data-desc="FAT32&#x27;s replacement for large removable drives, readable by everything">exFAT</span> and <span class="ac" data-full="File Allocation Table 32" data-desc="the universal, ancient filesystem with a 4 GB per-file limit">FAT32</span> (removable and cross-platform, no permissions).</div><div class="k">Journaling</div><div>records pending changes so a crash can be recovered without scanning the whole disk.</div><div class="k">Inodes</div><div>hold a file&#x27;s metadata. A filesystem can run out of inodes while still showing free space, and then no new file can be created.</div><div class="k">Mounting</div><div>/etc/fstab makes a mount permanent on Linux; Windows uses a drive letter or a folder path.</div><div class="k">Finding the space</div><div>df -h shows usage by filesystem, du -sh * shows what is using it, lsblk and fdisk -l show the disks.</div><div class="k">Reserved space</div><div>ext4 keeps 5 percent for root, so a disk can read as full while root can still write.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Formatting destroys the filesystem, not just the files. Confirm which disk you are on before you format anything, because there is no undo.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="stack" class=""><h2>Four layers between you and the platter</h2><p class="lede">Disk, partition table, partition, filesystem, mount point. Every storage question is answered by deciding which of those five you are actually talking about.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Layer</th><th>What it is</th><th>How you see it</th></tr>
+      <tr><td><b>Disk</b></td><td>The physical device: one <span class="ac" data-full="Non-Volatile Memory Express" data-desc="storage over PCIe rather than SATA - the reason a modern SSD boots in seconds">NVMe</span> drive, one <span class="ac" data-full="Solid-State Drive" data-desc="flash storage with no moving parts: faster, quieter, and it dies without warning when a cell wears out">SSD</span>, one hard
+          disk.</td>
+          <td>Windows: Disk 0, Disk 1 in Disk Management. Linux:
+          <span class="mono">/dev/sda</span>, <span class="mono">/dev/nvme0n1</span>.</td></tr>
+      <tr><td><b>Partition table</b></td><td>The map at the start of the disk saying how it is
+          divided and which partition boots.</td>
+          <td><span class="ac" data-full="Master Boot Record" data-desc="the old partition table: four primary partitions, and nothing above 2 TB">MBR</span> or <span class="ac" data-full="GUID Partition Table" data-desc="the modern partition table, paired with UEFI; many partitions, no 2 TB ceiling">GPT</span> — a property of the disk, not of a partition.</td></tr>
+      <tr><td><b>Partition</b></td><td>One range of the disk, treated as its own volume. One disk
+          can hold several.</td>
+          <td>Windows: <span class="mono">C:</span>. Linux:
+          <span class="mono">/dev/sda1</span>, <span class="mono">/dev/sda2</span>.</td></tr>
+      <tr><td><b>Filesystem</b></td><td>The structure on the partition that turns bytes into files
+          with names, folders, permissions and timestamps.</td>
+          <td><span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span>, <span class="ac" data-full="Fourth Extended Filesystem" data-desc="the default Linux filesystem for most distributions">ext4</span>, XFS, <span class="ac" data-full="File Allocation Table 32" data-desc="the universal, ancient filesystem with a 4 GB per-file limit">FAT32</span>, <span class="ac" data-full="Extensible File Allocation Table" data-desc="FAT32&#x27;s replacement for large removable drives, readable by everything">exFAT</span> — you choose it when you format.</td></tr>
+      <tr><td><b><span class="ac" data-full="Mount" data-desc="attach a filesystem into the directory tree so its contents are reachable at a path.">Mount</span> point</b></td><td>Where that filesystem is attached to the directory tree, so
+          you can reach it.</td>
+          <td>Windows: <span class="mono">D:\</span>. Linux:
+          <span class="mono">/mnt/usb</span>, <span class="mono">/home</span>.</td></tr>
+    </table>
+    </div>
+    <p>Each layer is a separate decision, and that is why the vocabulary matters in a support call.
+    "The disk is full" could mean the physical device is at capacity, the partition is too small, the
+    filesystem is out of inodes, or the mount point is not mounted at all so you are looking at a
+    different disk.</p>
+    <div class="big60">
+      <b>One habit that prevents the worst mistake in this module:</b> before formatting anything,
+      name the disk you are about to format out loud and check it matches. Formatting destroys the
+      filesystem — not just the files, the whole structure — and there is no undo. Every technician
+      who has ever wiped the wrong drive did it while certain they were on the right one.
+    </div>
+    <button class="aud" data-audio="audio/c3m4-stack.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 42s</button></section><section id="tables" class=""><h2>MBR and GPT: two maps, two limits</h2><p class="lede">The partition table decides how many partitions you can have and how big the disk can be. Getting it wrong is not fixable with more partitions.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th></th><th>MBR — Master Boot Record</th><th>GPT — GUID Partition Table</th></tr>
+      <tr><td><b>Age</b></td><td>The old standard, and still on a lot of machines</td>
+          <td>Modern, and what <span class="ac" data-full="Unified Extensible Firmware Interface" data-desc="the modern replacement for BIOS: faster boot, drives over 2 TB, Secure Boot">UEFI</span> firmware expects</td></tr>
+      <tr><td><b>Maximum disk</b></td><td>2 TB</td><td>Effectively unlimited — a limit you will not
+          hit with current drives</td></tr>
+      <tr><td><b>Partitions</b></td><td>Four <b>primary</b> partitions. To get more you convert one
+          to an <b>extended</b> partition and carve <b>logical</b> partitions inside it.</td>
+          <td>128 in a Windows-configured table, all of one type. No primary/extended distinction.</td></tr>
+      <tr><td><b>Why you still meet <span class="ac" data-full="Master Boot Record" data-desc="the old partition table: four primary partitions, and nothing above 2 TB">MBR</span></b></td><td>Older machines, legacy <span class="ac" data-full="Basic Input/Output System" data-desc="firmware that starts the machine, runs the power-on self-test and hands control to the bootloader">BIOS</span> boot, some <span class="ac" data-full="Redundant Array of Independent Disks" data-desc="combining disks for speed, redundancy or both - and RAID is not a backup">RAID</span>
+          controllers</td><td>Everything bought since roughly 2012</td></tr>
+      <tr><td><b>The practical test</b></td><td colspan="2">A 3 TB disk with an MBR table cannot be
+          used to its capacity — you get 2 TB and unallocated space that no partition can claim.
+          That is the symptom that identifies the table, not a partition fault.</td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">Primary vs logical</div><div>A primary partition is one the firmware can boot
+        from directly. Logical partitions live inside an extended partition and are an MBR workaround
+        for the four-partition limit.</div>
+      <div class="k"><span class="ac" data-full="GUID Partition Table" data-desc="the modern partition table, paired with UEFI; many partitions, no 2 TB ceiling">GPT</span> and UEFI</div><div>UEFI boot expects a GPT table with a small EFI System
+        Partition (ESP) holding the bootloader. An MBR disk in a UEFI machine either fails to boot or
+        falls back to legacy mode.</div>
+      <div class="k">What actually goes wrong</div><div>Converting the table in place is destructive
+        in the general case. Back up first — always, and not to the disk being converted.</div>
+    </div>
+    </section><section id="filesystems" class=""><h2>Which filesystem, and what it costs you</h2><p class="lede">A filesystem is a set of promises about size, permissions, recoverability and which operating systems can read it.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Filesystem</th><th>Where it belongs</th><th>What it gives you</th><th>What it does not</th></tr>
+      <tr><td><b><span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span></b></td><td>Windows system drives</td>
+          <td>Journaling, <span class="ac" data-full="Access Control List" data-desc="an ordered permit/deny list on a resource or interface; order matters and the last rule is usually deny">ACL</span> permissions, encryption (BitLocker), compression, quotas</td>
+          <td>Full read/write support elsewhere is patchy — Linux reads it, but it is not where you
+          keep a shared drive</td></tr>
+      <tr><td><b><span class="ac" data-full="Fourth Extended Filesystem" data-desc="the default Linux filesystem for most distributions">ext4</span></b></td><td>Linux, the default on Debian and Ubuntu</td>
+          <td>Journaling, fine-grained permissions, mature repair tools</td>
+          <td>Not readable by Windows without third-party software</td></tr>
+      <tr><td><b>XFS</b></td><td>Linux, especially Red Hat family servers</td>
+          <td>Journaling, excellent with very large files and many of them</td>
+          <td>Cannot be shrunk — grow only</td></tr>
+      <tr><td><b><span class="ac" data-full="File Allocation Table 32" data-desc="the universal, ancient filesystem with a 4 GB per-file limit">FAT32</span></b></td><td>Removable media you must move between systems</td>
+          <td>Read and written by everything — cameras, TVs, car stereos, every <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span></td>
+          <td>4 GB maximum file size, no permissions, no journaling</td></tr>
+      <tr><td><b><span class="ac" data-full="Extensible File Allocation Table" data-desc="FAT32&#x27;s replacement for large removable drives, readable by everything">exFAT</span></b></td><td>Large removable drives</td>
+          <td>No 4 GB limit, still broadly readable</td>
+          <td>No meaningful permissions or journaling</td></tr>
+      <tr><td><b><span class="ac" data-full="Apple File System" data-desc="the default macOS filesystem: snapshots, encryption, copy-on-write">APFS</span></b></td><td>macOS</td>
+          <td>Snapshots, encryption, space sharing between volumes</td>
+          <td>Windows support is read-only at best</td></tr>
+    </table>
+    </div>
+    <p>The course's recommended pairing is straightforward: <b>NTFS</b> on Windows and <b>ext4</b> on
+    Ubuntu. Cross-operating-system support on most filesystems is minimal, which is exactly why
+    FAT32 and exFAT exist — they are the compromise formats you hand someone on a <span class="ac" data-full="Universal Serial Bus" data-desc="the standard connector and protocol for peripherals - and the only one most machines still have loads of">USB</span> stick.</p>
+    <div class="big60">
+      <b>The trade, stated plainly:</b> the filesystem that carries permissions is the one that
+      cannot travel. FAT32 will open anywhere and cannot tell two users apart, so anything relying on
+      permissions stops being protected the moment it goes on the stick. That is why "copy it to a USB
+      and take it over" bypasses the file server's access control entirely.
+    </div>
+    </section><section id="journal" class=""><h2>Journaling: why a crash is survivable</h2><p class="lede">A journal is a promise to write down what you are about to do. It turns recovery from a scan into a replay.</p>
+    <p><b>Journaling</b> records pending changes before writing them, so that after a crash or a
+    power cut the filesystem can replay what was in flight instead of scanning the entire disk for
+    damage.</p>
+    <div class="kv">
+      <div class="k">Without a journal</div><div>A power cut mid-write leaves structures half
+        updated. Recovery means checking every block, which on a large disk is minutes to hours, and
+        some damage is not recoverable at all.</div>
+      <div class="k">With a journal</div><div>The next mount replays the last transactions and
+        continues. Recovery is seconds. This is why a server can survive a breaker tripping.</div>
+      <div class="k">What a journal is not</div><div>It is not a backup and it does not undo a
+        mistake. Delete a file and the journal has faithfully recorded that you meant to.</div>
+      <div class="k">Why the <span class="ac" data-full="Universal Serial Bus" data-desc="the standard connector and protocol for peripherals - and the only one most machines still have loads of">USB</span> stick corrupts</div><div><span class="ac" data-full="File Allocation Table 32" data-desc="the universal, ancient filesystem with a 4 GB per-file limit">FAT32</span> has no journal, and pulling it out
+        during a write is exactly the scenario a journal exists for. "Safely remove" is not a
+        formality.</div>
+    </div>
+    <button class="aud" data-audio="audio/c3m4-journal.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 32s</button></section><section id="full" class=""><h2>What 'full' actually means</h2><p class="lede">A disk can be full of bytes, full of files, or full of nothing anyone can name. The command you reach for depends on which.</p>
+    <p>The first move is always the same: find out which filesystem is full.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Question</th><th>Linux</th><th>Windows</th></tr>
+      <tr><td>Which filesystem is full?</td><td><span class="mono">df -h</span></td>
+          <td>File Explorer shows it per drive; <span class="mono">Get-PSDrive</span> in
+          PowerShell</td></tr>
+      <tr><td>What inside it is using the space?</td><td><span class="mono">du -sh *</span> from the
+          top of the filesystem, then go down a level</td>
+          <td>TreeSize or WinDirStat — Explorer's folder sizes are unreliable for this</td></tr>
+      <tr><td>What disks and partitions exist?</td><td><span class="mono">lsblk</span>,
+          <span class="mono">fdisk -l</span></td>
+          <td>Disk Management</td></tr>
+      <tr><td>Is it files, or inodes?</td><td><span class="mono">df -i</span></td>
+          <td>Not applicable — <span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span> handles this differently</td></tr>
+      <tr><td>Is something holding a deleted file open?</td><td><span class="mono">lsof | grep
+          deleted</span></td>
+          <td>Handle / Resource Monitor, or a reboot</td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">Inodes run out too</div><div>An <b>inode</b> holds one file's metadata — owner,
+        permissions, size, timestamps, and which blocks hold the data. The count is fixed when the
+        filesystem is created, so a system with millions of tiny files can refuse to create another
+        one while <span class="mono">df</span> still shows free space. <span class="mono">df -i</span>
+        is the answer, and the fix is fewer files or a filesystem built with more inodes.</div>
+      <div class="k"><span class="ac" data-full="Fourth Extended Filesystem" data-desc="the default Linux filesystem for most distributions">ext4</span> reserves 5% for root</div><div>By design, so a full disk can still be
+        logged into and repaired. The consequence: root sees free space while ordinary users get
+        "no space left on device" on the same disk. That is the confusing support call, and
+        <span class="mono">tune2fs -m</span> is the knob — used deliberately, never by reflex.</div>
+      <div class="k">Deleted but not freed</div><div>A process still holding a deleted file open
+        keeps the blocks allocated. <span class="mono">df</span> says full,
+        <span class="mono">du</span> finds nothing, and restarting the process frees it. This is a
+        genuinely common server case: a log file removed with <span class="mono">rm</span> while the
+        service that was writing to it kept the descriptor.</div>
+      <div class="k">Snapshots and old kernels</div><div>Both consume space invisibly to a file
+        browser. On a virtual machine, a chain of snapshots is often the real answer to "why is the
+        datastore full".</div>
+    </div>
+    <button class="aud" data-audio="audio/c3m4-full.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 40s</button></section><section id="windows" class=""><h2>Windows: Disk Management and the allocation unit</h2><p class="lede">The <span class="ac" data-full="Graphical User Interface" data-desc="windows, icons and pointers rather than typed commands">GUI</span> for the map, and the one setting in a format that people choose without understanding.</p>
+    <p><b>Disk Management</b> lives in the Computer Management console under Storage. It draws the
+    disk, the partitions on it, and the unallocated space, which is the fastest way to see that a
+    disk has 2 TB unallocated rather than 2 TB used.</p>
+    <p>When you format, Windows asks for the <b>allocation unit size</b> — the block size the
+    filesystem will be chopped into. It is the smallest amount of space any file can occupy, so a
+    folder of a thousand 1 KB files on a 4 KB unit occupies 4 MB, not 1 MB.</p>
+    <div class="kv">
+      <div class="k">When to change it</div><div>Almost never on a system drive. A volume holding one
+        very large file (a database, a video store) can prefer a larger unit; a volume of tiny files
+        prefers a smaller one. The default is the right answer for general use.</div>
+      <div class="k">What you cannot change later</div><div>Reformatting destroys the filesystem, so
+        the allocation unit is chosen once per format. Getting it wrong is a reformat, not a
+        setting.</div>
+      <div class="k">Drive letters</div><div>Windows attaches a filesystem at a letter. It can also
+        mount a volume into an empty folder on an <span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span> volume, which is how a server avoids running
+        out of letters or having a drive letter shift.</div>
+      <div class="k">The unallocated-space trap</div><div>A brand-new disk shows as unallocated
+        until you initialise it and create a partition. Nothing is broken — there is simply no
+        partition table entry yet.</div>
+    </div>
+    </section><section id="diskpart" class=""><h2>diskpart: the same job from the command line</h2><p class="lede">Six commands, in this order. This is the one sequence in the module where the order is the safety.</p>
+    <p><b>diskpart</b> is Windows' command-line disk tool: terminal-based, run as administrator, and
+    perfectly capable of destroying the wrong disk if you skip the first command.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Command</th><th>What it does</th><th>Why it is in this position</th></tr>
+      <tr><td><span class="mono">list disk</span></td><td>Show every disk with its number and
+          size</td>
+          <td><b>Never skip this.</b> It is how you confirm which number is the disk in front of
+          you.</td></tr>
+      <tr><td><span class="mono">select disk 1</span></td><td>Choose the disk to work on</td>
+          <td>Everything after this applies to that disk, and diskpart tells you which one it
+          selected. Read the confirmation line.</td></tr>
+      <tr><td><span class="mono">clean</span></td><td>Wipe the partition table and everything on
+          it</td>
+          <td>This is the destructive step. There is no undo and no prompt beyond the one you
+          configured.</td></tr>
+      <tr><td><span class="mono">create partition primary</span></td><td>Make one partition using
+          the whole disk</td>
+          <td>The partition has to exist before it can be formatted.</td></tr>
+      <tr><td><span class="mono">select partition 1</span> then <span class="mono">active</span></td>
+          <td>Mark the partition bootable</td>
+          <td>Only relevant on an <span class="ac" data-full="Master Boot Record" data-desc="the old partition table: four primary partitions, and nothing above 2 TB">MBR</span> disk that must boot. Meaningless for a data disk.</td></tr>
+      <tr><td><span class="mono">format fs=ntfs label=DATA quick</span></td>
+          <td>Put an <span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span> filesystem on the partition, with a label</td>
+          <td>The last step: a partition with no filesystem is not usable yet.</td></tr>
+    </table>
+    </div>
+    <div class="big60">
+      <b>The support version of this section:</b> if a command-line format is being used at all, ask
+      why the <span class="ac" data-full="Graphical User Interface" data-desc="windows, icons and pointers rather than typed commands">GUI</span> is not. diskpart earns its place in deployment scripts and in recovery, where there
+      is no GUI to click — and it costs you the visual check that the GUI gives you for free. The
+      confirmation line after <span class="mono">select disk</span> is the whole safety net.
+    </div>
+    </section><section id="parted" class=""><h2>Linux: parted, mkfs, and the gap in the notes</h2><p class="lede">One tool that understands both partition tables, and two verbs that do the work of five.</p>
+    <p><b>parted</b> handles both <span class="ac" data-full="Master Boot Record" data-desc="the old partition table: four primary partitions, and nothing above 2 TB">MBR</span> and <span class="ac" data-full="GUID Partition Table" data-desc="the modern partition table, paired with UEFI; many partitions, no 2 TB ceiling">GPT</span>, and it runs in two modes: interactive — where you are
+    dropped into its own prompt — and command line, where you stay in your shell. Both are in the
+    course notes.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><span class="mono">sudo parted -l</span></td>
+          <td>List every disk, its partition table type and its partitions. The Linux counterpart
+          of <span class="mono">list disk</span>, and the same rule applies: read it before you
+          change anything.</td></tr>
+      <tr><td><span class="mono">(parted) mklabel gpt</span></td>
+          <td>Write a new partition table of the given type. On a disk that already has data this is
+          destructive.</td></tr>
+      <tr><td><span class="mono">(parted) print</span></td>
+          <td>Show the current table — table type, partitions, sizes, filesystem flags.</td></tr>
+      <tr><td><span class="mono">(parted) mkpart primary ext4 1MiB 5GiB</span></td>
+          <td>Create a partition from 1 MiB to 5 GiB. The partition type is meaningful for MBR; on
+          GPT everything is primary.</td></tr>
+      <tr><td><span class="mono">sudo mkfs.ext4 /dev/sdb1</span></td>
+          <td>Put an <span class="ac" data-full="Fourth Extended Filesystem" data-desc="the default Linux filesystem for most distributions">ext4</span> filesystem on the partition. This is the format step, and it is the one
+          that destroys what was there.</td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">MiB is not MB</div><div>MiB is mebibytes, a power of two (1,048,576 bytes); MB
+        is a power of ten. parted wants the binary units. Starting a partition at 1 MiB rather than 0
+        leaves room for the partition table itself and keeps alignment sane.</div>
+      <div class="k">fdisk is the other name</div><div>The older tool, still everywhere, MBR-first in
+        its classic form. <span class="mono">fdisk -l</span> lists disks and is worth remembering even
+        if you partition with parted.</div>
+      <div class="k">The gap in the course notes</div><div><b>Stated plainly:</b> the notes say "I
+        took notes for the rest of week 4 somewhere else and honestly can't find them rn" right where
+        mounting and unmounting should be. So everything in the next section comes from the standard
+        tooling and from what this rig actually runs, not from the course document — and the exam will
+        still expect you to know it.</div>
+    </div>
+    </section><section id="mount" class=""><h2>Mounting: making a filesystem reachable</h2><p class="lede">A filesystem with no mount point is a disk full of files that no path leads to.</p>
+    <p><b>Mounting</b> attaches a filesystem to a directory so its contents appear there. Windows
+    does it with a drive letter; Linux mounts into any directory you choose.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Task</th><th>Linux</th><th>Windows</th></tr>
+      <tr><td>Attach it now</td><td><span class="mono">sudo mount /dev/sdb1 /mnt/usb</span></td>
+          <td>Plug it in — Windows auto-mounts at the next free letter</td></tr>
+      <tr><td>Where does it appear</td><td>The directory you gave it — <span class="mono">/mnt/usb</span>
+          is empty until something is mounted there</td>
+          <td><span class="mono">D:\</span>, or a folder path if mounted into one</td></tr>
+      <tr><td>Detach it</td><td><span class="mono">sudo umount /mnt/usb</span></td>
+          <td><b>Safely Remove Hardware</b> / eject</td></tr>
+      <tr><td>Make it survive a reboot</td><td><span class="mono">/etc/fstab</span> — reference the
+          <b>UUID</b>, not <span class="mono">/dev/sdb1</span></td>
+          <td>The mount is automatic; a fixed letter can be assigned in Disk Management</td></tr>
+      <tr><td>See what is mounted</td><td><span class="mono">mount</span> or
+          <span class="mono">findmnt</span></td>
+          <td>Disk Management, or <span class="mono">Get-Volume</span></td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">Why UUID and not /dev/sdb1</div><div>The letters are detection order, not
+        identity. Add a drive and <span class="mono">/dev/sdb1</span> can become something else, and
+        an fstab pointing at it then mounts the wrong filesystem at boot. A UUID is written into the
+        filesystem itself, so it travels with it. <span class="mono">blkid</span> prints them.</div>
+      <div class="k">Unmount before you unplug</div><div><span class="mono">umount</span> flushes
+        pending writes. Pulling a mounted filesystem out is the same class of mistake as pulling a <span class="ac" data-full="Universal Serial Bus" data-desc="the standard connector and protocol for peripherals - and the only one most machines still have loads of">USB</span>
+        stick out mid-write — and the error telling you it is busy is a process still using it, not a
+        permissions problem.</div>
+      <div class="k">A bad fstab line</div><div>Produces a machine that stops during boot asking you
+        to log in to a maintenance prompt. The fix is a <span class="mono">noauto</span> or a
+        <span class="mono">nofail</span> option on anything non-essential, and editing fstab carefully
+        with a backup copy.</div>
+    </div>
+    </section><section id="cheat" class=""><h2>The commands, both systems</h2><p class="lede">What to reach for, in the order you would actually reach for it.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Question</th><th>Windows</th><th>Linux</th></tr>
+      <tr><td>What disks exist</td><td>Disk Management / <span class="mono">Get-Disk</span></td>
+          <td><span class="mono">lsblk</span>, <span class="mono">parted -l</span>,
+          <span class="mono">fdisk -l</span></td></tr>
+      <tr><td>Partition a disk</td><td><span class="mono">diskpart</span></td>
+          <td><span class="mono">parted</span>, <span class="mono">fdisk</span></td></tr>
+      <tr><td>Format</td><td><span class="mono">format fs=ntfs</span></td>
+          <td><span class="mono">mkfs.ext4</span></td></tr>
+      <tr><td>Attach it</td><td>Automatic, drive letter</td>
+          <td><span class="mono">mount /dev/sdb1 /mnt/x</span></td></tr>
+      <tr><td>Free space per filesystem</td><td>Explorer / <span class="mono">Get-PSDrive</span></td>
+          <td><span class="mono">df -h</span></td></tr>
+      <tr><td>What is using it</td><td>TreeSize, WinDirStat</td>
+          <td><span class="mono">du -sh *</span></td></tr>
+      <tr><td>Inodes</td><td>—</td><td><span class="mono">df -i</span></td></tr>
+      <tr><td>Who has this file open</td><td>Resource Monitor</td>
+          <td><span class="mono">lsof /path</span></td></tr>
+      <tr><td>Check and repair</td><td><span class="mono">chkdsk</span></td>
+          <td><span class="mono">fsck</span> — on an unmounted filesystem, never a mounted one</td></tr>
+    </table>
+    </div>
+    <p class="src">Anchor: the Course 3 course notes, filesystem section — partition tables, <span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span>
+    /<span class="ac" data-full="Fourth Extended Filesystem" data-desc="the default Linux filesystem for most distributions">ext4</span>/<span class="ac" data-full="File Allocation Table 32" data-desc="the universal, ancient filesystem with a 4 GB per-file limit">FAT32</span>, Disk Management, allocation units, diskpart and parted. The mount, UUID and
+    full-disk material is <b>not</b> in those notes (the document says so itself) and comes from the
+    standard tooling, the CompTIA A+ Core 2 disk-space objectives, and this rig's own lab.</p>
+    </section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 22 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 22 cards</b></div><p class="ghint">One question per card: <b>18</b> ask you to define a term, <b>4</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 4 quiz — 20 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 3, Module 4 — Filesystems.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by <b>pi-agent</b> driving <b>DeepSeek-V4.1-Flash-1017</b>
+  (Unsloth <code>UD-Q3_K_XL</code>) on the author's own machine, under his direction and review. No Claude,
+  OpenAI or other hosted model wrote any of it, and no page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c3m4 ---- */
+
+/* ---- which layer ---- */
+matchGame('#layerHost',[
+  {t:'The physical device',m:'disk'},
+  {t:'The map saying how the disk is divided',m:'partition table'},
+  {t:'One range of the disk treated as a volume',m:'partition'},
+  {t:'The structure that turns bytes into named files',m:'filesystem'},
+  {t:'Where a filesystem is attached to the tree',m:'mount point'}]);
+
+/* ---- flag and fact blitz ---- */
+blitz('#fsHost',[
+  {q:'How many partitions in an MBR table?',o:['4 primary','16','128','unlimited'],a:'4 primary'},
+  {q:'Maximum disk size on MBR?',o:['2 TB','1 TB','512 GB','unlimited'],a:'2 TB'},
+  {q:'How many partitions in a GPT table?',o:['128','4','16','unlimited'],a:'128'},
+  {q:'Default filesystem on Ubuntu?',o:['ext4','NTFS','FAT32','XFS'],a:'ext4'},
+  {q:'Default filesystem on Windows?',o:['NTFS','ext4','exFAT','FAT32'],a:'NTFS'},
+  {q:'Which filesystem cannot hold a 5 GB file?',o:['FAT32','exFAT','NTFS','ext4'],a:'FAT32'},
+  {q:'Which filesystem has no journal?',o:['FAT32','ext4','NTFS','XFS'],a:'FAT32'},
+  {q:'Which filesystem is grow-only?',o:['XFS','ext4','NTFS','exFAT'],a:'XFS'},
+  {q:'df -h shows what?',o:['free space per filesystem','file details','directory sizes','disk health'],a:'free space per filesystem'},
+  {q:'du -sh * shows what?',o:['what inside here uses the space','free space','the partition table','mounted filesystems'],a:'what inside here uses the space'},
+  {q:'df -i shows what?',o:['inode usage','inodes per mount','the disk UUID','free space'],a:'inode usage'},
+  {q:'lsblk shows what?',o:['block devices as a tree','file sizes','logins','the mount table'],a:'block devices as a tree'},
+  {q:'Which tool writes a GPT label in parted?',o:['mklabel gpt','mkfs gpt','print gpt','label gpt'],a:'mklabel gpt'},
+  {q:'What comes before formatting a partition?',o:['creating the partition','mounting it','adding it to fstab','running fsck'],a:'creating the partition'},
+  {q:'How much space does ext4 reserve for root?',o:['5 percent','1 percent','10 percent','none'],a:'5 percent'},
+  {q:'Where does Linux make a mount permanent?',o:['/etc/fstab','/etc/mounts','/var/mount','/etc/disks'],a:'/etc/fstab'},
+  {q:'What should fstab reference instead of /dev/sdb1?',o:['a UUID','a drive letter','the label only','the disk number'],a:'a UUID'},
+  {q:'Which command prints a filesystem UUID?',o:['blkid','uuid','lsblk -u','df -u'],a:'blkid'}
+],110,'Eighteen facts. One hundred and ten seconds, and the table is in your head.');
+
+/* ---- sort by platform ---- */
+sortGame('#sortHost',
+  [{id:'win',name:'Windows only'},{id:'lin',name:'Linux only'},{id:'both',name:'Either, with a trade'}],
+  [{t:'NTFS - journaling and ACLs',b:'win'},
+   {t:'diskpart',b:'win'},
+   {t:'ext4',b:'lin'},
+   {t:'parted',b:'lin'},
+   {t:'mkfs.ext4',b:'lin'},
+   {t:'df -h',b:'lin'},
+   {t:'Disk Management',b:'win'},
+   {t:'chkdsk',b:'win'},
+   {t:'FAT32 - works everywhere, no permissions',b:'both'},
+   {t:'exFAT - big files, still portable',b:'both'}]);
+
+flashcards('#cardHost', [{"t": "Filesystem", "d": "the layer that decides where a file's bytes go and how its name and permissions are recorded. It is what you format a partition with.", "mod": "m4", "cue": "define", "q": "Filesystem"}, {"t": "Partition", "d": "a section of one physical disk treated as its own volume, with its own filesystem. One disk can hold several.", "mod": "m4", "cue": "define", "q": "Partition"}, {"t": "Partition table", "d": "the map at the start of the disk saying how it is divided, which partition is bootable, and how big each one is.", "mod": "m4", "cue": "define", "q": "Partition table"}, {"t": "Master boot record (MBR)", "d": "the old partition table: four primary partitions, extended partitions for more, and a 2 TB limit on the whole disk.", "mod": "m4", "cue": "define", "q": "MBR", "x": "MBR = Master Boot Record"}, {"t": "GUID partition table (GPT)", "d": "the modern partition table: 128 partitions, no practical size limit, checksums on the table itself, and what UEFI firmware expects.", "mod": "m4", "cue": "define", "q": "GPT", "x": "GPT = GUID Partition Table"}, {"t": "Logical partition", "d": "a partition living inside an extended partition, which is how MBR gets past its four-partition limit.", "mod": "m4", "cue": "define", "q": "Logical partition"}, {"t": "NTFS", "d": "the Windows filesystem: journaling, permissions, encryption and compression, and the one that carries Windows' ACLs.", "mod": "m4", "cue": "expand", "q": "What does NTFS stand for?", "a": "New Technology File System"}, {"t": "ext4", "d": "the default Linux filesystem: journaling, extents, and five percent of the volume reserved for root so a full disk can still be repaired.", "mod": "m4", "cue": "expand", "q": "What does ext4 stand for?", "a": "Fourth Extended Filesystem"}, {"t": "FAT32", "d": "the oldest cross-platform filesystem: read and writable by everything, with a 4 GB file size limit and no permissions at all.", "mod": "m4", "cue": "expand", "q": "What does FAT32 stand for?", "a": "File Allocation Table 32"}, {"t": "exFAT", "d": "the modern removable-media compromise: no meaningful permission model, but no 4 GB limit, which is why a big USB stick arrives formatted this way.", "mod": "m4", "cue": "expand", "q": "What does exFAT stand for?", "a": "Extensible File Allocation Table"}, {"t": "Journaling", "d": "recording an intention before writing the data, so a crash or power cut can be recovered by replaying the journal instead of scanning the whole disk.", "mod": "m4", "cue": "define", "q": "Journaling"}, {"t": "Inode", "d": "the Linux structure holding one file's metadata: owner, permissions, size, timestamps, and which blocks hold the data. A filesystem can run out of inodes while still showing free space, and then no new file can be created.", "mod": "m4", "cue": "define", "q": "Inode"}, {"t": "Mount", "d": "attach a filesystem into the directory tree so its contents are reachable at a path. Windows does it with a drive letter; Linux can mount into any directory.", "mod": "m4", "cue": "define", "q": "Mount"}, {"t": "Mount point", "d": "the directory a filesystem appears at once it is mounted. `/mnt/usb` is a path that suddenly has a disk behind it.", "mod": "m4", "cue": "define", "q": "Mount point"}, {"t": "/etc/fstab", "d": "the Linux file listing what gets mounted at boot, and where. A bad line here is a machine that will not finish booting.", "mod": "m4", "cue": "define", "q": "/etc/fstab"}, {"t": "Allocation unit", "d": "the block size a filesystem is formatted with, which is the smallest amount of space any file can occupy. A 4 KB unit is why a folder of tiny files occupies far more than the sum of their sizes.", "mod": "m4", "cue": "define", "q": "Allocation unit"}, {"t": "diskpart", "d": "the Windows command-line disk tool: `list disk`, `select disk`, `clean`, `create partition primary`, `active`, `format`.", "mod": "m4", "cue": "define", "q": "diskpart"}, {"t": "parted", "d": "the Linux partition tool that understands both MBR and GPT, in a command-line or an interactive mode. `parted -l` lists the disks it can see.", "mod": "m4", "cue": "define", "q": "parted"}, {"t": "mkfs", "d": "the command that puts a filesystem on a partition. Formatting: it destroys whatever was there.", "mod": "m4", "cue": "define", "q": "mkfs"}, {"t": "df", "d": "report free space per mounted filesystem, in human reads with `-h`. The first command when someone says the disk is full.", "mod": "m4", "cue": "define", "q": "df"}, {"t": "du", "d": "measure how much space a directory and its contents actually use. `du -sh *` is what turns \"the disk is full\" into a name.", "mod": "m4", "cue": "define", "q": "du"}, {"t": "lsblk", "d": "list the block devices as a tree, so a partition can be seen in relation to the disk it belongs to.", "mod": "m4", "cue": "define", "q": "lsblk"}]);
+
+quiz('#quizHost', [{"k": "c3m4q1", "lo": "LO1", "q": "Put the layers in order, outermost concept first: filesystem, partition, disk, mount point, partition table.", "o": ["disk, partition table, partition, filesystem, mount point", "partition, disk, filesystem, partition table, mount point", "disk, filesystem, partition, partition table, mount point", "mount point, filesystem, partition, partition table, disk"], "a": 0, "why": "The disk holds a table, the table describes partitions, a partition holds a filesystem, the filesystem is attached at a mount point."}, {"k": "c3m4q2", "lo": "LO1", "q": "What does formatting actually destroy?", "o": ["only the files", "the filesystem - the whole structure, including where the files were", "the partition table", "the disk's firmware"], "a": 1, "why": "The partition survives; the structure inside it does not. There is no undo, which is why confirming the disk comes first."}, {"k": "c3m4q3", "lo": "LO1", "q": "'The disk is full' is reported by a user. What have you actually learned?", "o": ["the physical drive failed", "nothing yet - you know one filesystem, in someone's view, has no room", "the filesystem is corrupt", "they need a new computer"], "a": 1, "why": "Free space is per filesystem, and the five candidates are bytes, inodes, reserved blocks, deleted-but-open files and snapshots."}, {"k": "c3m4q4", "lo": "LO2", "q": "A 3 TB disk shows 2 TB usable and unallocated space that will not take a partition. Most likely cause?", "o": ["the disk is faulty", "the partition table is MBR", "the filesystem is FAT32", "the cable is wrong"], "a": 1, "why": "MBR's 2 TB addressing limit. A GPT table on the same disk would use the whole thing."}, {"k": "c3m4q5", "lo": "LO2", "q": "How do you get more than four partitions on an MBR disk?", "o": ["you cannot, on MBR", "convert one primary to extended and create logical partitions inside it", "use FAT32", "switch the disk to dynamic"], "a": 1, "why": "That is precisely the workaround MBR's four-primary limit required. GPT removes the problem entirely."}, {"k": "c3m4q6", "lo": "LO2", "q": "Which table does UEFI firmware expect?", "o": ["MBR", "GPT", "FAT32", "neither, it depends on the CPU"], "a": 1, "why": "UEFI boots from a GPT disk with an EFI System Partition. An MBR disk in a UEFI machine either needs legacy mode or will not boot."}, {"k": "c3m4q7", "lo": "LO3", "q": "A user needs to carry a 6 GB video to a machine in another office. Which filesystem fails?", "o": ["exFAT", "FAT32", "NTFS", "ext4"], "a": 1, "why": "FAT32's 4 GB per-file limit. exFAT is the portable answer for large files; NTFS and ext4 are single-platform."}, {"k": "c3m4q8", "lo": "LO3", "q": "Why does FAT32 exist on a USB stick rather than ext4?", "o": ["it is faster", "it is readable and writable by essentially every device and operating system", "it is more secure", "it supports larger files"], "a": 1, "why": "Portability is the whole point, and the cost is stated in the same breath: no permissions, no journaling, 4 GB limit."}, {"k": "c3m4q9", "lo": "LO3", "q": "What does journaling protect against?", "o": ["accidental deletion", "a crash or power cut leaving structures half-written", "disk failure", "ransomware"], "a": 1, "why": "It records intent before writing, so recovery replays instead of scanning. It does not undo a delete you asked for."}, {"k": "c3m4q10", "lo": "LO3", "q": "Which filesystem cannot be shrunk?", "o": ["ext4", "XFS", "NTFS", "exFAT"], "a": 1, "why": "XFS grows but does not shrink. That matters when planning volumes: size it for where you will be, not where you are."}, {"k": "c3m4q11", "lo": "LO4", "q": "Which diskpart command must come before any destructive step?", "o": ["clean", "list disk", "format", "active"], "a": 1, "why": "list disk is how you confirm which number is the disk in front of you. Then select disk, and read the confirmation line."}, {"k": "c3m4q12", "lo": "LO4", "q": "On Linux, which command shows every disk with its partition table type?", "o": ["parted -l", "df -h", "du -sh", "ls"], "a": 0, "why": "parted -l prints the table type (msdos/gpt) and the partitions on every disk. fdisk -l does the same job."}, {"k": "c3m4q13", "lo": "LO4", "q": "You created a partition with mkpart. Is it usable?", "o": ["yes, mkpart formats it", "no - it needs a filesystem on it with mkfs", "yes, if you reboot", "no - it needs a drive letter"], "a": 1, "why": "A partition is a range of the disk. mkfs is what puts a filesystem on it, and until then there is nothing to mount."}, {"k": "c3m4q14", "lo": "LO4", "q": "What is the allocation unit size?", "o": ["the size of the disk", "the block size a format chops the filesystem into, and the smallest space a file can occupy", "the size of the partition table", "the number of inodes"], "a": 1, "why": "A thousand 1 KB files on a 4 KB unit occupies 4 MB. Default is right for general use; it is chosen once per format."}, {"k": "c3m4q15", "lo": "LO5", "q": "Linux reports 'no space left on device' but df shows free space. What do you check?", "o": ["df -i for inodes", "the network", "the CPU", "the boot loader"], "a": 0, "why": "Inodes are fixed at filesystem creation, so millions of tiny files can exhaust them while bytes remain free."}, {"k": "c3m4q16", "lo": "LO5", "q": "Root can write, ordinary users cannot, on the same disk with free space. Why?", "o": ["the users lack permission on the directory", "ext4 reserves about 5 percent for root", "there is a quota of zero", "the disk is read-only"], "a": 1, "why": "The reservation exists so a full disk can still be logged into and repaired. tune2fs -m adjusts it, deliberately."}, {"k": "c3m4q17", "lo": "LO5", "q": "df says full, du finds nothing using the space. What is the likely cause?", "o": ["df is wrong", "a process is holding a deleted file open, so the blocks are still allocated", "the filesystem is FAT32", "the partition table is corrupt"], "a": 1, "why": "lsof | grep deleted names it. Restarting that process frees the blocks - a classic case of a log removed with rm while the service kept writing."}, {"k": "c3m4q18", "lo": "LO5", "q": "Which command finds what inside one directory is using the space?", "o": ["df -h", "du -sh *", "lsblk", "df -i"], "a": 1, "why": "df answers which filesystem; du answers what inside it. Go down a level at a time until the directory resolves to a name you recognise."}, {"k": "c3m4q19", "lo": "LO5", "q": "Why does fstab reference a UUID rather than /dev/sdb1?", "o": ["it is shorter", "the sd letter is detection order and can change when drives are added", "UUIDs are faster", "/dev/sdb1 does not exist"], "a": 1, "why": "A UUID lives in the filesystem, so it follows the disk. A letter-based fstab can mount the wrong filesystem after hardware changes."}, {"k": "c3m4q20", "lo": "LO5", "q": "A USB stick was pulled out during a copy and is now unreadable. Which explanation fits best?", "o": ["the drive burned out", "FAT32 has no journal, so the interrupted write left structures inconsistent", "it needs a new partition table by design", "the port is broken"], "a": 1, "why": "'Safely remove' flushes and detaches. A journaled filesystem would recover next mount; FAT32 has nothing to replay."}]);
+
+</script>
+</body>
+</html>

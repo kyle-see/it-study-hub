@@ -712,15 +712,15 @@ a.mtile:hover .mt{color:var(--accent-bright)}
 <header class="topbar">
   <span class="mark"><i></i><i></i><i></i></span>
   <span class="title">Course 3 — Operating Systems and You · Module 2 — Users and Permissions</span>
-  <nav><a href="index.html">Course 3</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-navigating-the-system.html">M1</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+  <nav><a href="index.html">Course 3</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-navigating-the-system.html">M1</a><a href="m3-package-software-management.html">M3</a><a href="m4-filesystems.html">M4</a><a href="m5-process-management.html">M5</a><a href="m6-operating-systems-in-practice.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
 </header>
 <main>
 <div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="12" r="3.4"/><path d="M10.6 12H21M17.4 12v3.2M20.2 12v2.2"/></svg></span><div style="min-width:0"><p class="pe">Course 3 &middot; Module 2</p><h1>Users and Permissions</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
     <div class="learnbox">
       <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
-        <ul class="lcan"><li>create, modify and delete local users and groups on Windows and Linux</li><li>read a Linux permission string and change it with chmod and chown</li><li>explain least privilege and apply it to a real request</li><li>explain sudo and UAC, and why an admin should not live as root</li><li>set a password policy that is actually usable</li></ul></div>
+        <ul class="lcan"><li>create, modify and delete local users and groups on Windows and Linux</li><li>read a Linux permission string and change it with chmod and chown</li><li>explain least privilege and apply it to a real request</li><li>explain sudo and <span class="ac" data-full="User Account Control" data-desc="Windows&#x27; elevation prompt: an administrator&#x27;s own session does not silently hold administrator rights, a change that needs them asks first.">UAC</span>, and why an admin should not live as root</li><li>set a password policy that is actually usable</li></ul></div>
       <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 8 facts</span>
-        <div class="kv lfacts"><div class="k">Permission string</div><div>-rwxr-xr-- is type, then owner, group, other. r=4, w=2, x=1, so 755 means rwxr-xr-x.</div><div class="k">Changing them</div><div>chmod takes symbolic (u+x) or numeric (755); chown changes the owner; chgrp changes the group.</div><div class="k">Root and sudo</div><div>root (uid 0) can do anything. sudo runs one command with root rights and logs it, which is why it exists instead of logging in as root.</div><div class="k">Windows</div><div>local users and groups (lusrmgr.msc) or `net user`; UAC elevates a single action rather than granting a permanent admin session.</div><div class="k">Groups are the unit</div><div>grant rights to a group and put people in it. Per-person permissions become unauditable within a month.</div><div class="k">Least privilege</div><div>the minimum access needed for the job, for the shortest time. Every extra right is a future incident.</div><div class="k">Account lifecycle</div><div>create on day one, change rights when the role changes, disable the same day someone leaves, and settle the mailbox and files before deleting anything.</div><div class="k">Password policy</div><div>length beats complexity, plus lockout thresholds and <span class="ac" data-full="Multi-Factor Authentication" data-desc="two or more different kinds of evidence, so a stolen password is not enough">MFA</span>. Forced 90-day rotation is no longer recommended by anyone serious.</div></div></div>
+        <div class="kv lfacts"><div class="k">Permission string</div><div>-rwxr-xr-- is type, then owner, group, other. r=4, w=2, x=1, so 755 means rwxr-xr-x.</div><div class="k">Changing them</div><div>chmod takes symbolic (u+x) or numeric (755); chown changes the owner; chgrp changes the group.</div><div class="k"><span class="ac" data-full="Root" data-desc="the superuser account on Linux, created at install, UID 0, with no restriction it cannot bypass.">Root</span> and sudo</div><div>root (uid 0) can do anything. sudo runs one command with root rights and logs it, which is why it exists instead of logging in as root.</div><div class="k">Windows</div><div>local users and groups (lusrmgr.msc) or `net user`; UAC elevates a single action rather than granting a permanent admin session.</div><div class="k">Groups are the unit</div><div>grant rights to a group and put people in it. Per-person permissions become unauditable within a month.</div><div class="k">Least privilege</div><div>the minimum access needed for the job, for the shortest time. Every extra right is a future incident.</div><div class="k">Account lifecycle</div><div>create on day one, change rights when the role changes, disable the same day someone leaves, and settle the mailbox and files before deleting anything.</div><div class="k">Password policy</div><div>length beats complexity, plus lockout thresholds and <span class="ac" data-full="Multi-Factor Authentication" data-desc="two or more different kinds of evidence, so a stolen password is not enough">MFA</span>. Forced 90-day rotation is no longer recommended by anyone serious.</div></div></div>
       <div class="big60 r"><b>The trap:</b> chmod 777 to make something work. It works by deleting the control you were supposed to keep.</div>
       <p class="src">Everything below this box explains these lines, in this order, with a drill
       after each part that tests it. If you can say every line above without looking, the drills are
@@ -752,7 +752,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
       <div class="k">A new starter</div><div>A standard account. If the role needs admin, it gets a
         <i>separate named</i> administrator account — not membership of Administrators on their
         everyday login.</div>
-      <div class="k">A shared folder</div><div>Group read and write, not Full Control. Full Control
+      <div class="k">A shared folder</div><div><span class="ac" data-full="Group" data-desc="a named bundle of rights that people are put into. Grant once to the group and membership becomes the only thing you maintain.">Group</span> read and write, not Full Control. Full Control
         lets the user change the permissions, which is a different job from using the folder.</div>
       <div class="k">A request to "just make it work"</div><div>The permission that makes it work, at
         the narrowest scope that makes it work. Anything wider is a decision someone has to own.</div>
@@ -833,7 +833,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
     <p>There is also a direct console for this, which is the same window Computer Management opens:
     <span class="mono">lusrmgr.msc</span>. It is a shortcut, not a different tool.</p>
     </section><section id="linuxusers" class=""><h2>Linux: root, sudo, and the file that guards them</h2><p class="lede">There is exactly one superuser account. The interesting part is how you borrow its power for one line without becoming it.</p>
-    <p><b>Root</b> is the first user created when a Linux system is installed, and it has all the
+    <p><b><span class="ac" data-full="Root" data-desc="the superuser account on Linux, created at install, UID 0, with no restriction it cannot bypass.">Root</span></b> is the first user created when a Linux system is installed, and it has all the
     privileges on the operating system: it is the <b>superuser</b>. Technically there is only one
     root account, but anyone who is granted access to use its powers can be called a superuser too —
     which is the difference between the account and the capability.</p>
@@ -859,6 +859,15 @@ a.mtile:hover .mt{color:var(--accent-bright)}
       home directory. Get out of it when the job is done — the course says so, and every runbook you
       will ever read says so.
     </div>
+    <div class="kv">
+      <div class="k">On my server</div><div>Nobody logs in with a password: the only way in is a key held
+        on an allowed device. So the key is the credential that matters, which changes what you protect —
+        the private key on the laptop, not the account password on the server.</div>
+      <div class="k">And the ban list has an allowlist</div><div>The ban tool blocks an address after repeated
+        failed logins, but every allowed device is exempt, so a run of bad attempts from my own laptop can never
+        lock me out of the machine I administer. A control that can shut out its own operator gets switched off
+        by the operator, which is worse than not having it.</div>
+    </div>
     <h3>What the user file holds</h3>
     <p><span class="mono">/etc/passwd</span> holds user information. A line looks like
     <span class="mono">root:x:0:0:root:/root:/bin/bash</span>, and the first three fields are the
@@ -878,7 +887,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
     <div class="tbl-wrap">
     <table>
       <tr><th>Field</th><th>Name</th><th>Meaning</th></tr>
-      <tr><td>1</td><td>Group name</td><td><span class="mono">sudo</span></td></tr>
+      <tr><td>1</td><td><span class="ac" data-full="Group" data-desc="a named bundle of rights that people are put into. Grant once to the group and membership becomes the only thing you maintain.">Group</span> name</td><td><span class="mono">sudo</span></td></tr>
       <tr><td>2</td><td>Group password</td><td><span class="mono">x</span> — encrypted, and stored
           elsewhere. When a password is not specified for a group it defaults to the root password,
           which is why the field is normally an x and nobody touches it.</td></tr>
@@ -1265,11 +1274,11 @@ a.mtile:hover .mt{color:var(--accent-bright)}
     <div class="tbl-wrap">
     <table>
       <tr><th>Bit</th><th>Octal</th><th>Shows as</th><th>What it does</th></tr>
-      <tr><td><b>SetUID</b></td><td><span class="mono">4</span></td><td><span class="mono">s</span> in
+      <tr><td><b><span class="ac" data-full="SetUID" data-desc="a fourth leading digit (4753) that makes a program run with the permissions of the file&#x27;s owner rather than whoever ran it.">SetUID</span></b></td><td><span class="mono">4</span></td><td><span class="mono">s</span> in
           place of the owner's <span class="mono">x</span></td>
           <td>The file runs with the permissions of the file's <b>owner</b>, not of the person who ran
           it.</td></tr>
-      <tr><td><b>SetGID</b></td><td><span class="mono">2</span></td><td><span class="mono">s</span> in
+      <tr><td><b><span class="ac" data-full="SetGID" data-desc="the group version (2753). On a directory, new files inherit the directory&#x27;s group instead of the creator&#x27;s primary group.">SetGID</span></b></td><td><span class="mono">2</span></td><td><span class="mono">s</span> in
           place of the group's <span class="mono">x</span></td>
           <td>The group version of the same idea: it runs as the file's group. On a directory, new
           files inherit that group.</td></tr>
@@ -1338,7 +1347,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
       <tr><td>Force a change at next login</td>
           <td><span class="mono">net user &lt;user&gt; /logonpasswordchg:yes</span></td>
           <td><span class="mono">sudo passwd -e &lt;user&gt;</span></td></tr>
-      <tr><td>Become root</td><td>UAC prompt / Run as administrator</td>
+      <tr><td>Become root</td><td><span class="ac" data-full="User Account Control" data-desc="Windows&#x27; elevation prompt: an administrator&#x27;s own session does not silently hold administrator rights, a change that needs them asks first.">UAC</span> prompt / Run as administrator</td>
           <td><span class="mono">sudo su -</span></td></tr>
       <tr><td>View file permissions</td><td><span class="mono">icacls file.txt</span> /
           <span class="mono">Get-Acl</span></td><td><span class="mono">ls -l</span></td></tr>
@@ -1353,7 +1362,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
       <tr><td>Change the group</td><td>the security tab, per entry</td>
           <td><span class="mono">sudo chgrp group file</span></td></tr>
       <tr><td>Special bits</td><td>—</td>
-          <td><span class="mono">4753</span> SetUID · <span class="mono">2753</span> SetGID ·
+          <td><span class="mono">4753</span> <span class="ac" data-full="SetUID" data-desc="a fourth leading digit (4753) that makes a program run with the permissions of the file&#x27;s owner rather than whoever ran it.">SetUID</span> · <span class="mono">2753</span> <span class="ac" data-full="SetGID" data-desc="the group version (2753). On a directory, new files inherit the directory&#x27;s group instead of the creator&#x27;s primary group.">SetGID</span> ·
           <span class="mono">1753</span> sticky</td></tr>
     </table>
     </div>

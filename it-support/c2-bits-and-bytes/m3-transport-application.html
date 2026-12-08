@@ -712,7 +712,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
 <header class="topbar">
   <span class="mark"><i></i><i></i><i></i></span>
   <span class="title">Course 2 — Bits and Bytes · Module 3 — The Transport and Application Layers</span>
-  <nav><a href="index.html">Course 2</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-introduction.html">M1</a><a href="m2-network-layer.html">M2</a><a href="m4-networking-services.html">M4</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+  <nav><a href="index.html">Course 2</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-introduction.html">M1</a><a href="m2-network-layer.html">M2</a><a href="m4-networking-services.html">M4</a><a href="m5-connecting-internet.html">M5</a><a href="m6-troubleshooting-future.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
 </header>
 <main>
 <div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20.6 8 12 12.8 3.4 8Z"/><path d="M3.4 12 12 16.8 20.6 12"/><path d="M3.4 16 12 20.8 20.6 16"/></svg></span><div style="min-width:0"><p class="pe">Course 2 &middot; Module 3</p><h1>The Transport and Application Layers</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
@@ -856,6 +856,15 @@ a.mtile:hover .mt{color:var(--accent-bright)}
       <div class="k">Default deny</div><div>The only defensible default: block everything, then open what a service actually needs. The opposite means you are trusting everything you forgot to block.</div>
       <div class="k">Ingress vs egress</div><div>Incoming is what everyone thinks of. Outgoing matters too: it is how malware phones home and how data leaves.</div>
       <div class="k"><span class="ac" data-full="Demilitarized Zone" data-desc="a segment for internet-facing servers, isolated so a compromised one is not a foothold inside">DMZ</span></div><div>A segment for services that must be reachable from outside, kept separate so that compromising one does not put it next to everything else.</div>
+    </div>
+    <div class="kv">
+      <div class="k">On my machines</div><div>My own server's firewall denies everything by default and allows a hand-kept list of devices, matched on the <span class="ac" data-full="Internet Protocol" data-desc="the connectionless layer 3 protocol that addresses and routes packets between networks.">IP</span> address <i>and</i> the hardware address together — so a device that takes a new address has to be added on purpose instead of inheriting access.</div>
+      <div class="k">And the same-network trap</div><div>My router cannot filter two devices on the same switch from each other: that traffic is switched and never reaches its rules. Which is the real reason every host runs its own firewall as well — an edge firewall only sees what crosses the edge.</div>
+    </div>
+    <div class="big60 r">
+      <b>The firewall that misses a path.</b> Docker's published container ports are translated underneath the host
+      firewall, so they never meet it — which is why my server runs a <i>second</i> firewall for containers. The
+      lesson generalises: before you trust a rule, know which box the packet actually crosses.
     </div>
     <div class="big60 y">
       <b>The support question that decides everything:</b> "which port, from where, to what?" A ticket that says

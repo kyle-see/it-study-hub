@@ -1,0 +1,1826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Operating Systems and You: Becoming a Power User — Package and Software Management, Module 3 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+/* ============================================================
+   Field Plates — the 2026-11-10 visual pass.
+   Tokens: none added. Every colour below is an Anchor token.
+   ============================================================ */
+
+/* ---- M6: grain ---- */
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- the mark, at any size ---- */
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+/* ---------- M1: masthead ---------- */
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+/* ---------- the front door is a document, not a stack of boxes ---------- */
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+/* ---------- M2/M3: plate cards ---------- */
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+/* ---------- M4: module tiles ---------- */
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+/* ---------- module page header ---------- */
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+/* ---------- M5: the route ---------- */
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 3 — Operating Systems and You · Module 3 — Package and Software Management</span>
+  <nav><a href="index.html">Course 3</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-navigating-the-system.html">M1</a><a href="m2-users-and-permissions.html">M2</a><a href="m4-filesystems.html">M4</a><a href="m5-process-management.html">M5</a><a href="m6-operating-systems-in-practice.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20.6 8 12 12.8 3.4 8Z"/><path d="M3.4 12 12 16.8 20.6 12"/><path d="M3.4 16 12 20.8 20.6 16"/></svg></span><div style="min-width:0"><p class="pe">Course 3 &middot; Module 3</p><h1>Package and Software Management</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>install, update, remove and query packages on Debian and Red Hat families</li><li>explain what a repository is and why it beats a downloaded file</li><li>explain dependency resolution, and what a broken dependency looks like</li><li>read a version number and reason about an upgrade</li><li>say what is different about Windows package management</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 7 facts</span>
+        <div class="kv lfacts"><div class="k">Debian family</div><div>apt update refreshes the index, apt upgrade installs updates, apt install/remove/search manage packages. dpkg -i installs a local .deb without resolving dependencies.</div><div class="k">Red Hat family</div><div>dnf install/remove/update/search, rpm -qa to list what is installed. Older systems use yum.</div><div class="k">Repository</div><div>a signed index of packages the manager trusts. You get dependency resolution and signature checking; `curl | bash` gives you neither.</div><div class="k">Dependency</div><div>a package another package needs. The manager resolves the graph; a conflict means two packages demand incompatible versions.</div><div class="k">Versions</div><div>major.minor.patch: major breaks compatibility, minor adds features, patch fixes. Upgrading across a major version is a planned change.</div><div class="k">Windows</div><div>winget, Chocolatey and the Store; <span class="ac" data-full="Microsoft install package" data-desc="a database of installation instructions driven by Windows Installer, so an install can be scripted, logged and uninstalled cleanly.">MSI</span> for scripted installs with msiexec.</div><div class="k">Rollback</div><div>snapshots and version pinning exist so an upgrade can be undone. Upgrade deliberately, not the night before a demo.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Mixing package managers on one machine - apt plus a hand-installed .deb plus a source build of the same tool - produces a version nothing can update.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="pkg" class=""><h2>Software is installed, not copied</h2><p class="lede">A program is not one file. It is code, resources, settings, a place to register itself and a list of things it needs — and a package is that whole set travelling together.</p>
+    <p>Copying a program onto a machine by hand works exactly once, on one machine, and then
+    becomes the beginning of every support call about it. Nobody can say what version is there,
+    nobody can update it, and nothing can uninstall it cleanly. Packages exist to stop that.</p>
+    <p>A <b>software package</b> is a program plus everything the operating system needs to treat it
+    as one installable unit: the code, the resources, the metadata describing what it is and what it
+    needs, and the instructions for installing it. A <b>package manager</b> is the tool that acts on
+    those, and it is where the value is:</p>
+    <div class="kv">
+      <div class="k">It resolves dependencies</div><div>Before installing anything it works out
+        what that package needs and installs that too, in the right order. A manual install fails
+        halfway saying "missing library"; the manager never had the problem.</div>
+      <div class="k">It knows where the software came from</div><div>Packages come from a
+        <b>repository</b>: a signed index of packages the manager trusts. Installing from one means
+        the signature was checked. Downloading a file from a web page means nobody checked
+        anything.</div>
+      <div class="k">It records what is installed</div><div>"What version is on that machine" and
+        "did this get installed everywhere" become one command instead of a walk round the
+        office.</div>
+      <div class="k">It can remove cleanly</div><div>Uninstalling a package removes what that
+        package installed. Copying files in means copying files out, and the leftovers are how a
+        machine ends up with three versions of one library.</div>
+    </div>
+    <div class="big60">
+      <b>The comparison that matters:</b> <span class="mono">apt install</span> and
+      <span class="mono">curl … | bash</span> both install software. The first checks a signature,
+      resolves what it needs and leaves a record. The second runs whatever the server sent with your
+      permissions, and leaves nothing to uninstall. That is the whole argument for package
+      management, and it is why the answer to "can I just download it" is almost always no.
+    </div>
+    <button class="aud" data-audio="audio/c3m3-manager.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 38s</button></section><section id="windows" class=""><h2>Windows: executable, MSI, and the Store</h2><p class="lede">Three formats, one idea — a unit of distribution that an installer can act on.</p>
+    <p>In Windows, software usually arrives as a <b>portable executable (<span class="ac" data-full="Portable executable" data-desc="the Windows file format behind every `.exe` and `.dll`: headers plus code plus the resources the program uses.">PE</span>)</b> — a
+    <span class="mono">.exe</span> — which contains instructions for the processor plus the
+    resources the program uses: text, images, and often an <span class="ac" data-full="Microsoft install package" data-desc="a database of installation instructions driven by Windows Installer, so an install can be scripted, logged and uninstalled cleanly.">MSI</span> inside it.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Format</th><th>What it is</th><th>When you meet it</th></tr>
+      <tr><td><span class="mono">.exe</span></td>
+          <td>An executable in the PE format: code plus resources, and usually a bootstrap that
+          starts an installer.</td>
+          <td>Nearly everything you download from a vendor's site.</td></tr>
+      <tr><td><span class="mono">.msi</span></td>
+          <td>A <b>Microsoft install package</b>: a database of installation instructions that
+          Windows Installer reads, covering install, maintenance and removal.</td>
+          <td>Enterprise and scripted installs, where the install must be repeatable and
+          logged.</td></tr>
+      <tr><td><span class="mono">.appx</span></td>
+          <td>The <b>Microsoft Store</b> package format: a sandboxed app that installs as a unit and
+          updates itself through the Store.</td>
+          <td>Anything from the Store, and it behaves differently from a desktop install — including
+          where its settings live.</td></tr>
+    </table>
+    </div>
+    <p>An <span class="mono">.exe</span> runs from the command line the same way anything else
+    does: change to the directory and type its name, or give the absolute path from wherever you
+    are.</p>
+    <p><span class="mono">PS C:\Users\cindy&gt; C:\Users\cindy\Desktop\hello.exe</span></p>
+    <div class="kv">
+      <div class="k">Asking a package what it can do</div><div>Add
+        <span class="mono">/?</span> after most Windows executables and many will print their own
+        switches: silent install, target directory, no restart. If it prints nothing, the vendor's
+        documentation is the only source.</div>
+      <div class="k">Why silent switches matter</div><div>An installer that needs someone clicking
+        Next is an installer you cannot deploy twenty times. <span class="mono">/?</span> is how you
+        find out whether you can.</div>
+      <div class="k">The trap</div><div>A <span class="mono">.exe</span> from an unknown site is code
+        with your permissions. The format tells you nothing about whether it is safe — that is the
+        case for the Store, and for winget, below.</div>
+    </div>
+    </section><section id="archives" class=""><h2>Archives are not packages</h2><p class="lede">One file holding several, usually compressed. They extract; they do not install.</p>
+    <p>An <b>archive</b> is one or more files compressed into a single file —
+    <span class="mono">.zip</span>, <span class="mono">.tar</span>,
+    <span class="mono">.rar</span>, <span class="mono">.7z</span>. It is a container, not an
+    installer: nothing registers, nothing appears in the installed-software list, and nothing warns
+    you later when it is two versions out of date.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Task</th><th>Windows</th><th>Linux</th></tr>
+      <tr><td>Make one</td>
+          <td><span class="mono">Compress-Archive -Path C:\Users\cindy\CoolFiles\
+          -DestinationPath C:\Users\cindy\CoolArchive.zip</span></td>
+          <td><span class="mono">tar -czf cool.tar.gz coolfiles/</span> (<span class="mono">-c</span>
+          create, <span class="mono">-z</span> gzip, <span class="mono">-f</span> filename)</td></tr>
+      <tr><td>Extract one</td>
+          <td><span class="mono">Expand-Archive CoolArchive.zip -DestinationPath .</span></td>
+          <td><span class="mono">tar -xzf cool.tar.gz</span> (<span class="mono">-x</span>
+          extract)</td></tr>
+      <tr><td>7-Zip, either system</td><td colspan="2">
+          <span class="mono">7z x archive.7z</span> extracts, <span class="mono">7z a archive.7z
+          files\</span> adds to one. Note <span class="mono">x</span>, not
+          <span class="mono">-e</span>: <span class="mono">-e</span> is an option flag, not the
+          extract command.</td></tr>
+    </table>
+    </div>
+    <p>Portable applications — ones that run from a folder with no installer — are the one case
+    where an archive <i>is</i> the delivery method. That is a deliberate choice by the vendor: it
+    works anywhere, and in exchange nothing updates it, nothing lists it, and nobody can tell you
+    what version a user is running.</p>
+    <div class="big60">
+      <b>The support question:</b> "Where did this software come from?" has three answers, and only
+      the first is maintainable. A repository (signature checked, dependency resolved, recorded in
+      the package list). An <span class="mono">.msi</span> (recorded, removable, scriptable). An
+      archive extracted into a folder (nothing recorded — and the person who installed it has
+      usually left).
+    </div>
+    </section><section id="deps" class=""><h2>Dependencies, and why Windows once went mad</h2><p class="lede">Every program stands on code someone else wrote. The interesting question is what happens when two programs stand on different versions of it.</p>
+    <p>Having <b>dependencies</b> means relying on other pieces of software in order to work. The
+    reusable ones are <b>libraries</b>: a bundle of code packaged as one unit so that many programs
+    call the same code instead of each shipping their own copy of it.</p>
+    <p>On Windows, a shared library is a <b>dynamic-link library (<span class="ac" data-full="Dynamic-link library" data-desc="a shared library on Windows, loaded by programs at run time rather than compiled into each one.">DLL</span>)</b>, and the historical
+    problem was this: install program A, which replaces a DLL with version 2. <span class="ac" data-full="Program" data-desc="the file on disk: instructions and resources, not yet doing anything.">Program</span> B was built
+    against version 1 and now breaks. Reinstall B, and A breaks. That was <b>DLL hell</b>, and it
+    was not a rare edge case — it was normal.</p>
+    <p>Microsoft's answer is <b>side-by-side assemblies (<span class="ac" data-full="Side-by-side assembly" data-desc="Windows&#x27; answer to DLL hell: several versions of the same shared library live under `C:\Windows\WinSxS` and a manifest says which one this program…">SxS</span>)</b>: several versions of the same
+    shared library live together under <span class="mono">C:\Windows\WinSxS</span>, and a
+    <b>manifest</b> tells Windows which one a given program needs.</p>
+    <div class="kv">
+      <div class="k">What the manifest buys</div><div>Installing program A cannot break program B,
+        because B pinned the version it was built against. Two versions coexist instead of one
+        overwriting the other.</div>
+      <div class="k">What it costs</div><div>Disk space and complexity — <span class="mono">WinSxS</span>
+        is large, and cleaning it out by hand is how machines stop booting. Use
+        <span class="mono">DISM /Online /Cleanup-Image /StartComponentCleanup</span> or leave it
+        alone.</div>
+      <div class="k">On Linux</div><div>The same problem is solved one level up: the package manager
+        knows the library versions each package requires and installs compatible ones, refusing the
+        combination that cannot work.</div>
+      <div class="k">A broken dependency looks like</div><div>"The following packages have unmet
+        dependencies" with a description, or on Windows a missing-DLL error naming a file the user
+        insists they never touched. Both mean: something needed by this program is not there, or is
+        the wrong version.</div>
+    </div>
+    <p>This is the reason the package manager exists, stated as a failure it prevents: dependency
+    resolution is not a convenience feature, it is the mechanism that keeps a machine in a
+    consistent state. A conflict means two packages demand versions that cannot both be installed,
+    and the correct response is to read the conflict rather than to force one of them.</p>
+    </section><section id="winpm" class=""><h2>Windows finally got package management</h2><p class="lede">winget and Chocolatey do on Windows what apt has always done on Linux. The cmdlets underneath them are worth knowing because they are what you will find on an exam.</p>
+    <p><b>winget</b> is Microsoft's own package manager: search, install, upgrade and uninstall from
+    the command line, with dependency resolution, out of the box on Windows 10 and 11.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Task</th><th>winget</th><th>Chocolatey</th></tr>
+      <tr><td>Find software</td><td><span class="mono">winget search sysinternals</span></td>
+          <td><span class="mono">choco search sysinternals</span></td></tr>
+      <tr><td>Install it</td><td><span class="mono">winget install Microsoft.Sysinternals</span></td>
+          <td><span class="mono">choco install sysinternals -y</span></td></tr>
+      <tr><td>Upgrade everything</td><td><span class="mono">winget upgrade --all</span></td>
+          <td><span class="mono">choco upgrade all -y</span></td></tr>
+      <tr><td>Remove it</td><td><span class="mono">winget uninstall &lt;id&gt;</span></td>
+          <td><span class="mono">choco uninstall sysinternals</span></td></tr>
+    </table>
+    </div>
+    <p>The course teaches the older PowerShell cmdlet route, which is worth recognising because it
+    appears in Windows Server material and in any exam written before winget:</p>
+    <div class="kv">
+      <div class="k">First, a source</div><div>A package source says where packages come from:
+        <span class="mono">Register-PackageSource -Name chocolatey -ProviderName Chocolatey -Location
+        http://chocolatey.org/api/v2</span>. Until a source is registered, there is nothing to
+        install from.</div>
+      <div class="k">Then find</div><div><span class="mono">Find-Package sysinternals -IncludeDependencies</span>
+        lists what is available and what it would drag in — the dependency check, before you
+        commit.</div>
+      <div class="k">Then install or remove</div><div><span class="mono">Install-Package -Name
+        sysinternals</span> / <span class="mono">Uninstall-Package -Name sysinternals</span>.</div>
+      <div class="k">Under the hood</div><div>An <span class="ac" data-full="Microsoft install package" data-desc="a database of installation instructions driven by Windows Installer, so an install can be scripted, logged and uninstalled cleanly.">MSI</span> is a set of database tables: files, shortcuts,
+        registry entries, services, and the sequence to apply them in. Windows Installer reads the
+        tables and does the work, which is why an MSI install can be logged
+        (<span class="mono">/log</span>) and why a failed MSI leaves a log worth reading instead of a
+        mystery.</div>
+    </div>
+    <div class="big60">
+      <b>What to say when asked why bother:</b> winget turns "download this, click Next five times,
+      and tell me what version you ended up with" into one command that records what it did. On one
+      machine that is convenience; across fifty it is the difference between a fleet and fifty
+      snowflakes.
+    </div>
+    </section><section id="debian" class=""><h2>Linux: the .deb and dpkg</h2><p class="lede">The low-level tool. It installs a package file faithfully, and it does not care what that file needs.</p>
+    <p>Ubuntu and Debian package software as <span class="mono">.deb</span> files.
+    <b>dpkg</b> is the tool that acts on one directly.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><span class="mono">sudo dpkg -i atom-amd64.deb</span></td>
+          <td>Install (<span class="mono">-i</span>) the package in this file.</td></tr>
+      <tr><td><span class="mono">sudo dpkg -r atom</span></td>
+          <td>Remove (<span class="mono">-r</span>) the package, by package name rather than
+          filename.</td></tr>
+      <tr><td><span class="mono">dpkg -l</span></td>
+          <td>List (<span class="mono">-l</span>) every installed package with its version.</td></tr>
+      <tr><td><span class="mono">dpkg -l | grep atom</span></td>
+          <td>The pipe turns a list into an answer: show me only the lines mentioning atom.</td></tr>
+      <tr><td><span class="mono">dpkg -L atom</span></td>
+          <td>List the files a package installed — the fastest way to find out what a package
+          actually put on disk.</td></tr>
+    </table>
+    </div>
+    <p>Notice what <span class="mono">dpkg</span> does <b>not</b> do: it does not fetch anything and
+    it does not resolve dependencies. Give it a <span class="mono">.deb</span> whose library is
+    missing and it will fail with an unmet-dependency message, having installed half of what you
+    asked for. That is not a bug — it is why <span class="mono">apt</span> exists.</p>
+    <div class="kv">
+      <div class="k">Use dpkg -i when</div><div>You have the file and there is no repository that
+        carries this version — a vendor's proprietary package, an offline machine, a specific build
+        you were given.</div>
+      <div class="k">Follow it with</div><div><span class="mono">sudo apt install -f</span>, which
+        asks apt to fix the dependencies dpkg could not. That is the standard two-step, and knowing
+        why it is two steps is the point.</div>
+      <div class="k">The trap</div><div>Installing a newer <span class="mono">.deb</span> over a
+        distribution package of the same tool puts that package outside the manager's control. The
+        next <span class="mono">apt upgrade</span> may overwrite it, silently reverting you.</div>
+    </div>
+    </section><section id="apt" class=""><h2>apt: the manager that resolves what you asked for</h2><p class="lede">Three verbs for the work, two for the index, and one distinction that explains most 'there is no update' calls.</p>
+    <p><b>apt</b> (the Advanced Package Tool) sits above dpkg and adds the two things dpkg does not
+    have: repositories and dependency resolution.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Command</th><th>What it does</th><th>What it does not do</th></tr>
+      <tr><td><span class="mono">sudo apt update</span></td>
+          <td>Refresh the local copy of the package index from the repositories.</td>
+          <td>Install or upgrade anything. It is a list refresh.</td></tr>
+      <tr><td><span class="mono">sudo apt upgrade</span></td>
+          <td>Install newer versions of packages already on the machine.</td>
+          <td>Remove anything to make it work. If the upgrade needs a package gone, it is
+          held back.</td></tr>
+      <tr><td><span class="mono">sudo apt full-upgrade</span></td>
+          <td>Same, plus it will install and remove packages as needed to complete the upgrade.</td>
+          <td>Ask before removing something you need. Read the list it prints.</td></tr>
+      <tr><td><span class="mono">sudo apt install gimp</span></td>
+          <td>Install a package and everything it depends on.</td>
+          <td>Work without a current index — hence update first.</td></tr>
+      <tr><td><span class="mono">sudo apt remove gimp</span></td>
+          <td>Uninstall the package.</td>
+          <td>Delete its configuration. <span class="mono">purge</span> does that.</td></tr>
+      <tr><td><span class="mono">apt search gimp</span></td>
+          <td>Search the index by name and description.</td>
+          <td>Show what is installed — that is
+          <span class="mono">apt list --installed</span>.</td></tr>
+    </table>
+    </div>
+    <h3>Where the packages come from</h3>
+    <p><b>Repositories</b> are the servers holding the packages.
+    <span class="mono">/etc/apt/sources.list</span> (and the files in
+    <span class="mono">/etc/apt/sources.list.d/</span>) name the ones this system trusts. A
+    <b>Personal Package <span class="ac" data-full="Archive" data-desc="several files packed into one file, usually compressed: `.zip`, `.tar`, `.rar`, `.7z`.">Archive</span> (<span class="ac" data-full="Personal Package Archive" data-desc="an extra repository a project publishes so you can install a newer version than the distribution ships.">PPA</span>)</b> is an extra repository a project publishes so you can
+    install a version newer than the distribution ships — the standard way to get a current
+    application on a conservative distro, and one more source you are trusting.</p>
+    <div class="big60">
+      <b>The one line that explains most of it:</b> update refreshes the <i>menu</i>, upgrade
+      installs from it. A machine that "cannot find" an update you know exists has an index from
+      last month — <span class="mono">apt update</span> is the whole fix.
+    </div>
+    <button class="aud" data-audio="audio/c3m3-update.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 37s</button></section><section id="redhat" class=""><h2>The other Linux family: dnf and rpm</h2><p class="lede">The course notes are Debian-only. The exam and the job are not, and the Red Hat family is the one you meet in a data centre.</p>
+    <p>Fedora, RHEL, Rocky and Alma are the Red Hat family. Packages are
+    <span class="mono">.rpm</span>, the manager is <b>dnf</b> (older systems: <b>yum</b>), and the
+    verbs are deliberately the same as apt's — which is the useful part to learn.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Task</th><th>Debian / Ubuntu</th><th>Red Hat family</th></tr>
+      <tr><td>Refresh the index</td><td><span class="mono">apt update</span></td>
+          <td><span class="mono">dnf check-update</span></td></tr>
+      <tr><td>Install</td><td><span class="mono">apt install nginx</span></td>
+          <td><span class="mono">dnf install nginx</span></td></tr>
+      <tr><td>Remove</td><td><span class="mono">apt remove nginx</span></td>
+          <td><span class="mono">dnf remove nginx</span></td></tr>
+      <tr><td>Upgrade</td><td><span class="mono">apt upgrade</span></td>
+          <td><span class="mono">dnf upgrade</span></td></tr>
+      <tr><td>Search</td><td><span class="mono">apt search nginx</span></td>
+          <td><span class="mono">dnf search nginx</span></td></tr>
+      <tr><td>List installed</td><td><span class="mono">dpkg -l</span></td>
+          <td><span class="mono">rpm -qa</span></td></tr>
+      <tr><td>Info about an installed package</td><td><span class="mono">dpkg -s nginx</span></td>
+          <td><span class="mono">rpm -qi nginx</span></td></tr>
+      <tr><td>Which package owns this file</td><td><span class="mono">dpkg -S /etc/nginx</span></td>
+          <td><span class="mono">rpm -qf /etc/nginx</span></td></tr>
+    </table>
+    </div>
+    <p><b>rpm</b> is the low-level tool, the Red Hat counterpart to dpkg:
+      <span class="mono">rpm -qa</span> lists every installed package, which is the fastest way to
+      confirm something is actually there before you spend an hour troubleshooting it.</p>
+    <div class="big60">
+      <b>Learn the shape, not the spelling.</b> Every family has the same four jobs — refresh the
+      index, install, remove, query what is installed — and the verbs are near-identical. The
+      expensive mistakes come from crossing the streams: an rpm package forced onto Debian with
+      <span class="mono">alien</span>, or a hand-installed <span class="mono">.deb</span> sitting
+      underneath a package the manager thinks it owns.
+    </div>
+    </section><section id="versions" class=""><h2>Reading a version number before you run an upgrade</h2><p class="lede">Three numbers, three promises. The first number is the one that decides how carefully you plan.</p>
+    <p>Version numbers are not decoration: <span class="mono">major.minor.patch</span> is a contract
+    about what the upgrade will do to you.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Number</th><th>What changed</th><th>What that means for you</th></tr>
+      <tr><td><b>Patch</b> (1.4.<b>7</b> → 1.4.<b>9</b>)</td>
+          <td>Fixes. No new features, no interface changes.</td>
+          <td>Routine. Patch on a schedule, and do not think about it individually.</td></tr>
+      <tr><td><b>Minor</b> (1.<b>4</b> → 1.<b>5</b>)</td>
+          <td>New features; existing behaviour still works.</td>
+          <td>A planned change. Read the release notes for the feature that moved and the default
+          that flipped.</td></tr>
+      <tr><td><b>Major</b> (<b>1</b>.5 → <b>2</b>.0)</td>
+          <td>Compatibility may break. That is what the number is announcing.</td>
+          <td>A project: test on a copy, know the rollback, pick a window. Never the night before a
+          demo.</td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">Pinning</div><div>Hold a package at a specific version
+        (<span class="mono">apt-mark hold nginx</span> on Debian,
+        <span class="mono">dnf versionlock</span> on Red Hat, a pinned version in winget's
+        configuration) so an unattended upgrade cannot move it while you are not ready.</div>
+      <div class="k">Rollback</div><div>A snapshot, a package downgrade, or a restore point taken
+        <b>before</b> the change. If nobody wrote down how to undo it, it was not a plan — it was a
+        hope.</div>
+      <div class="k">Why upgrade at all</div><div>Because the alternative is an unpatched machine,
+        and the vulnerabilities being exploited this month are usually the ones patched last
+        month.</div>
+      <div class="k">The upgrade that bites</div><div>The one nobody read. A major version that
+        changed a default configuration file format is the classic: the service starts, the config is
+        silently ignored, and the symptom appears two days later.</div>
+    </div>
+    <button class="aud" data-audio="audio/c3m3-versions.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 40s</button></section><section id="drivers" class=""><h2>Devices: a driver on Windows, a file on Linux</h2><p class="lede">Two philosophies for the same problem, and both are on the exam.</p>
+    <p>A <b>driver</b> is the software that lets the operating system talk to one piece of hardware.
+    Without one, the device is physically present and functionally absent.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th></th><th>Windows</th><th>Linux</th></tr>
+      <tr><td><b>Where you see devices</b></td>
+          <td><b>Device Manager</b> —
+              <span class="mono">devmgmt.msc</span>, or right-click This PC → Manage → Device
+              Manager</td>
+          <td><span class="mono">/dev</span> — every device is a file</td></tr>
+      <tr><td><b>Identifying a device</b></td>
+          <td>The device reports a <b>hardware ID</b>; Windows matches it to a driver. A warning
+              triangle means present, no working driver.</td>
+          <td>The device file appears and the kernel messages say what was detected
+              (<span class="mono">dmesg</span>)</td></tr>
+      <tr><td><b>Device kinds</b></td><td>By class: display, disk, network, <span class="ac" data-full="Universal Serial Bus" data-desc="the standard connector and protocol for peripherals - and the only one most machines still have loads of">USB</span>…</td>
+          <td><b>Character devices</b> move data byte by byte (keyboard, terminal,
+              <span class="mono">/dev/null</span>); <b>block devices</b> move fixed-size blocks
+              (disks: <span class="mono">/dev/sda</span>, <span class="mono">/dev/sdb</span>)</td></tr>
+      <tr><td><b>The naming</b></td>
+          <td>The friendly name plus the hardware ID</td>
+          <td><span class="mono">sd</span> is mass storage; the letter is the order the system
+              detected it. <span class="mono">/dev/sda</span>, then
+              <span class="mono">/dev/sdb</span>, then <span class="mono">/dev/sdc</span>.</td></tr>
+    </table>
+    </div>
+    <div class="big60">
+      <b>Why the Linux naming bites:</b> <span class="mono">/dev/sdb</span> is not a permanent name
+      for that disk — plug in a USB stick and the letters can shift. That is why
+      <span class="mono">/etc/fstab</span> should reference a UUID rather than
+      <span class="mono">/dev/sdb1</span>, and why "it boots from the wrong disk after I added a
+      drive" is a real support call.
+    </div>
+    </section><section id="updates" class=""><h2>Keeping the system patched</h2><p class="lede">A security patch is the cheapest fix in <span class="ac" data-full="Information Technology" data-desc="using computers, networks and software to get work done - and the job of keeping them working">IT</span>: it arrives before anyone exploits the hole.</p>
+    <p>A <b>security patch</b> is software that closes a specific vulnerability. Patching is
+    routine rather than dramatic, and that is the point — the machines that get compromised are
+    usually the ones that skipped a fix available for a month.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th></th><th>Windows</th><th>Linux</th></tr>
+      <tr><td><b>Where you check</b></td><td>Settings → Windows Update: check, history, and the
+          advanced options that control how patches download and apply</td>
+          <td><span class="mono">sudo apt update &amp;&amp; sudo apt upgrade</span></td></tr>
+      <tr><td><b>What kernel am I on</b></td><td>Version in <span class="mono">winver</span> and
+          Update history</td>
+          <td><span class="mono">uname -r</span> prints the kernel release</td></tr>
+      <tr><td><b>Update the kernel and everything</b></td>
+          <td>Windows Update handles it; a reboot is part of the patch</td>
+          <td><span class="mono">sudo apt full-upgrade</span>, then reboot — the running kernel is
+          the old one until you do</td></tr>
+      <tr><td><b>The awkward truth</b></td><td>Pending updates install at shutdown, and users
+          postpone them indefinitely</td>
+          <td>A reboot that never happens means a patch that never takes effect</td></tr>
+    </table>
+    </div>
+    <div class="kv">
+      <div class="k">Read the reboot prompt properly</div><div>"Your device needs to restart" is a
+        patch applied to disk and not yet in memory. Closing the laptop is not restarting it.</div>
+      <div class="k">Firmware is not software updates</div><div><span class="ac" data-full="Basic Input/Output System" data-desc="firmware that starts the machine, runs the power-on self-test and hands control to the bootloader">BIOS</span>/<span class="ac" data-full="Unified Extensible Firmware Interface" data-desc="the modern replacement for BIOS: faster boot, drives over 2 TB, Secure Boot">UEFI</span> and device firmware are
+        separate, vendor-specific, and occasionally the fix for a problem that looks like an <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span>
+        fault.</div>
+      <div class="k">Reboot the fleet, not the machine</div><div>One patched workstation is not a
+        patched environment. Patching is only done when the thing you are responsible for has
+        restarted and is still working.</div>
+    </div>
+    </section><section id="cheat" class=""><h2>One table, both systems</h2><p class="lede">The commands this module is actually about. If you can read this table from left to right without hesitating, the module is done.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Job</th><th>Windows</th><th>Debian / Ubuntu</th><th>Red Hat family</th></tr>
+      <tr><td>Find a package</td><td><span class="mono">winget search X</span></td>
+          <td><span class="mono">apt search X</span></td><td><span class="mono">dnf search X</span></td></tr>
+      <tr><td>Install</td><td><span class="mono">winget install X</span></td>
+          <td><span class="mono">sudo apt install X</span></td><td><span class="mono">sudo dnf install X</span></td></tr>
+      <tr><td>Install a local file</td><td><span class="mono">msiexec /i X.msi</span></td>
+          <td><span class="mono">sudo dpkg -i X.deb</span></td><td><span class="mono">sudo rpm -i X.rpm</span></td></tr>
+      <tr><td>Remove</td><td><span class="mono">winget uninstall X</span></td>
+          <td><span class="mono">sudo apt remove X</span></td><td><span class="mono">sudo dnf remove X</span></td></tr>
+      <tr><td>List installed</td><td><span class="mono">winget list</span></td>
+          <td><span class="mono">dpkg -l</span></td><td><span class="mono">rpm -qa</span></td></tr>
+      <tr><td>Refresh the index</td><td><span class="mono">winget source update</span></td>
+          <td><span class="mono">sudo apt update</span></td><td><span class="mono">dnf check-update</span></td></tr>
+      <tr><td>Upgrade everything</td><td><span class="mono">winget upgrade --all</span></td>
+          <td><span class="mono">sudo apt upgrade</span></td><td><span class="mono">sudo dnf upgrade</span></td></tr>
+      <tr><td>Which package owns this file</td><td>—</td>
+          <td><span class="mono">dpkg -S /path</span></td><td><span class="mono">rpm -qf /path</span></td></tr>
+      <tr><td>What is in this package</td><td><span class="mono">winget show X</span></td>
+          <td><span class="mono">dpkg -L X</span></td><td><span class="mono">rpm -ql X</span></td></tr>
+    </table>
+    </div>
+    <p class="src">Anchor: the Course 3 course notes, package section. The Red Hat column is
+    <b>not</b> in those notes — it comes from the CompTIA A+ Core 2 objectives and the standard
+    tooling, and it is here because the course's Debian-only view is a real gap for anyone who ends
+    up in a data centre.</p>
+    </section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 29 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 29 cards</b></div><p class="ghint">One question per card: <b>29</b> ask you to define a term, <b>0</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 3 quiz — 22 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 3, Module 3 — Package and Software Management.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by <b>pi-agent</b> driving <b>DeepSeek-V4.1-Flash-1017</b>
+  (Unsloth <code>UD-Q3_K_XL</code>) on the author's own machine, under his direction and review. No Claude,
+  OpenAI or other hosted model wrote any of it, and no page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c3m3 ---- */
+
+/* ---- which command ---- */
+matchGame('#cmdHost',[
+  {t:'Install a downloaded .deb file',m:'sudo dpkg -i pkg.deb'},
+  {t:'Install from a repository, with dependencies',m:'sudo apt install pkg'},
+  {t:'Refresh the list of available packages',m:'sudo apt update'},
+  {t:'Show every installed Debian package',m:'dpkg -l'},
+  {t:'Show every installed Red Hat package',m:'rpm -qa'},
+  {t:'Find a Windows package and what it needs',m:'Find-Package -IncludeDependencies'},
+  {t:'Install a Windows package from the command line',m:'winget install <id>'},
+  {t:'Ask a Windows installer about its own switches',m:'hello.exe /?'}]);
+
+/* ---- flag blitz ---- */
+blitz('#flagHost',[
+  {q:'dpkg -i does what?',o:['installs a local .deb','lists installed packages','removes a package','refreshes the index'],a:'installs a local .deb'},
+  {q:'dpkg -r does what?',o:['removes a package','repairs a package','refreshes the index','reinstalls'],a:'removes a package'},
+  {q:'dpkg -l does what?',o:['lists installed packages','installs','removes','locks a version'],a:'lists installed packages'},
+  {q:'apt update does what?',o:['refreshes the package index','installs every update','removes the index','updates the kernel only'],a:'refreshes the package index'},
+  {q:'Which one can remove a package to finish an upgrade?',o:['apt full-upgrade','apt upgrade','apt update','apt search'],a:'apt full-upgrade'},
+  {q:'rpm -qa does what?',o:['queries all installed packages','installs a package','removes a package','signs a package'],a:'queries all installed packages'},
+  {q:'dnf is the manager for which family?',o:['Red Hat','Debian','Arch','Windows'],a:'Red Hat'},
+  {q:'apt is the manager for which family?',o:['Debian','Red Hat','Arch','Windows'],a:'Debian'},
+  {q:'which command prints the Linux kernel release?',o:['uname -r','version','apt -v','kernel --release'],a:'uname -r'},
+  {q:'where are apt repository sources listed?',o:['/etc/apt/sources.list','/etc/packages','/var/apt/sources','/etc/repos.conf'],a:'/etc/apt/sources.list'},
+  {q:'winget upgrade --all does what?',o:['upgrades every managed package','installs winget itself','lists upgrades','removes every package'],a:'upgrades every managed package'},
+  {q:'what does a major version bump announce?',o:['compatibility may break','only bug fixes','a renamed product','a new licence'],a:'compatibility may break'},
+  {q:'what does a patch version bump mean?',o:['fixes only, no interface change','breaking changes','new features','a beta release'],a:'fixes only, no interface change'},
+  {q:'a .msi is driven by which Windows component?',o:['Windows Installer','Device Manager','Task Scheduler','Windows Update'],a:'Windows Installer'},
+  {q:'where do Windows shared libraries live side by side?',o:['C:\\Windows\\WinSxS','C:\\Program Files','C:\\Windows\\System','C:\\Windows\\Lib'],a:'C:\\Windows\\WinSxS'},
+  {q:'what is a PPA?',o:['an extra package repository','a package format','a package manager','a signature file'],a:'an extra package repository'}
+],95,'Sixteen flags and paths. Ninety-five seconds, and the table stops being something you look up.');
+
+/* ---- the order an install happens in ---- */
+orderGame('#installHost','Put the steps an apt install takes into order.',
+  ['refresh the index with apt update','resolve the dependency graph','download the packages',
+   'verify the repository signature','unpack the files onto disk','run the post-install configuration'],
+  'apt-install-order');
+
+flashcards('#cardHost', [{"t": "Software package", "d": "a program plus everything it needs to be installed as one unit: code, resources, metadata and an installer.", "mod": "m3", "cue": "define", "q": "Software package"}, {"t": "Package manager", "d": "the tool that installs, removes, upgrades and queries software from repositories, and resolves what each package depends on. It is the reason an install is a transaction rather than a scavenger hunt.", "mod": "m3", "cue": "define", "q": "Package manager"}, {"t": "Repository", "d": "a server holding a signed index of packages the manager trusts. Installing from it gives you dependency resolution and signature checking; `curl | bash` gives you neither.", "mod": "m3", "cue": "define", "q": "Repository"}, {"t": "Dependency", "d": "a package or library another package needs in order to work. The manager walks that graph and installs what is missing.", "mod": "m3", "cue": "define", "q": "Dependency"}, {"t": "Library", "d": "reusable code packaged as one unit so many programs can call the same thing instead of each shipping its own copy.", "mod": "m3", "cue": "define", "q": "Library"}, {"t": "Dynamic-link library (DLL)", "d": "a shared library on Windows, loaded by programs at run time rather than compiled into each one.", "mod": "m3", "cue": "define", "q": "DLL", "x": "DLL = Dynamic-link library"}, {"t": "Side-by-side assembly (SxS)", "d": "Windows' answer to DLL hell: several versions of the same shared library live under `C:\\Windows\\WinSxS` and a manifest says which one this program gets.", "mod": "m3", "cue": "define", "q": "SxS", "x": "SxS = Side-by-side assembly"}, {"t": "Manifest", "d": "the file that tells Windows which library version a program needs, so one application's upgrade cannot break another.", "mod": "m3", "cue": "define", "q": "Manifest"}, {"t": "Portable executable (PE)", "d": "the Windows file format behind every `.exe` and `.dll`: headers plus code plus the resources the program uses.", "mod": "m3", "cue": "define", "q": "PE", "x": "PE = Portable executable"}, {"t": "Microsoft install package (MSI)", "d": "a database of installation instructions driven by Windows Installer, so an install can be scripted, logged and uninstalled cleanly.", "mod": "m3", "cue": "define", "q": "MSI", "x": "MSI = Microsoft install package"}, {"t": "APPX", "d": "the package format used by apps from the Microsoft Store.", "mod": "m3", "cue": "define", "q": "APPX"}, {"t": "dpkg", "d": "the low-level Debian package tool: `-i` installs a local `.deb`, `-r` removes, `-l` lists what is installed. It does not resolve dependencies for you.", "mod": "m3", "cue": "define", "q": "dpkg"}, {"t": "apt", "d": "the Debian and Ubuntu package manager that sits above dpkg and does resolve dependencies. `install`, `remove`, `search`, `update`, `upgrade`.", "mod": "m3", "cue": "define", "q": "apt"}, {"t": "apt update", "d": "refresh the local copy of the repository index. It installs nothing; running `upgrade` without it is why a machine \"cannot find\" an update that exists.", "mod": "m3", "cue": "define", "q": "apt update"}, {"t": "apt upgrade", "d": "install the newer versions of packages already on the machine.", "mod": "m3", "cue": "define", "q": "apt upgrade"}, {"t": "sources.list", "d": "the file (`/etc/apt/sources.list`, plus `/etc/apt/sources.list.d/`) naming the repositories this system trusts.", "mod": "m3", "cue": "define", "q": "sources.list"}, {"t": "Personal Package Archive (PPA)", "d": "an extra repository a project publishes so you can install a newer version than the distribution ships. Convenient, and one more thing you are trusting.", "mod": "m3", "cue": "define", "q": "PPA", "x": "PPA = Personal Package Archive"}, {"t": "dnf", "d": "the package manager on the Red Hat family (Fedora, RHEL, Rocky, Alma), the successor to `yum`, with the same verbs as apt.", "mod": "m3", "cue": "define", "q": "dnf"}, {"t": "rpm", "d": "the Red Hat low-level package tool: `-qa` lists every installed package, which is the fastest way to confirm something is actually there.", "mod": "m3", "cue": "define", "q": "rpm"}, {"t": "winget", "d": "Microsoft's package manager for Windows: search, install, upgrade and uninstall from the command line, with dependencies.", "mod": "m3", "cue": "define", "q": "winget"}, {"t": "Chocolatey", "d": "a community package manager for Windows that predates winget, driven from PowerShell.", "mod": "m3", "cue": "define", "q": "Chocolatey"}, {"t": "Version number", "d": "major.minor.patch. A major change can break compatibility, a minor change adds features, a patch fixes something — which is why the major number decides how carefully an upgrade is planned.", "mod": "m3", "cue": "define", "q": "Version number"}, {"t": "Archive", "d": "several files packed into one file, usually compressed: `.zip`, `.tar`, `.rar`, `.7z`. Installing from one means extracting it first, then following whatever install method that program uses.", "mod": "m3", "cue": "define", "q": "Archive"}, {"t": "Device driver", "d": "the software that lets the operating system talk to one piece of hardware. The device asks to be identified by a hardware ID, and the driver is what turns that into working devices.", "mod": "m3", "cue": "define", "q": "Device driver"}, {"t": "Device Manager", "d": "the Windows console holding every device and driver (`devmgmt.msc`), which is where a device showing a warning triangle gets diagnosed.", "mod": "m3", "cue": "define", "q": "Device Manager"}, {"t": "Hardware ID", "d": "the identifying string a device reports, which Windows matches against a driver.", "mod": "m3", "cue": "define", "q": "Hardware ID"}, {"t": "Character device", "d": "a Linux device file that transfers data character by character, like a keyboard or a terminal (`/dev/tty`, `/dev/null`).", "mod": "m3", "cue": "define", "q": "Character device"}, {"t": "Block device", "d": "a Linux device file that transfers data in fixed-size blocks, like a disk (`/dev/sda`).", "mod": "m3", "cue": "define", "q": "Block device"}, {"t": "Security patch", "d": "a software update that closes a specific vulnerability. The reason monthly patching is routine rather than a big event.", "mod": "m3", "cue": "define", "q": "Security patch"}]);
+
+quiz('#quizHost', [{"k": "c3m3q1", "lo": "LO1", "q": "What does a package manager do that copying a program into a folder does not?", "o": ["it compresses the program", "it resolves dependencies, checks signatures and records what is installed", "it makes the program faster", "it removes the need for an operating system"], "a": 1, "why": "Those three are the whole case: a consistent machine state, a verified source, and an answer to 'what is on this machine'."}, {"k": "c3m3q2", "lo": "LO1", "q": "Why is a repository safer than a file from a website?", "o": ["it is faster to download", "the packages are signed and the index is trusted, so tampering is detectable", "the files are smaller", "a website cannot host a package"], "a": 1, "why": "A signature lets the manager verify the package came from who it claims. A downloaded .exe has no such check."}, {"k": "c3m3q3", "lo": "LO1", "q": "A user asks 'can I just download it?'. What is the useful answer?", "o": ["no, that is forbidden", "yes if there is no repository, and then record the version and expect no updates", "yes, it is always equivalent", "no, archives never work"], "a": 1, "why": "It is a trade, not a rule. Out of a repository you get updates and uninstall; off a website you get neither, so it becomes a documented exception instead of a default."}, {"k": "c3m3q4", "lo": "LO1", "q": "Which of these is NOT something a package records for you?", "o": ["the version installed", "which files it put on disk", "whether the software is worth using", "what it depends on"], "a": 2, "why": "Judgement about the software is yours. The manager only knows facts about installation."}, {"k": "c3m3q5", "lo": "LO2", "q": "What does `sudo dpkg -i atom-amd64.deb` do?", "o": ["installs the local package file", "installs atom from a repository", "lists atom's installed files", "removes atom"], "a": 0, "why": "-i is install, and it takes a filename. It will not fetch dependencies; that is apt's job."}, {"k": "c3m3q6", "lo": "LO2", "q": "dpkg -i fails with unmet dependencies. What is the standard next step?", "o": ["reboot", "sudo apt install -f", "dpkg -r", "ignore it and run the program"], "a": 1, "why": "apt install -f asks apt to satisfy what dpkg could not. The two-step is normal, and knowing why explains the message."}, {"k": "c3m3q7", "lo": "LO2", "q": "Which command lists every installed package with its version on Ubuntu?", "o": ["apt list --available", "dpkg -l", "rpm -qa", "apt search"], "a": 1, "why": "dpkg -l is the installed list. rpm -qa is the same job on the Red Hat family; apt list --available shows what could be installed."}, {"k": "c3m3q8", "lo": "LO2", "q": "What is `sudo apt update` for?", "o": ["installing upgrades", "refreshing the local copy of the package index", "updating the kernel", "removing old packages"], "a": 1, "why": "It changes the list, not the machine. Installing without it means installing from a stale menu."}, {"k": "c3m3q9", "lo": "LO2", "q": "A machine says a package is 'already the newest version' but you know a newer one exists. Most likely cause?", "o": ["the package is held back by a broken dependency", "the index has not been refreshed", "the repository is down permanently", "the version string is wrong"], "a": 1, "why": "apt is reading a list from before the release. apt update first, then read the upgrade output for held-back packages."}, {"k": "c3m3q10", "lo": "LO2", "q": "How does apt full-upgrade differ from apt upgrade?", "o": ["it is the same command", "it may install and remove packages to complete the upgrade", "it upgrades the kernel only", "it upgrades from a PPA only"], "a": 1, "why": "full-upgrade is allowed to change the set of installed packages; upgrade is not. That is why full-upgrade is the one that can remove something you wanted."}, {"k": "c3m3q11", "lo": "LO3", "q": "Which package manager belongs to the Red Hat family?", "o": ["apt", "dnf", "winget", "dpkg"], "a": 1, "why": "dnf (successor to yum) for Fedora, RHEL, Rocky and Alma. apt and dpkg are Debian's."}, {"k": "c3m3q12", "lo": "LO3", "q": "Which command confirms a package is installed on a Red Hat system?", "o": ["rpm -qa | grep name", "dpkg -l | grep name", "apt list --installed", "choco list"], "a": 0, "why": "rpm -qa queries all installed packages; piping to grep narrows it. Reading the version from the result is the confirmation."}, {"k": "c3m3q13", "lo": "LO3", "q": "Which job is the same on every family?", "o": ["the exact flag names", "the four jobs: refresh, install, remove, query", "the package file extension", "the repository path"], "a": 1, "why": "The verbs rhyme and the extensions do not. Learn the shape and the flags stop mattering."}, {"k": "c3m3q14", "lo": "LO4", "q": "What is a dependency?", "o": ["a package another package needs", "a package's licence", "a copied library", "a package that is out of date"], "a": 0, "why": "One piece of software relying on another. The manager resolves the graph; a conflict means two requirements cannot both be met."}, {"k": "c3m3q15", "lo": "LO4", "q": "What was DLL hell, and what fixed it?", "o": ["too many drivers; fixed by Device Manager", "installing one program replaced a shared library and broke another; fixed by side-by-side assemblies with a manifest", "corrupt archives; fixed by zip", "slow installs; fixed by winget"], "a": 1, "why": "Windows keeps multiple versions under WinSxS and the manifest selects one, so two programs can need two versions at once."}, {"k": "c3m3q16", "lo": "LO4", "q": "A version goes from 2.4.1 to 2.5.0. What kind of change is that?", "o": ["a patch: fixes only", "a minor release: new features, compatibility kept", "a major release: expect breakage", "a beta"], "a": 1, "why": "Minor increments add features and keep compatibility. Read the release notes for defaults that moved, but plan it rather than project-manage it."}, {"k": "c3m3q17", "lo": "LO4", "q": "What is the rollback plan for a major upgrade?", "o": ["reinstall from scratch and hope", "something that works, defined before the change: a snapshot, a pinned previous version, or a tested restore", "ask the vendor", "none needed, majors are safe"], "a": 1, "why": "If nobody wrote down how to undo it, there is no plan. That is the module's trap in one sentence."}, {"k": "c3m3q18", "lo": "LO4", "q": "Why is mixing package managers on one machine dangerous?", "o": ["it uses more disk", "the tools stop tracking what is installed, so nothing can be updated reliably", "it voids the warranty", "it disables apt"], "a": 1, "why": "apt plus a hand-installed .deb plus a source build of the same tool gives three copies and no owner. That is the module's trap."}, {"k": "c3m3q19", "lo": "LO5", "q": "A device in Device Manager shows a warning triangle. What does that mean?", "o": ["the device is disabled by policy", "it is present but has no working driver", "the device is faster than expected", "it needs a reboot to appear"], "a": 1, "why": "Windows has the hardware ID and no driver that matches. That is the whole diagnosis, and the fix is a driver, not a reinstall."}, {"k": "c3m3q20", "lo": "LO5", "q": "On Linux, what is the difference between /dev/sda and /dev/sdb?", "o": ["speed", "device type", "which disk was detected first, which can change when drives are added", "the filesystem on each"], "a": 2, "why": "The letter is detection order, not identity. That instability is why fstab should use UUIDs."}, {"k": "c3m3q21", "lo": "LO5", "q": "Which command tells you the running kernel release?", "o": ["uname -r", "ls -l", "apt version", "dmesg -k"], "a": 0, "why": "uname -r prints the release. After a kernel upgrade you must reboot before that number changes, because the old kernel is still running."}, {"k": "c3m3q22", "lo": "LO5", "q": "A user closed the laptop lid after Windows said it needed to restart. Is the machine patched?", "o": ["yes, the prompt is advisory", "the files are on disk but the update is not active until the restart completes", "no, nothing was written", "the update applies on next login automatically"], "a": 1, "why": "Sleep is not restart. Until the reboot happens, the running system is still the unpatched one - which is why patching is only done when you have seen it come back up."}]);
+
+</script>
+</body>
+</html>
