@@ -631,8 +631,8 @@ mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px
 ol.methodsteps{padding-left:22px;margin:12px 0}
 ol.methodsteps li{margin:9px 0;max-width:88ch}
 /* ---- the working boxes inside a checkpoint (2026-11-10) ----
-   Kyle: "basically i never want the user have to open a scratch pad, we should provide that in the
-   study-hub, and it should be where its needed". So each checkpoint that does arithmetic carries its
+   The brief was that a reader should never have to open a scratch pad: the working belongs on the
+   page, next to the question. So each checkpoint that does arithmetic carries its
    own bench: the numbers laid out, one box for the part the reader contributes, and a button that
    works it out. The bench never grades anything — the answer box does that — it just removes the
    reason to reach for paper. */
@@ -646,7 +646,7 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 .sgrow2 input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
 .sgrow2 output{color:var(--accent-bright);font-size:15px;min-width:40px;font-family:var(--mono)}
 .sgrow2 .lbl{color:var(--text-mute);font-size:11px;min-width:62px}
-/* One cell per octet, dotted like the notation (Kyle, 2026-11-10). Fixed width with the same padding and
+/* One cell per octet, dotted like the notation. Fixed width with the same padding and
    border box on a span and an input, so the address row, the mask row and the reader's own row line up
    in columns without a table. A wide field that has to be typed as a.b.c.d is the thing this replaces. */
 .sgbytes{display:flex;align-items:center;font-family:var(--mono);font-size:13px;flex-wrap:nowrap}
@@ -666,8 +666,8 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 .sgbmsg:empty{display:none}
 .sgbmsg.good{color:var(--good-bright)}
 .sgbmsg.bad{color:var(--bad-bright)}
-/* Buttons you can see (Kyle, 2026-11-10: "these buttons need borders to make it clear that they are
-   buttons"). The house .ghost is a text link in disguise; on this page a control announces itself. */
+/* Buttons you can see: a border makes it clear that a control is a button and not a text link.
+   The house .ghost is a text link in disguise; on this page a control announces itself. */
 .sgwrap .ghost,.scbtns .ghost{border:1px solid var(--rule-2);background:var(--surface-3);
   color:var(--text-mute);border-radius:7px;padding:6px 11px}
 .sgwrap .ghost:hover:not(:disabled),.scbtns .ghost:hover:not(:disabled){border-color:var(--amber-400);
@@ -2060,7 +2060,7 @@ function scInit(){
     if(b) sgCalc(b);
   });
   /* One box per octet: jump to the next octet when this one is full, so a reader typing a mask never
-     has to reach for Tab (Kyle, 2026-11-10). Backspace in an empty box goes back one. */
+     has to reach for Tab. Backspace in an empty box goes back one. */
   document.addEventListener('input',function(e){
     var t=e.target;
     if(!t||!t.className||(' '+t.className).indexOf(' sgoct')<0) return;
@@ -2132,7 +2132,7 @@ function scPrevNext(r){
 }
 /* ---- the per-checkpoint working boxes: one input each, one button, no grading ---- */
 /* One span per octet, eight characters wide, dots between — so every row of the working lines up in
-   columns and nobody has to hold a decimal point in their head while typing (Kyle, 2026-11-10). */
+   columns and nobody has to hold a decimal point in their head while typing. */
 function sgBitsRow(bits,prefix){
   var h='', i, j, k;
   for(i=0;i<4;i++){
