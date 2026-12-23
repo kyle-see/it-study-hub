@@ -605,8 +605,7 @@ mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px
 .scflag.good{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
 .scflag.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
 .scnote{font-size:12.5px;color:var(--text-mute);margin:9px 0 0;max-width:84ch;line-height:1.6}
-/* The verified-results cards explain themselves on hover. Focusable too, because a hover-only
-   explanation is not an explanation for someone tabbing through the page. */
+
 .sccard[data-tip]{cursor:help;transition:border-color .12s}
 .sccard[data-tip]:hover,.sccard[data-tip]:focus{border-color:var(--amber-400);outline:none}
 .sccard[data-tip] .k::after{content:' ?';color:var(--accent);opacity:.75;font-size:11px}
@@ -630,12 +629,7 @@ mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px
 .scerr{color:var(--bad-bright);font-family:var(--mono);font-size:13px;margin-top:8px}
 ol.methodsteps{padding-left:22px;margin:12px 0}
 ol.methodsteps li{margin:9px 0;max-width:88ch}
-/* ---- the working boxes inside a checkpoint (2026-11-10) ----
-   The brief was that a reader should never have to open a scratch pad: the working belongs on the
-   page, next to the question. So each checkpoint that does arithmetic carries its
-   own bench: the numbers laid out, one box for the part the reader contributes, and a button that
-   works it out. The bench never grades anything — the answer box does that — it just removes the
-   reason to reach for paper. */
+
 .sgbench{border:1px solid var(--rule);border-radius:10px;background:var(--surface-2);padding:11px 13px;margin:12px 0 0}
 .sgbench .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--text-mute);margin-bottom:8px}
 .sgrow2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:13px;margin:6px 0}
@@ -646,9 +640,7 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 .sgrow2 input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
 .sgrow2 output{color:var(--accent-bright);font-size:15px;min-width:40px;font-family:var(--mono)}
 .sgrow2 .lbl{color:var(--text-mute);font-size:11px;min-width:62px}
-/* One cell per octet, dotted like the notation. Fixed width with the same padding and
-   border box on a span and an input, so the address row, the mask row and the reader's own row line up
-   in columns without a table. A wide field that has to be typed as a.b.c.d is the thing this replaces. */
+
 .sgbytes{display:flex;align-items:center;font-family:var(--mono);font-size:13px;flex-wrap:nowrap}
 .sgbytes .c{box-sizing:border-box;width:calc(8ch + 14px);padding:5px 6px;border:1px solid transparent;
   text-align:left;white-space:nowrap;overflow:hidden}
@@ -666,8 +658,7 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 .sgbmsg:empty{display:none}
 .sgbmsg.good{color:var(--good-bright)}
 .sgbmsg.bad{color:var(--bad-bright)}
-/* Buttons you can see: a border makes it clear that a control is a button and not a text link.
-   The house .ghost is a text link in disguise; on this page a control announces itself. */
+
 .sgwrap .ghost,.scbtns .ghost{border:1px solid var(--rule-2);background:var(--surface-3);
   color:var(--text-mute);border-radius:7px;padding:6px 11px}
 .sgwrap .ghost:hover:not(:disabled),.scbtns .ghost:hover:not(:disabled){border-color:var(--amber-400);
@@ -676,7 +667,7 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 .sgbench .sgcalc{border:1px solid var(--rule-2);background:var(--surface-3);color:var(--accent-bright);
   border-radius:7px;padding:6px 12px;font-family:var(--mono);font-size:12px;cursor:pointer}
 .sgbench .sgcalc:hover{border-color:var(--amber-400);background:var(--tint-accent)}
-/* checkpoint 3: pick an octet instead of typing a number */
+
 .sgopick{border:1px solid var(--rule-2);background:var(--surface-3);color:var(--text-mute);border-radius:7px;
   padding:7px 13px;font-family:var(--mono);font-size:12px;cursor:pointer;text-align:center}
 .sgopick small{display:block;font-size:9.5px;letter-spacing:.06em;opacity:.75}
@@ -687,7 +678,7 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 @media (max-width:640px){.sgbits{font-size:10.5px}.sgbytes{font-size:11px}
   .sgbytes .c{width:calc(8ch + 10px);padding:4px 3px}
   .sgbytes input.c.ip{width:calc(3ch + 10px)}}
-/* ---- the guided walkthrough (2026-11-10) ---- */
+
 .scmode{display:inline-flex;margin:14px 0 4px;border:1px solid var(--rule-2);border-radius:10px;overflow:hidden;max-width:100%}
 .scmode button{border:0;border-radius:0;background:transparent;color:var(--text-mute);font-size:13px;
   padding:9px 15px;font-family:inherit;box-shadow:none}
@@ -707,9 +698,7 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 .sgq{margin:2px 0 5px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--text-strong);line-height:1.45}
 .sgq .n{font-family:var(--mono);color:var(--accent);font-size:13px;margin-right:7px}
 .sgsub{font-size:12.5px;color:var(--text-mute);margin:0 0 11px;line-height:1.65;max-width:82ch}
-/* (2026-11-10) The formula box, added because checkpoint 9 asked the reader to trust a rule it never
-   spelled out symbolically. One strip between the question's prose and the bench: the formula, what
-   its letter stands for, then the substitution with this block's numbers. */
+
 .sgformula{margin:0 0 11px;padding:10px 13px 11px;border:1px solid var(--rule);
   border-left:3px solid var(--accent);border-radius:9px;background:var(--surface-2);max-width:82ch}
 .sgformula .f{display:block;font-family:var(--mono);font-size:14px;color:var(--accent-bright);line-height:1.55}
@@ -726,11 +715,10 @@ ol.methodsteps li{margin:9px 0;max-width:88ch}
 .sghint b{color:var(--accent-bright)}
 #scGuide .scwork{margin-top:11px}
 .sgstep.done .sgq{opacity:.85}
-/* the table that fills itself in: pending rows stay visible, dimmed, with the checkpoint that earns them */
+
 table.sgfacts td.v{font-family:var(--mono);font-size:13.5px;color:var(--accent-bright)}
 table.sgfacts td.needs{font-family:var(--mono);font-size:10.5px;color:var(--text-mute);white-space:nowrap}
-/* (2026-11-10) The Step column used to turn into a tick once a fact was earned, which is exactly when a
-   reader loses the answer to "which step gave me this?". The tick moved to its own column. */
+
 table.sgfacts td.ob{font-family:var(--mono);font-size:13px;text-align:center;color:var(--good-bright)}
 table.sgfacts tr.shown td.ob{color:var(--accent)}
 table.sgfacts tr.pend td.ob{color:var(--text-mute)}
@@ -742,7 +730,7 @@ table.sgfacts tr.shown td.v::after{content:''}
 table.sgfacts td.what[data-tip]{cursor:help}
 table.sgfacts td.what[data-tip]::after{content:' ?';color:var(--accent);opacity:.7;font-size:10.5px}
 table.sgfacts td.what[data-tip]:focus{outline:1px solid var(--amber-400);outline-offset:2px;border-radius:4px}
-/* a term with its own explanation, in the same popup the result cards use */
+
 .term{border-bottom:1px dotted var(--accent);cursor:help;color:inherit}
 .term:hover{border-bottom-style:solid;border-bottom-color:var(--accent-bright)}
 .term:focus{outline:1px solid var(--amber-400);outline-offset:2px;border-radius:4px}
@@ -917,9 +905,9 @@ and no broadcast (RFC 3021), and a <b>/32</b> is a single address, not an empty 
       cannot mark a right answer wrong &mdash; and the reference table is generated from Python's own
       <span class="mono">ipaddress</span> module. Nothing on it was typed by hand.</p>
       <p class="src">Study aid. Nothing here is submitted for grading.</p>
-    <p class="cred">Written by <b>pi-agent</b> driving <b>DeepSeek-V4.1-Flash-1017</b>
-  (Unsloth <code>UD-Q3_K_XL</code>) on the author's own machine, under his direction and review. No Claude,
-  OpenAI or other hosted model wrote any of it, and no page of it needed a network.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
 </footer>
 <script>
 
@@ -1794,7 +1782,7 @@ function scRender(){
   var st=scStep(r);
   var h='';
 
-  /* ---- the worksheet, in the same eight steps the class slide uses ---- */
+  /* ---- the worksheet, in the same eight steps the lesson uses ---- */
   h+='<div class="scstep"><h3><span class="n">1</span>Decimal IP</h3>'
     +'<div class="scans ans">'+esc(ip)+'/'+prefix+'</div>'
     +'<p class="scnote">Class '+r.cls+'. '+r.deltaText+'.</p></div>';
@@ -2085,7 +2073,7 @@ document.addEventListener('DOMContentLoaded',scInit);
 
 /* ================= the guided walkthrough =================
    The teaching half. The calculator above answers the question; this asks it back, one checkpoint
-   at a time, in the order the class was taught, and every answer adds a row to a table that is visible
+   at a time, in the order the lesson teaches it, and every answer adds a row to a table that is visible
    the whole way down. That table is the reason the order matters: a reader who only wanted "which
    subnet is this on" can stop at checkpoint 5, and the dimmed rows name what a later checkpoint
    would have earned. Nothing here is ever allowed to reveal an answer except the `Show me` button,

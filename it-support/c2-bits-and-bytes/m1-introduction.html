@@ -571,24 +571,21 @@ mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px
 </script>
 
 <style>
-/* ============================================================
-   Field Plates — the 2026-11-10 visual pass.
-   Tokens: none added. Every colour below is an Anchor token.
-   ============================================================ */
 
-/* ---- M6: grain ---- */
+
+
 .grain{
   position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---- the mark, at any size ---- */
+
 .g{flex:none;vertical-align:-3px}
 .gm{display:inline-flex;align-items:center;justify-content:center;
   width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
   border:1px solid var(--rule-2);color:var(--accent-bright)}
 
-/* ---------- M1: masthead ---------- */
+
 .mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
   background:
     radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
@@ -624,7 +621,7 @@ mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px
   .mast-in{padding:30px 22px;max-width:100%}
 }
 
-/* ---------- the front door is a document, not a stack of boxes ---------- */
+
 .home > section{
   background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
   box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
@@ -632,7 +629,7 @@ mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px
 .home > section:first-of-type{border-top:0;padding-top:6px}
 .home > section > h2{font-size:27px}
 
-/* ---------- M2/M3: plate cards ---------- */
+
 .plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
 @media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
 .cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
@@ -662,7 +659,7 @@ mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px
 .cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
 .cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
 
-/* ---------- M4: module tiles ---------- */
+
 .mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
   margin:0 0 14px}
 .mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
@@ -682,7 +679,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
   text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
 .cp .go:hover{color:var(--accent-bright)}
 
-/* ---------- module page header ---------- */
+
 .pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
 .pagehead .gm{width:46px;height:46px;border-radius:12px}
 .pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
@@ -693,7 +690,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
   background:linear-gradient(90deg,var(--rule-2),transparent)}
 @media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
 
-/* ---------- M5: the route ---------- */
+
 .route{position:relative;padding-left:26px}
 .route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
   background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
@@ -706,6 +703,7 @@ a.mtile:hover .mt{color:var(--accent-bright)}
 .route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
 @media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
   .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+
 </style>
 </head>
 <body>
@@ -1007,9 +1005,9 @@ a.mtile:hover .mt{color:var(--accent-bright)}
       kit. Every definition and explanation on this page is written for this site; the course supplies the
       syllabus and the vocabulary, not the prose.</p>
       <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
-    <p class="cred">Written by <b>pi-agent</b> driving <b>DeepSeek-V4.1-Flash-1017</b>
-  (Unsloth <code>UD-Q3_K_XL</code>) on the author's own machine, under his direction and review. No Claude,
-  OpenAI or other hosted model wrote any of it, and no page of it needed a network.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
 </footer>
 <script>
 

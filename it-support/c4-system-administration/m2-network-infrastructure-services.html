@@ -1,0 +1,1732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>System Administration and IT Infrastructure Services — Network and Infrastructure Services, Module 2 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+
+
+
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 4 — System Administration · Module 2 — Network and Infrastructure Services</span>
+  <nav><a href="index.html">Course 4</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-what-is-system-administration.html">M1</a><a href="m3-software-platform-services.html">M3</a><a href="m4-directory-services.html">M4</a><a href="m5-data-recovery-backup.html">M5</a><a href="m6-final-project.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="1.9"/><path d="M12 6.1v3.4M12 9.5H5.5v3M12 9.5v3M12 9.5h6.5v3"/><circle cx="5.5" cy="14.4" r="1.9"/><circle cx="12" cy="14.4" r="1.9"/><circle cx="18.5" cy="14.4" r="1.9"/></svg></span><div style="min-width:0"><p class="pe">Course 4 &middot; Module 2</p><h1>Network and Infrastructure Services</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>explain <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span> zones and the record types that matter</li><li>explain <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span> at the scale of a whole network: scopes, exclusions, reservations</li><li>explain <span class="ac" data-full="Network Time Protocol" data-desc="keeps clocks in sync across a network">NTP</span> and why clock drift breaks authentication</li><li>describe file and print service roles</li><li>explain what a load balancer does</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 8 facts</span>
+        <div class="kv lfacts"><div class="k">DNS zones</div><div>a zone is the part of the namespace one server is authoritative for. Forward lookup is name to address; reverse lookup is address to name (<span class="ac" data-full="Pointer record" data-desc="reverse DNS: address to name, used by mail servers to check a sender">PTR</span>).</div><div class="k">Records</div><div>A, <span class="ac" data-full="IPv6 Address record" data-desc="the DNS record mapping a name to an IPv6 address; A is the IPv4 one">AAAA</span>, <span class="ac" data-full="Canonical Name" data-desc="a DNS record that says &#x27;this name is really that other name&#x27;">CNAME</span>, <span class="ac" data-full="Mail Exchanger" data-desc="the DNS record naming the servers that accept mail for a domain, with a priority">MX</span>, NS, <span class="ac" data-full="Text record" data-desc="a DNS record holding arbitrary text - SPF, DKIM, domain verification">TXT</span>, PTR, <span class="ac" data-full="Start of Authority" data-desc="the DNS record stating a zone&#x27;s primary server, admin contact and replication timers">SOA</span>. Learn what each one is for, because every DNS question is one of these.</div><div class="k">DHCP at scale</div><div>a scope is the pool for one subnet; exclusions are addresses never handed out; reservations bind an address to a <span class="ac" data-full="Media Access Control" data-desc="a NIC&#x27;s 48-bit hardware address; only meaningful on the local link">MAC</span>; options supply gateway, DNS and lease time.</div><div class="k">Two DHCP servers</div><div>on one subnet they must be split or authorised, or they hand out conflicting addresses and the network behaves randomly.</div><div class="k">NTP</div><div><span class="ac" data-full="User Datagram Protocol" data-desc="connectionless transport; fast, no delivery guarantee">UDP</span> 123. <span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span> rejects tickets when clocks differ by more than a few minutes, so time is an authentication dependency.</div><div class="k">File sharing</div><div><span class="ac" data-full="Server Message Block" data-desc="the Windows file-and-printer sharing protocol on port 445; Samba speaks it on Linux">SMB</span> on Windows (445), <span class="ac" data-full="Network File System" data-desc="a protocol for sharing files over a network, native to Linux and UNIX, port 2049.">NFS</span> on Linux (2049). Share permissions and filesystem permissions both apply, and the most restrictive wins.</div><div class="k">Print services</div><div>a print server queues jobs and holds the drivers; a direct-IP printer has no queue, so one bad job blocks the device.</div><div class="k">Load balancer</div><div>spreads requests across servers and health-checks them; a reverse proxy does similar work at the application layer.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Assuming share permissions are the whole story. <span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span> permissions apply on top, and the effective right is whichever is more restrictive.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="models" class=""><h2>Five ways to rent IT</h2><p class="lede">Every cloud service model is an answer to one question: how much of the stack does the provider run, and how much do you still own?</p>
+    <p>The notes introduce five service models. They sit on one line from 'you rent the machine' to
+    'you rent the finished application', and naming the line is what stops the acronyms blurring
+    together:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Model</th><th>What the provider gives you</th><th>What you still own</th></tr>
+      <tr><td><b><span class="ac" data-full="Infrastructure as a Service" data-desc="you rent the compute, storage and network">IaaS</span></b> — Infrastructure as a Service</td>
+          <td>Pre-configured virtual machines and the network around them: AWS EC2, Linode,
+          Azure VMs, Google Compute Engine</td>
+          <td>The operating system, every service on it, and its patching</td></tr>
+      <tr><td><b><span class="ac" data-full="Platform as a Service" data-desc="the vendor runs the runtime; you bring the app">PaaS</span></b> — Platform as a Service</td>
+          <td>The operating system, runtime, database and deployment pipeline: Heroku, Azure App
+          Service, Google App Engine</td>
+          <td>The application code and its data</td></tr>
+      <tr><td><b><span class="ac" data-full="Software as a Service" data-desc="you use the software; the vendor runs everything">SaaS</span></b> — Software as a Service</td>
+          <td>Finished software in a browser: Microsoft 365, Google Workspace, a hosted password
+          manager</td>
+          <td>Your accounts, your data and the access you grant</td></tr>
+      <tr><td><b><span class="ac" data-full="Network as a Service" data-desc="cloud-provided networking: the provider runs the routing, the security and the wide-area links, and the customer uses the network without owning it.">NaaS</span></b> — Network as a Service</td>
+          <td>Routing, switching, network security and wide-area links as a subscription</td>
+          <td>Almost nothing of the network gear — that is the point</td></tr>
+      <tr><td><b><span class="ac" data-full="Directory as a Service" data-desc="a directory of users, computers and access held centrally in the cloud.">DaaS</span></b> — Directory as a Service</td>
+          <td>A hosted directory of users, computers and access, managed from one place</td>
+          <td>Who is in it and what each identity may reach</td></tr>
+    </table>
+    </div>
+    <p>Dedicated hardware and virtual services are the older version of the same trade. A service on
+    a dedicated machine gets the whole box; a virtual service shares one box with its neighbours.
+    The notes compare them on four issues:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Issue</th><th>Dedicated hardware</th><th>Virtual service</th></tr>
+      <tr><td><b>Performance</b></td><td>Better — one service gets one machine</td>
+          <td>Shares <span class="ac" data-full="Central Processing Unit" data-desc="the chip that executes instructions: fetch, decode, execute, store, at billions of cycles a second">CPU</span>, memory and disk with other guests</td></tr>
+      <tr><td><b>Cost</b></td><td>One machine per service</td>
+          <td>Ten services on one physical server is far cheaper</td></tr>
+      <tr><td><b>Maintenance</b></td><td>Hardware work means the service stops</td>
+          <td>Stop, migrate or snapshot the guest, then take the time the host needs</td></tr>
+      <tr><td><b>Points of failure</b></td><td>Losing the box loses the one service</td>
+          <td>Easier to spin the same service up on another host — but the host now fails for many
+          guests at once</td></tr>
+    </table>
+    </div>
+    <div class="big60">
+      <b>The line to remember:</b> as the model moves from IaaS to SaaS, you own less of the stack
+      and the provider owns more — and the responsibility you do not lose is the data and the
+      accounts.
+    </div>
+    <button class="aud" data-audio="audio/c4m2-models.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 37s</button><div class="game" id="gC4m2Cloud"><div class="gtitle"><b>Sort the service into its model</b></div><p class="ghint">Five models, ten examples. Click an example, then the model it belongs to.</p><div id="c4m2CloudHost"></div></div></section><section id="files" class=""><h2>Moving files and booting over the network</h2><p class="lede">Three file-transfer protocols with very different security, and one of them is the reason a fleet can install an operating system without touching a <span class="ac" data-full="Universal Serial Bus" data-desc="the standard connector and protocol for peripherals - and the only one most machines still have loads of">USB</span> stick.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Protocol</th><th>Port</th><th>What it is for</th><th>Security</th></tr>
+      <tr><td><b><span class="ac" data-full="File Transfer Protocol" data-desc="an old application-layer protocol for moving files, port 21">FTP</span></b> — File Transfer Protocol</td><td>21</td>
+          <td>Moving files between machines</td>
+          <td>None — data and passwords travel in clear text. Do not use it across a network you
+          do not control.</td></tr>
+      <tr><td><b><span class="ac" data-full="SSH File Transfer Protocol" data-desc="file transfer inside an SSH session on port 22 - encrypted, unlike plain FTP">SFTP</span></b> — Secure File Transfer Protocol</td><td>22 (inside <span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span>)</td>
+          <td>The same job, carried through an SSH connection</td>
+          <td>Encrypted end to end, with the same key or password login as SSH</td></tr>
+      <tr><td><b><span class="ac" data-full="Trivial File Transfer Protocol" data-desc="a minimal, unauthenticated file transfer used for booting and simple configuration; only ever for files that do not need protecting.">TFTP</span></b> — Trivial File Transfer Protocol</td><td>69</td>
+          <td>Simple transfers with no login; boot files and network installers</td>
+          <td>None and no authentication — only ever for files that do not need protecting</td></tr>
+    </table>
+    </div>
+    <h3>PXE: booting from the network</h3>
+    <p><b><span class="ac" data-full="Preboot Execution Environment" data-desc="booting a machine over the network instead of from local disk, usually to launch an operating-system installer held on a TFTP server.">PXE</span></b> — Preboot Execution Environment — lets a machine boot software fetched over the
+    network instead of from its own disk. The classic use is installing an operating system across
+    a fleet: the installation files sit on a TFTP server, the machine is told to network-boot, and
+    it drops straight into the installer. That is why a machine's boot order has network boot in
+    it, and why a TFTP server on a network without protection is a liability — anyone who can
+    write the boot file can choose what your machines boot.</p>
+    <div class="kv">
+      <div class="k">FTP or SFTP?</div><div>Use SFTP. The only honest reason to meet FTP today is
+        legacy equipment; the risk is the whole thing, since the credentials are readable on the
+        wire.</div>
+      <div class="k">What TFTP is not</div><div>It is not a file share. No login, no listing, no
+        encryption — a delivery shelf for boot images and configuration files that are already
+        public.</div>
+      <div class="k">PXE in a sentence</div><div>The network card itself asks for a boot file,
+        fetches it, and hands control to it.</div>
+    </div>
+    </section><section id="time" class=""><h2>NTP: time is an authentication dependency</h2><p class="lede">Clocks drift. A network protocol corrects them gently, and half the identity systems on the planet assume the correction already happened.</p>
+    <p><b><span class="ac" data-full="Network Time Protocol" data-desc="keeps clocks in sync across a network">NTP</span></b> — Network Time Protocol — keeps the clocks of machines on a network synchronised.
+    It is one of the oldest protocols still in use, and it exists because hardware clocks are not
+    stable enough to trust on their own. You can point clients at a <b>public NTP server</b>
+    (managed by someone else) or run a <b>local NTP server</b> and point every machine at it —
+    which is the usual design inside an organisation, because one authoritative time source is
+    easier to reason about.</p>
+    <h3>Why the correction is so slow</h3>
+    <p>The daemon does not jump the clock. If it sees a small drift it nudges time by about
+    <b>0.5 milliseconds per second</b> until the clocks agree, so services that depend on time
+    advancing smoothly do not see a sudden step. If it sees the time change by more than
+    <b>128 milliseconds</b>, it assumes something else is deliberately moving the clock and refuses
+    to interfere. That is a safety rail, not a fault: it stops NTP fighting an administrator or a
+    dual-boot operating system.</p>
+    <h3>Why an IT admin cares</h3>
+    <div class="kv">
+      <div class="k">Authentication</div><div><span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span> rejects a ticket when the client and server
+        clocks differ by more than a few minutes. Active Directory logons fail with a time error
+        long before anyone suspects the clock.</div>
+      <div class="k">Logs and forensics</div><div>An event on the server and an event on the
+        firewall can only be lined up if both machines agree what time it was. Correlation analysis
+        is impossible across unsynchronised clocks.</div>
+      <div class="k">Certificates and tokens</div><div>A certificate is invalid before its "not
+        before" date, and a one-time password is only valid in its time window. A clock that is
+        wrong by an hour breaks both.</div>
+      <div class="k">The port</div><div><span class="ac" data-full="User Datagram Protocol" data-desc="connectionless transport; fast, no delivery guarantee">UDP</span> 123. Check a daemon with
+        <span class="mono">service ntp status</span> or
+        <span class="mono">systemctl status ntp</span>.</div>
+    </div>
+    <button class="aud" data-audio="audio/c4m2-time.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 31s</button></section><section id="dns" class=""><h2>DNS end to end: names are the service</h2><p class="lede">The mapping from names to addresses is the first thing users blame and the last thing they check. Learn the zone, the records and the lookup path and the troubleshooting follows.</p>
+    <p><b><span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span></b> — <span class="ac" data-full="Domain" data-desc="a security boundary in Active Directory: a collection of users, computers and objects administered together.">Domain</span> Name System — maps human-readable names to IP addresses. A <b>zone</b>
+    is the slice of the namespace one server is authoritative for. The records inside a zone are
+    the vocabulary:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Record</th><th>What it answers</th></tr>
+      <tr><td><b>A</b></td><td>What IPv4 address belongs to this name?</td></tr>
+      <tr><td><b><span class="ac" data-full="IPv6 Address record" data-desc="the DNS record mapping a name to an IPv6 address; A is the IPv4 one">AAAA</span></b></td><td>What IPv6 address belongs to this name?</td></tr>
+      <tr><td><b><span class="ac" data-full="Canonical Name" data-desc="a DNS record that says &#x27;this name is really that other name&#x27;">CNAME</span></b></td><td>This name is an alias for that other name — the target can move
+          without editing the alias.</td></tr>
+      <tr><td><b><span class="ac" data-full="Mail Exchanger" data-desc="the DNS record naming the servers that accept mail for a domain, with a priority">MX</span></b></td><td>Which server accepts mail for this domain, and in what priority
+          order?</td></tr>
+      <tr><td><b>NS</b></td><td>Which name servers are authoritative for this zone?</td></tr>
+      <tr><td><b><span class="ac" data-full="Text record" data-desc="a DNS record holding arbitrary text - SPF, DKIM, domain verification">TXT</span></b></td><td>Arbitrary text attached to a name — domain verification and mail
+          policy (<span class="ac" data-full="Sender Policy Framework" data-desc="a DNS text record listing the servers allowed to send mail for a domain">SPF</span>, <span class="ac" data-full="DomainKeys Identified Mail" data-desc="a signature on outgoing mail, published in DNS, proving it came from the domain unchanged">DKIM</span>, <span class="ac" data-full="Domain-based Message Authentication, Reporting and Conformance" data-desc="the policy tying SPF and DKIM together: what to do when mail claiming your domain fails both">DMARC</span>) live here.</td></tr>
+      <tr><td><b><span class="ac" data-full="Pointer record" data-desc="reverse DNS: address to name, used by mail servers to check a sender">PTR</span></b></td><td>The reverse lookup: what name belongs to this address?</td></tr>
+      <tr><td><b><span class="ac" data-full="Start of Authority" data-desc="the DNS record stating a zone&#x27;s primary server, admin contact and replication timers">SOA</span></b></td><td>The start of authority: the zone's primary server and its timing
+          defaults.</td></tr>
+      <tr><td><b><span class="ac" data-full="Service record" data-desc="a DNS record naming host and port for one service, so a client can find it unaided">SRV</span></b></td><td>Where a particular service lives — protocol, port and target — used
+          by <span class="ac" data-full="Lightweight Directory Access Protocol" data-desc="querying a directory of users, groups and computers; port 389, or 636 over TLS">LDAP</span> and <span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span>.</td></tr>
+    </table>
+    </div>
+    <h3>Why run your own DNS server?</h3>
+    <p>Two reasons, and the notes give both. If you run a website you have to tell the internet
+    which address serves it; and inside the organisation you want to reach machines by name rather
+    than by remembering addresses. There are three ways to get internal names resolved, in rising
+    order of effort:</p>
+    <ol>
+      <li>A <b>hosts file</b> — a local file mapping names to addresses, edited by hand on each
+      machine. Fine for two machines, a maintenance problem for two hundred.</li>
+      <li>Your own <b>local DNS server</b> — one list of names and addresses, and every client's
+      network settings point at it instead of the provider's resolver.</li>
+      <li>Integration with a <b>directory service</b> such as Active Directory or LDAP, which
+      registers machine names in DNS automatically so there is no hand-kept list.</li>
+    </ol>
+    <h3>Setting DNS up for a website</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Step</th><th>What happens</th></tr>
+      <tr><td><b>1. Register the name</b></td><td>Buy the domain from a registrar (GoDaddy,
+          Namecheap and so on). The registrar records who owns the name.</td></tr>
+      <tr><td><b>2. Host the content</b></td><td>The website files live either on a hosting
+          provider or on your own server.</td></tr>
+      <tr><td><b>3. Point the name at the content</b></td><td>Either use the registrar's DNS
+          service and enter the address of the content, or run your own authoritative name server
+          and set the NS records to it.</td></tr>
+    </table>
+    </div>
+    <div class="big60">
+      <b>Forward and reverse are different questions:</b> an A record answers "name to address";
+      a PTR record answers "address to name". Mail servers check the PTR, and a missing or wrong
+      one is why a perfectly working mail server lands in spam.
+    </div>
+    <button class="aud" data-audio="audio/c4m2-dns.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 34s</button><div class="game" id="gC4m2DnsRec"><div class="gtitle"><b>Match the record to its job</b></div><p class="ghint">Six pairs come up from the nine records. Click a record, then its meaning.</p><div id="c4m2DnsHost"></div></div></section><section id="dhcp" class=""><h2>DHCP at the scale of a whole network</h2><p class="lede">One server and a pool of addresses is the easy case. The real job is scopes, reservations, relays and keeping two servers from arguing.</p>
+    <p>Every host on a network is configured one of two ways: a <b>static address</b> typed into
+    the machine and tracked by hand, or a <b><span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span>-assigned address</b> leased from a server. DHCP
+    wins anywhere the count runs past a handful, because the server hands out the whole network
+    configuration — address, subnet mask, default gateway and <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span> servers — in one exchange.</p>
+    <h3>The pieces of a DHCP server</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Piece</th><th>What it is</th><th>Why it exists</th></tr>
+      <tr><td><b>Scope</b></td><td>The pool of addresses valid on one subnet</td>
+          <td>Every subnet needs its own pool, because a host cannot use an address from another
+          subnet</td></tr>
+      <tr><td><b>Exclusion</b></td><td>Addresses inside the scope that the server must never hand
+          out</td><td>They are already used by printers, servers or the gateway, configured
+          statically</td></tr>
+      <tr><td><b>Reservation</b></td><td>A rule pinning one address to one <span class="ac" data-full="Media Access Control" data-desc="a NIC&#x27;s 48-bit hardware address; only meaningful on the local link">MAC</span> address</td>
+          <td>The device still uses DHCP, but gets the same address every time</td></tr>
+      <tr><td><b>Options</b></td><td>Gateway, DNS servers, lease time and other settings sent with
+          the address</td><td>The client can be configured completely from the server</td></tr>
+      <tr><td><b>Relay</b></td><td>A router feature that forwards DHCP requests between subnets</td>
+          <td>DHCP discovery is a broadcast, and broadcasts do not cross routers</td></tr>
+    </table>
+    </div>
+    <p>The four-step exchange is the same one from Course 2: <b>DISCOVER</b> (client broadcasts
+    asking for a server), <b>OFFER</b> (server offers an address), <b>REQUEST</b> (client asks for
+    that offer), <b>ACK</b> (server confirms the lease). The address is a <b>lease</b>, not a gift:
+    the server can hand it to someone else once the lease expires and is not renewed.</p>
+    <h3>Two DHCP servers on one subnet</h3>
+    <p>If two DHCP servers answer on the same subnet with overlapping pools, clients get random,
+    conflicting addresses and the network behaves as if it were haunted. The fix is either a
+    <b>split scope</b> (each server owns a disjoint part of the pool, usually 80/20) or an
+    <b>authorised</b> server in Active Directory, where only a server an admin registered may
+    answer. Either way: one address, one owner.</p>
+    <div class="big60">
+      <b>The classic 169.254 symptom:</b> a host that shows an address starting
+      <span class="mono">169.254.</span> is an <span class="ac" data-full="Automatic Private IP Addressing" data-desc="the 169.254.x.x address a host gives itself when DHCP never answers">APIPA</span> self-assignment — it asked for DHCP and got no
+      answer. The fault is the DHCP server, the relay or the cable, not DNS.
+    </div>
+    </section><section id="proxy" class=""><h2>Intranet and proxy: inside the walls</h2><p class="lede">Two pieces of infrastructure that only exist inside an organisation — one gives employees somewhere to read, the other gives the network a single door to the internet.</p>
+    <p>An <b>intranet</b> is an internal website or network reachable only from inside the
+    organisation. It is where the policies, forms, phone list and how-to guides live, and it is a
+    productivity tool rather than a technical curiosity: the notes call it common in large
+    enterprises and valuable for sharing information.</p>
+    <p>A <b>proxy server</b> sits between the company network and the internet. Every request
+    passes through it, and it can cache the result, filter what is allowed, and log who asked for
+    what. That position is why a proxy is used for both privacy and policy — it receives traffic
+    from clients and relays it onward, so it can regulate access inside the company at the same
+    time.</p>
+    <div class="kv">
+      <div class="k">Forward proxy</div><div>Faces the internet on behalf of the client. The server
+        the client is not allowed to reach directly can be reached through it, and the client's
+        identity is hidden behind it.</div>
+      <div class="k">Reverse proxy</div><div>Faces the internet on behalf of the servers. One
+        public door in front of many internal services, terminating <span class="ac" data-full="Transport Layer Security" data-desc="encrypts a connection after the TCP handshake completes">TLS</span> and routing by name. One
+        reverse proxy in front of several internal services does exactly that; the next module
+        goes deeper.</div>
+      <div class="k">What a proxy is not</div><div>It is not a <span class="ac" data-full="Virtual Private Network" data-desc="an encrypted tunnel across an untrusted network">VPN</span> and it is not encryption. A
+        proxy can inspect traffic; it does not make an untrusted network trusted.</div>
+    </div>
+    </section><section id="services" class=""><h2>Daemons: the services behind the services</h2><p class="lede">Every service in this module is a background program with a config file, a start policy and a way to ask whether it is running. That shape is the same everywhere.</p>
+    <p>A <b>daemon</b> — called a background process, or on Windows a <b>system service</b> — is a
+    program that provides a service without a user sitting in front of it. The operating system
+    starts it at boot and keeps it running, so a power cut or a reboot does not leave the file
+    server dead until someone notices. You only change that default deliberately, by editing the
+    service configuration.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Thing</th><th>Linux</th><th>Windows</th></tr>
+      <tr><td>Ask whether a service is running</td>
+          <td><span class="mono">systemctl status ntp</span> (or the older
+          <span class="mono">service ntp status</span>)</td>
+          <td>Services console, or <span class="mono">Get-Service</span> in PowerShell</td></tr>
+      <tr><td>Change its state</td>
+          <td><span class="mono">systemctl start/stop/enable/disable</span></td>
+          <td>Startup type and state in the service properties</td></tr>
+      <tr><td>Where configuration lives</td>
+          <td>Files under <span class="mono">/etc</span></td>
+          <td>The registry, edited by wizards or <span class="mono">Set-Service</span>-style
+          commands</td></tr>
+      <tr><td>One named example</td>
+          <td>dnsmasq, ntp, sshd</td>
+          <td><span class="mono">wuauserv</span> — the Windows Update service</td></tr>
+    </table>
+    </div>
+    <h3>dnsmasq: four services in one small package</h3>
+    <p><b>dnsmasq</b> is a program that provides <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span>, <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span>, <span class="ac" data-full="Trivial File Transfer Protocol" data-desc="a minimal, unauthenticated file transfer used for booting and simple configuration; only ever for files that do not need protecting.">TFTP</span> and <span class="ac" data-full="Preboot Execution Environment" data-desc="booting a machine over the network instead of from local disk, usually to launch an operating-system installer held on a TFTP server.">PXE</span> in one lightweight
+    package — the reason it turns up inside home routers and small networks. Its DNS side caches
+    answers, so the machine does not ask an upstream resolver the same question repeatedly. Its
+    DHCP side hands out leases on the same list of names it resolves, which keeps names and
+    addresses consistent without a second database.</p>
+    <div class="kv">
+      <div class="k">Most services start enabled</div><div>The defaults are safe enough to serve
+        immediately. Some are not — a service that needs a site-specific setting should be
+        configured before it is started.</div>
+      <div class="k">The file is the record</div><div>On Linux the running configuration is a file
+        under <span class="mono">/etc</span>; on Windows it is a registry key. The file is what
+        you version and back up.</div>
+      <div class="k">Check, do not assume</div><div><span class="mono">systemctl status</span>
+        answers "is it running" and shows the last lines of its log in one screen.</div>
+    </div>
+    </section><section id="troubleshoot" class=""><h2>“Unable to resolve a hostname”: the worked example</h2><p class="lede">A name that will not resolve is a path with three checkpoints — the network, the <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span> server, and the local hosts file. Walk it in order and you never guess.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Step</th><th>What you do</th><th>What it rules out</th></tr>
+      <tr><td><b>1. Is the network working at all?</b></td>
+          <td>Ping an address or a name you know is up, e.g.
+          <span class="mono">ping www.google.com</span></td>
+          <td>No reply from a raw IP says the connection is down, not the name.</td></tr>
+      <tr><td><b>2. Is DNS giving you an address?</b></td>
+          <td><span class="mono">nslookup example.com</span></td>
+          <td>It names the server that answered. If it returns an address, paste that address
+          into the browser: if the site loads by address but not by name, the problem is DNS.</td></tr>
+      <tr><td><b>3. Is the hosts file overriding DNS?</b></td>
+          <td>Open the hosts file and remove the wrong line, save, restart the browser</td>
+          <td>A stale entry in the hosts file silently beats DNS, so a name can resolve even when
+          DNS would give a different answer.</td></tr>
+    </table>
+    </div>
+    <h3>What the three answers mean</h3>
+    <div class="kv">
+      <div class="k">Ping by IP fails too</div><div>The problem is connectivity — adapter, cable,
+        gateway or the remote host. Stop doing DNS until the packet gets through.</div>
+      <div class="k">Ping by IP works, by name fails</div><div>The network is fine; resolution is
+        not. Check the DNS servers configured on the client, the DNS server's own status and the
+        records.</div>
+      <div class="k">nslookup answers but the browser does not</div><div>Check the hosts file and
+        the browser's cached DNS entry, and restart the browser before blaming the server.</div>
+    </div>
+    <div class="big60">
+      <b>Say it back:</b> "ping tells me the network, nslookup tells me DNS, and the hosts file
+      tells me which one of them is being overridden." That sentence is the whole worked example.
+    </div>
+    </section><section id="recap" class=""><h2>Recap: the infrastructure services in twelve facts</h2><p class="lede">The lines worth holding without looking. Ninety-five seconds below.</p>
+    <div class="kv">
+      <div class="k">Service models</div><div><span class="ac" data-full="Infrastructure as a Service" data-desc="you rent the compute, storage and network">IaaS</span> rents machines, <span class="ac" data-full="Platform as a Service" data-desc="the vendor runs the runtime; you bring the app">PaaS</span> rents a platform, <span class="ac" data-full="Software as a Service" data-desc="you use the software; the vendor runs everything">SaaS</span>
+        rents finished software, <span class="ac" data-full="Network as a Service" data-desc="cloud-provided networking: the provider runs the routing, the security and the wide-area links, and the customer uses the network without owning it.">NaaS</span> rents networking, <span class="ac" data-full="Directory as a Service" data-desc="a directory of users, computers and access held centrally in the cloud.">DaaS</span> rents a directory.</div>
+      <div class="k">Dedicated vs virtual</div><div>Dedicated wins on performance; virtual wins on
+        cost, maintenance and recovery.</div>
+      <div class="k">File transfers</div><div><span class="ac" data-full="File Transfer Protocol" data-desc="an old application-layer protocol for moving files, port 21">FTP</span> 21 is unencrypted, <span class="ac" data-full="SSH File Transfer Protocol" data-desc="file transfer inside an SSH session on port 22 - encrypted, unlike plain FTP">SFTP</span> runs inside <span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span>, <span class="ac" data-full="Trivial File Transfer Protocol" data-desc="a minimal, unauthenticated file transfer used for booting and simple configuration; only ever for files that do not need protecting.">TFTP</span>
+        needs no login. <span class="ac" data-full="Preboot Execution Environment" data-desc="booting a machine over the network instead of from local disk, usually to launch an operating-system installer held on a TFTP server.">PXE</span> boots an installer over the network from a TFTP server.</div>
+      <div class="k"><span class="ac" data-full="Network Time Protocol" data-desc="keeps clocks in sync across a network">NTP</span></div><div><span class="ac" data-full="User Datagram Protocol" data-desc="connectionless transport; fast, no delivery guarantee">UDP</span> 123. Corrects gently, 0.5 ms per second, and refuses to
+        interfere beyond 128 ms. <span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span> breaks when clocks skew.</div>
+      <div class="k"><span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span> records</div><div>A/<span class="ac" data-full="IPv6 Address record" data-desc="the DNS record mapping a name to an IPv6 address; A is the IPv4 one">AAAA</span> address, <span class="ac" data-full="Canonical Name" data-desc="a DNS record that says &#x27;this name is really that other name&#x27;">CNAME</span> alias, <span class="ac" data-full="Mail Exchanger" data-desc="the DNS record naming the servers that accept mail for a domain, with a priority">MX</span> mail, NS authority,
+        <span class="ac" data-full="Text record" data-desc="a DNS record holding arbitrary text - SPF, DKIM, domain verification">TXT</span> policy, <span class="ac" data-full="Pointer record" data-desc="reverse DNS: address to name, used by mail servers to check a sender">PTR</span> reverse, <span class="ac" data-full="Start of Authority" data-desc="the DNS record stating a zone&#x27;s primary server, admin contact and replication timers">SOA</span> zone start, <span class="ac" data-full="Service record" data-desc="a DNS record naming host and port for one service, so a client can find it unaided">SRV</span> a service.</div>
+      <div class="k">Internal names</div><div>Hosts file, local DNS server, or directory-integrated
+        DNS — in rising order of effort.</div>
+      <div class="k"><span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span></div><div>Scope, exclusions, reservations, options, relay. Two servers
+        need split scope or authorisation.</div>
+      <div class="k">Symptoms</div><div>169.254.x.x means DHCP failed, not DNS.</div>
+    </div>
+    <div class="game" id="gC4m2Blitz"><div class="gtitle"><b>Fact blitz — twelve questions</b></div><p class="ghint">Ninety-five seconds. Answer, see the right one, keep going.</p><div id="c4m2Blitz"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 44 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 44 cards</b></div><p class="ghint">One question per card: <b>37</b> ask you to define a term, <b>7</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 2 quiz — 20 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 4, Module 2 — Network and Infrastructure Services.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c4m2 ---- */
+
+/* ---- cloud service model sorter ---- */
+sortGame('#c4m2CloudHost',
+  [{id:'iaas',name:'IaaS'},{id:'paas',name:'PaaS'},{id:'saas',name:'SaaS'},
+   {id:'naas',name:'NaaS'},{id:'daas',name:'DaaS'}],
+  [{t:'A pre-configured virtual machine you log into',b:'iaas'},
+   {t:'AWS EC2 or a rented Linode instance',b:'iaas'},
+   {t:'A platform that builds, hosts and serves your web app',b:'paas'},
+   {t:'Heroku or Google App Engine',b:'paas'},
+   {t:'A word processor used in a browser',b:'saas'},
+   {t:'Microsoft 365 or Google Workspace',b:'saas'},
+   {t:'Routing, security and WAN links rented as a subscription',b:'naas'},
+   {t:'Offload the network hardware and the network security',b:'naas'},
+   {t:'Identities, access and devices managed from one place',b:'daas'},
+   {t:'A hosted directory of users and computers',b:'daas'}]);
+
+/* ---- DNS record matcher ---- */
+matchGame('#c4m2DnsHost',[
+  {t:'A',m:'Maps a name to an IPv4 address'},
+  {t:'AAAA',m:'Maps a name to an IPv6 address'},
+  {t:'CNAME',m:'Points one name at another name (an alias)'},
+  {t:'MX',m:'Names the mail server for the domain'},
+  {t:'NS',m:'States which servers are authoritative for the zone'},
+  {t:'TXT',m:'Carries text such as SPF, DKIM and DMARC'},
+  {t:'PTR',m:'Reverse lookup: an address back to a name'},
+  {t:'SOA',m:'Holds the zone\'s primary server and timings'},
+  {t:'SRV',m:'Locates a service by protocol, port and target'},
+  {t:'Zone',m:'The part of the namespace one server is authoritative for'}]);
+
+/* ---- fact blitz ---- */
+blitz('#c4m2Blitz',[
+  {q:'Which cloud model rents a pre-configured virtual machine?',o:['IaaS','PaaS','SaaS','DaaS'],a:'IaaS'},
+  {q:'Which cloud model is finished software in a browser?',o:['SaaS','IaaS','PaaS','NaaS'],a:'SaaS'},
+  {q:'Which cloud model gives developers a runtime and database?',o:['PaaS','SaaS','IaaS','NaaS'],a:'PaaS'},
+  {q:'Which protocol carries no encryption and listens on port 21?',o:['FTP','SFTP','TFTP','SSH'],a:'FTP'},
+  {q:'Which file transfer protocol requires no login at all?',o:['TFTP','FTP','SFTP','HTTPS'],a:'TFTP'},
+  {q:'What does PXE boot use the network to do?',o:['launch an OS installer','resolve hostnames','sync the clock','share printers'],a:'launch an OS installer'},
+  {q:'Which port does NTP use?',o:['UDP 123','TCP 123','UDP 69','TCP 21'],a:'UDP 123'},
+  {q:'Why does Kerberos care about the clock?',o:['tickets expire on a time window','it syncs time itself','it uses DNS timestamps','it logs every second'],a:'tickets expire on a time window'},
+  {q:'Which record maps a name to an IPv4 address?',o:['A','AAAA','CNAME','MX'],a:'A'},
+  {q:'Which record names the mail server for a domain?',o:['MX','A','PTR','TXT'],a:'MX'},
+  {q:'Which record is the reverse lookup?',o:['PTR','CNAME','SOA','SRV'],a:'PTR'},
+  {q:'What does a 169.254 address tell you?',o:['DHCP got no answer','DNS is down','the gateway is wrong','the firewall blocked it'],a:'DHCP got no answer'}
+],95,'Twelve facts from network and infrastructure services. Ninety-five seconds.');
+
+flashcards('#cardHost', [{"t": "Infrastructure service", "d": "a shared service the whole organisation depends on: names, addresses, time, files, printing, mail.", "mod": "m2", "cue": "define", "q": "Infrastructure service"}, {"t": "Network as a Service (NaaS)", "d": "cloud-provided networking: the provider runs the routing, the security and the wide-area links, and the customer uses the network without owning it.", "mod": "m2", "cue": "define", "q": "NaaS", "x": "NaaS = Network as a Service"}, {"t": "Platform as a Service (PaaS)", "d": "a cloud platform that supplies the operating system, runtime and services so the developer only has to bring the application.", "mod": "m2", "cue": "define", "q": "PaaS", "x": "PaaS = Platform as a Service"}, {"t": "Software as a Service (SaaS)", "d": "software hosted and managed by the provider and used through a browser, with no local installation to maintain.", "mod": "m2", "cue": "define", "q": "SaaS", "x": "SaaS = Software as a Service"}, {"t": "Directory as a Service (DaaS)", "d": "a directory of users, computers and access held centrally in the cloud.", "mod": "m2", "cue": "define", "q": "DaaS", "x": "DaaS = Directory as a Service"}, {"t": "File Transfer Protocol (FTP)", "d": "the old protocol for moving files between machines, port 21. It carries no encryption, so passwords and data cross the network in the clear.", "mod": "m2", "cue": "define", "q": "FTP", "x": "FTP = File Transfer Protocol"}, {"t": "Secure File Transfer Protocol (SFTP)", "d": "file transfer carried inside an SSH connection, so everything is encrypted.", "mod": "m2", "cue": "define", "q": "SFTP", "x": "SFTP = SSH File Transfer Protocol"}, {"t": "Trivial File Transfer Protocol (TFTP)", "d": "a minimal, unauthenticated file transfer used for booting and simple configuration; only ever for files that do not need protecting.", "mod": "m2", "cue": "define", "q": "TFTP", "x": "TFTP = Trivial File Transfer Protocol"}, {"t": "Preboot Execution Environment (PXE)", "d": "booting a machine over the network instead of from local disk, usually to launch an operating-system installer held on a TFTP server.", "mod": "m2", "cue": "define", "q": "PXE", "x": "PXE = Preboot Execution Environment"}, {"t": "Network Time Protocol (NTP)", "d": "the protocol that keeps clocks synchronised across machines, UDP port 123. Drift breaks authentication and log timelines, which is why time is infrastructure.", "mod": "m2", "cue": "define", "q": "NTP", "x": "NTP = Network Time Protocol"}, {"t": "Intranet", "d": "an internal website or network available only inside the organisation, built to share information and improve productivity.", "mod": "m2", "cue": "define", "q": "Intranet"}, {"t": "Proxy server", "d": "an intermediary that receives a client's traffic and relays it onward, which lets it cache, filter, log and regulate what passes.", "mod": "m2", "cue": "define", "q": "Proxy server"}, {"t": "Reverse proxy", "d": "a proxy on the server side that receives outside requests and hands them to the right internal service, often terminating TLS first.", "mod": "m2", "cue": "define", "q": "Reverse proxy"}, {"t": "Domain Name System (DNS)", "d": "the service that maps human-readable names to IP addresses, and the first place to look when a name will not resolve.", "mod": "m2", "cue": "define", "q": "DNS", "x": "DNS = Domain Name System"}, {"t": "DNS record", "d": "one entry in a zone: the answer to a question about a name. The common types are A, AAAA, CNAME, MX, NS, TXT, PTR and SOA.", "mod": "m2", "cue": "define", "q": "DNS record", "x": "DNS = Domain Name System"}, {"t": "A record", "d": "maps a name to an IPv4 address. The most common DNS record.", "mod": "m2", "cue": "define", "q": "A record"}, {"t": "AAAA record", "d": "maps a name to an IPv6 address.", "mod": "m2", "cue": "define", "q": "AAAA record", "x": "AAAA = IPv6 Address record"}, {"t": "CNAME record", "d": "points one name at another name (an alias), so the target can move without editing the alias.", "mod": "m2", "cue": "define", "q": "CNAME record", "x": "CNAME = Canonical Name"}, {"t": "MX record", "d": "the mail exchanger: names the server that accepts mail for a domain, with a preference number for priority.", "mod": "m2", "cue": "define", "q": "MX record", "x": "MX = Mail Exchanger"}, {"t": "NS record", "d": "states which name servers are authoritative for a zone.", "mod": "m2", "cue": "define", "q": "NS record"}, {"t": "TXT record", "d": "arbitrary text attached to a name; in practice domain verification and mail policy (SPF, DKIM, DMARC).", "mod": "m2", "cue": "define", "q": "TXT record", "x": "TXT = Text record"}, {"t": "PTR record", "d": "the reverse lookup: an address to a name.", "mod": "m2", "cue": "define", "q": "PTR record", "x": "PTR = Pointer record"}, {"t": "SOA record", "d": "the start of authority for a zone, holding its primary server and timing defaults.", "mod": "m2", "cue": "define", "q": "SOA record", "x": "SOA = Start of Authority"}, {"t": "SRV record", "d": "locates a service (protocol, port, target) for a domain, used by things like LDAP and Kerberos.", "mod": "m2", "cue": "define", "q": "SRV record", "x": "SRV = Service record"}, {"t": "Zone", "d": "the slice of the namespace a particular DNS server is authoritative for.", "mod": "m2", "cue": "define", "q": "Zone"}, {"t": "Hosts file", "d": "a local file that maps names to addresses before DNS is asked, and a common cause of mysterious resolution faults.", "mod": "m2", "cue": "define", "q": "Hosts file"}, {"t": "Dynamic Host Configuration Protocol (DHCP)", "d": "automates network configuration: a host asks and receives an address, mask, gateway and DNS servers in one exchange.", "mod": "m2", "cue": "define", "q": "DHCP", "x": "DHCP = Dynamic Host Configuration Protocol"}, {"t": "DHCP scope", "d": "the pool of addresses a DHCP server may hand out on one subnet.", "mod": "m2", "cue": "define", "q": "DHCP scope", "x": "DHCP = Dynamic Host Configuration Protocol"}, {"t": "DHCP reservation", "d": "a rule that gives one device the same address every time, keyed to its MAC address, while still letting DHCP hand it out.", "mod": "m2", "cue": "define", "q": "DHCP reservation", "x": "DHCP = Dynamic Host Configuration Protocol"}, {"t": "DHCP relay", "d": "a router feature that forwards DHCP requests between a subnet and a DHCP server on another subnet, because broadcasts do not cross routers.", "mod": "m2", "cue": "define", "q": "DHCP relay", "x": "DHCP = Dynamic Host Configuration Protocol"}, {"t": "dnsmasq", "d": "a small service that provides DNS, DHCP, TFTP and PXE in one package, often the thing a router runs.", "mod": "m2", "cue": "define", "q": "dnsmasq"}, {"t": "Daemon", "d": "a background program that runs without a user in front of it and provides a service.", "mod": "m2", "cue": "define", "q": "Daemon"}, {"t": "System service", "d": "a daemon the operating system starts, usually at boot, and restarts if it fails.", "mod": "m2", "cue": "define", "q": "System service"}, {"t": "Service status command", "d": "`service <name> status` on older Linux systems; `systemctl status <name>` on systemd systems. It answers whether the daemon is running.", "mod": "m2", "cue": "define", "q": "Service status command"}, {"t": "Windows Update service", "d": "the Windows service that checks for and applies updates; its internal name is `wuauserv`.", "mod": "m2", "cue": "define", "q": "Windows Update service"}, {"t": "Registry", "d": "the hierarchical settings database Windows and its applications read and write configuration from.", "mod": "m2", "cue": "define", "q": "Registry"}, {"t": "nslookup", "d": "a command that asks a DNS server for a record, used to see whether a name resolves and to which address.", "mod": "m2", "cue": "define", "q": "nslookup"}, {"t": "DHCP", "d": "Hands out addresses, masks, gateways and DNS servers automatically.", "mod": "m2", "cue": "expand", "q": "What does DHCP stand for?", "a": "Dynamic Host Configuration Protocol"}, {"t": "DNS", "d": "Turns names into IP addresses, and finds services by name.", "mod": "m2", "cue": "expand", "q": "What does DNS stand for?", "a": "Domain Name System"}, {"t": "NTP", "d": "Keeps clocks in step across the network, UDP 123.", "mod": "m2", "cue": "expand", "q": "What does NTP stand for?", "a": "Network Time Protocol"}, {"t": "FTP", "d": "File Transfer Protocol, port 21: moves files with no encryption at all.", "mod": "m2", "cue": "expand", "q": "What does FTP stand for?", "a": "File Transfer Protocol"}, {"t": "SFTP", "d": "File transfer inside an encrypted SSH session.", "mod": "m2", "cue": "expand", "q": "What does SFTP stand for?", "a": "SSH File Transfer Protocol"}, {"t": "TFTP", "d": "Minimal, unauthenticated, used for network boot and installer files.", "mod": "m2", "cue": "expand", "q": "What does TFTP stand for?", "a": "Trivial File Transfer Protocol"}, {"t": "PXE", "d": "Boot a machine over the network from a server.", "mod": "m2", "cue": "expand", "q": "What does PXE stand for?", "a": "Preboot Execution Environment"}]);
+
+quiz('#quizHost', [{"k": "c4m2q1", "lo": "LO1", "q": "What is a DNS zone?", "o": ["one server's authoritative slice of the namespace", "a list of public recursive DNS servers to query", "a cached answer held by the client's resolver", "a firewall rule that allows only DNS traffic"], "a": 0, "why": "A zone is the part of the name space one server is authoritative for; the NS records name its servers and the SOA record its start."}, {"k": "c4m2q2", "lo": "LO1", "q": "Which record points one hostname at another hostname?", "o": ["CNAME", "A", "MX", "PTR"], "a": 0, "why": "CNAME is an alias: the name points at another name, so the target can move without editing the alias."}, {"k": "c4m2q3", "lo": "LO1", "q": "Which record makes reverse lookup work?", "o": ["PTR", "A", "TXT", "NS"], "a": 0, "why": "PTR answers address-to-name. Forward lookup (A/AAAA) answers name-to-address."}, {"k": "c4m2q4", "lo": "LO1", "q": "Which record type would hold an SPF policy?", "o": ["TXT", "MX", "SOA", "SRV"], "a": 0, "why": "SPF, DKIM and DMARC policies are published as TXT records. MX says where mail goes, not who may send it."}, {"k": "c4m2q5", "lo": "LO1", "q": "A host can reach a website by IP but not by name. What is the first thing to try?", "o": ["nslookup against the configured DNS server", "reinstall the web browser completely", "reset the default gateway on the host", "replace the network cable with a brand new one"], "a": 0, "why": "nslookup shows which server answered and whether it returned an address; then check the hosts file."}, {"k": "c4m2q6", "lo": "LO2", "q": "What is a DHCP scope?", "o": ["the pool of addresses for one subnet", "a single address reserved for one host", "a list of DNS servers sent to clients", "a rule that blocks rogue DHCP servers"], "a": 0, "why": "A scope is the range of addresses a DHCP server may lease on one subnet."}, {"k": "c4m2q7", "lo": "LO2", "q": "What is a DHCP reservation?", "o": ["an address pinned to one device's MAC address", "an address kept out of the pool entirely", "a lease that never expires for any client", "a second server that shares the same address pool"], "a": 0, "why": "A reservation ties one address to a MAC, so the device still uses DHCP but always receives the same address."}, {"k": "c4m2q8", "lo": "LO2", "q": "Why are addresses inside a scope excluded?", "o": ["they are already used by static devices", "DHCP is unable to lease them at all", "they belong to a completely different subnet", "they are reserved for DNS and gateways"], "a": 0, "why": "Printers, servers and gateways are configured statically inside the range; an exclusion stops the server handing those addresses out."}, {"k": "c4m2q9", "lo": "LO2", "q": "What does a DHCP relay allow?", "o": ["a client reaches a server on another subnet", "two DHCP servers share one address pool safely", "a client keeps its lease after a reboot", "a router hands out DNS records to clients"], "a": 0, "why": "DHCP discovery is broadcast and broadcasts do not cross routers; the relay forwards the request to a server on another subnet."}, {"k": "c4m2q10", "lo": "LO2", "q": "Two unauthorised DHCP servers answer on one subnet. What happens?", "o": ["clients get conflicting addresses at random", "the first server always wins the lease", "nothing happens, the second is ignored", "DHCP automatically splits the scope between them"], "a": 0, "why": "With overlapping pools the two servers hand out conflicting leases; the fix is split scopes or an authorised server."}, {"k": "c4m2q11", "lo": "LO3", "q": "Which protocol and port keep clocks synchronised?", "o": ["NTP on UDP 123", "NTP on TCP 123", "SNMP on UDP 161", "PTP on TCP 22"], "a": 0, "why": "NTP runs on UDP 123. Time is infrastructure because authentication and log correlation depend on it."}, {"k": "c4m2q12", "lo": "LO3", "q": "Why does an authentication failure trace back to a clock problem?", "o": ["Kerberos rejects tickets when clocks are skewed", "passwords are hashed with a timestamp", "DNS records expire after their configured timeout", "TLS certificates are issued with fixed dates"], "a": 0, "why": "Kerberos tickets are valid in a time window. A skew of more than a few minutes makes the domain controller reject the ticket."}, {"k": "c4m2q13", "lo": "LO3", "q": "What does the NTP daemon do when it sees a change larger than 128 ms?", "o": ["it assumes something else moved the clock", "it jumps the clock straight to the right time", "it stops all network traffic until told otherwise", "it resets the clock to the hardware BIOS time"], "a": 0, "why": "Small drift is corrected gently at 0.5 ms per second; a jump larger than 128 ms is treated as external and left alone."}, {"k": "c4m2q14", "lo": "LO4", "q": "Which protocol is designed for unauthenticated transfers of boot files?", "o": ["TFTP", "SFTP", "HTTPS", "FTP"], "a": 0, "why": "TFTP has no login and no encryption; it exists for boot images and installers. Never put anything private on it."}, {"k": "c4m2q15", "lo": "LO4", "q": "What does PXE use a TFTP server for?", "o": ["fetching boot files for an installer", "resolving hostnames for network clients", "storing user files on a central server", "serving DNS records to the network"], "a": 0, "why": "PXE boots over the network; the installer files sit on a TFTP server and the machine is told to network-boot."}, {"k": "c4m2q16", "lo": "LO4", "q": "Which statement about a proxy server is true?", "o": ["it relays traffic and can cache, filter and log it", "it encrypts every packet from end to end", "it replaces the default gateway for every client", "it only works for HTTPS traffic to the web"], "a": 0, "why": "A forward proxy sits between clients and the internet; a reverse proxy sits between the internet and internal servers."}, {"k": "c4m2q17", "lo": "LO4", "q": "Which pair of roles describes SMB on Windows and NFS on Linux?", "o": ["file sharing on ports 445 and 2049", "print sharing on ports 21 and 69", "directory services on ports 389 and 636", "mail services on ports 25 and 143"], "a": 0, "why": "SMB shares files and printers on TCP 445; NFS shares files on TCP 2049. A print server queues jobs and holds the drivers."}, {"k": "c4m2q18", "lo": "LO5", "q": "What does a load balancer do?", "o": ["spreads requests over healthy servers", "assigns IP addresses to client hosts", "resolves domain names to addresses", "stores shared files for the web servers"], "a": 0, "why": "It distributes incoming requests over a pool of healthy servers; a reverse proxy does similar routing at the application layer."}, {"k": "c4m2q19", "lo": "LO5", "q": "Which statement matches the dedicated-vs-virtual table?", "o": ["dedicated wins performance, virtual wins on cost", "virtual wins performance and cost alike", "dedicated wins cost and recovery too", "both are identical on every one of the four issues"], "a": 0, "why": "One service on one machine is faster; ten services on one machine is cheaper, easier to migrate and easier to recover."}, {"k": "c4m2q20", "lo": "LO5", "q": "Which model gives a developer an OS, runtime and database without managing them?", "o": ["PaaS", "IaaS", "SaaS", "DaaS"], "a": 0, "why": "PaaS supplies the platform under the application. IaaS leaves the OS to you; SaaS delivers finished software."}]);
+
+</script>
+</body>
+</html>

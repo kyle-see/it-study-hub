@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>System Administration and IT Infrastructure Services — Directory Services, Module 4 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+
+
+
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 4 — System Administration · Module 4 — Directory Services</span>
+  <nav><a href="index.html">Course 4</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-what-is-system-administration.html">M1</a><a href="m2-network-infrastructure-services.html">M2</a><a href="m3-software-platform-services.html">M3</a><a href="m5-data-recovery-backup.html">M5</a><a href="m6-final-project.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.2" r="1.9"/><path d="M12 6.1v3.4M12 9.5H5.5v3M12 9.5v3M12 9.5h6.5v3"/><circle cx="5.5" cy="14.4" r="1.9"/><circle cx="12" cy="14.4" r="1.9"/><circle cx="18.5" cy="14.4" r="1.9"/></svg></span><div style="min-width:0"><p class="pe">Course 4 &middot; Module 4</p><h1>Directory Services</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>explain what a directory service stores and why it exists</li><li>describe Active Directory&#x27;s structure: forest, tree, domain, <span class="ac" data-full="Organizational unit" data-desc="a container inside a domain, used to delegate administration and apply Group Policy. It is an administrivia boundary, not an org chart.">OU</span>, domain controller</li><li>explain <span class="ac" data-full="Lightweight Directory Access Protocol" data-desc="querying a directory of users, groups and computers; port 389, or 636 over TLS">LDAP</span> and where it is used outside Windows</li><li>explain Group <span class="ac" data-full="Policy" data-desc="a written rule that settles a question in advance, so the same answer is given every time: may users install software, what a password must be, what…">Policy</span> and give a real problem it solves</li><li>explain single sign-on and federation at a basic level</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 8 facts</span>
+        <div class="kv lfacts"><div class="k">Directory</div><div>a hierarchical database of identities and objects, built for fast reads. Active Directory is Microsoft&#x27;s; LDAP is the open protocol many implement.</div><div class="k"><span class="ac" data-full="Active Directory" data-desc="Microsoft&#x27;s directory service for Windows networks.">AD</span> structure</div><div>forest, then tree, then domain, then organisational unit. A domain controller authenticates users and replicates the directory.</div><div class="k">OUs</div><div>exist to delegate administration and to apply Group Policy. Using them as an org chart makes policy unpredictable.</div><div class="k">LDAP</div><div>port 389, LDAPS 636. An entry is named by its distinguished name: <span class="ac" data-full="Common name" data-desc="the attribute that names an entry, such as a user&#x27;s full name.">CN</span>=User,OU=Staff,<span class="ac" data-full="Domain controller" data-desc="a server running Active Directory that authenticates users and replicates the directory.">DC</span>=corp,DC=local.</div><div class="k">Group Policy</div><div>settings pushed to users and computers at boot and logon. gpupdate /force applies now; gpresult /r shows what actually applied.</div><div class="k">Authentication vs authorisation</div><div>the directory proves who you are; group membership decides what you may do.</div><div class="k"><span class="ac" data-full="Single Sign-On" data-desc="authenticate once, be trusted by many systems - convenient, and one credential to lose">SSO</span> and federation</div><div>one identity provider signs you into many applications via SAML or OIDC. The application trusts the provider instead of holding a password.</div><div class="k">Replication</div><div>many domain controllers, one directory - so changes replicate, and <span class="ac" data-full="Flexible Single Master Operations" data-desc="the five Active Directory roles that only one DC may hold at a time, for operations that cannot be replicated.">FSMO</span> roles settle who is authoritative for what.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Designing OUs to mirror the org chart. OUs change which policy applies; a structure that follows people rather than administration makes policy impossible to predict.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="what" class=""><h2>One list of who and what, instead of one per machine</h2><p class="lede">Before the directory, every machine kept its own accounts and its own idea of who you were. A directory moves that to one place built for fast lookups.</p>
+    <p>A <b>directory server</b> hosts a <b>directory</b>: a hierarchical database of objects —
+    user accounts, groups, computers, telephone numbers, network shares, printers — and the
+    mappings between those resources and where they live. Instead of an account on every machine,
+    the directory holds one entry and every system that trusts it asks the same question.</p>
+    <h3>The pieces</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Piece</th><th>What it does</th></tr>
+      <tr><td><b>Directory server</b></td><td>Hosts the directory and answers lookups. A sysadmin
+          sets it up, configures it and maintains it.</td></tr>
+      <tr><td><b>Replication server</b></td><td>A second copy of the directory on another machine.
+          Changes replicate between them and clients see one unified datastore — with redundancy
+          if one server dies and lower latency when a replica sits in each office.</td></tr>
+      <tr><td><b>Organizational units</b></td><td>Containers inside the directory, like folders. An
+          <span class="ac" data-full="Organizational unit" data-desc="a container inside a domain, used to delegate administration and apply Group Policy. It is an administrivia boundary, not an org chart.">OU</span> can hold objects or more OUs, and objects inherit characteristics from the parent —
+          a change high in the tree affects the sub-OUs below it.</td></tr>
+      <tr><td><b><span class="ac" data-full="Role-based access control" data-desc="granting access through roles or groups instead of to individuals, so membership is the only thing you maintain.">RBAC</span></b></td><td>Role-based access control: grant permissions to a role or group
+          once, then change membership instead of editing every user. Inheritance carries the
+          grant down the tree.</td></tr>
+      <tr><td><b>Centralised configuration</b></td><td>One place to push settings or policy to many
+          systems at once instead of editing each machine.</td></tr>
+    </table>
+    </div>
+    <h3>AAA from one place</h3>
+    <p>When computers and applications are configured to use the directory, the three A's become
+    centralised: <b>authentication</b> (who are you), <b>authorization</b> (what may you do) and
+    <b>accounting</b> (what did you do). Granting or denying access to a file share, a computer or
+    an application is decided by the directory rather than re-implemented on each system.</p>
+    <div class="big60">
+      <b>The reason directories exist:</b> every extra copy of "who you are and what you may do"
+      is another copy to update, audit and eventually get wrong.
+    </div>
+    <div class="game" id="gC4m4Dir"><div class="gtitle"><b>Match the directory term to its job</b></div><p class="ghint">Six pairs from the directory vocabulary.</p><div id="c4m4DirHost"></div></div></section><section id="ad" class=""><h2>Active Directory: forest, tree, domain, OU</h2><p class="lede">Active Directory organises identity in layers. Each layer answers a different question — and only one of them is meant to follow the org chart.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Layer</th><th>What it is</th><th>The question it answers</th></tr>
+      <tr><td><b><span class="ac" data-full="Forest" data-desc="the top-level container in Active Directory: one or more trees sharing a schema and a global catalogue.">Forest</span></b></td><td>The top-level container: one or more trees sharing a schema
+          and a global catalogue</td><td>The outermost security and replication boundary</td></tr>
+      <tr><td><b>Tree</b></td><td>Domains joined in a contiguous namespace (a parent domain and
+          its children)</td><td>How names hang together in <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span></td></tr>
+      <tr><td><b><span class="ac" data-full="Domain" data-desc="a security boundary in Active Directory: a collection of users, computers and objects administered together.">Domain</span></b></td><td>A collection of users, computers and objects administered
+          together</td><td>The main security boundary and the unit of
+          replication</td></tr>
+      <tr><td><b>Organizational unit</b></td><td>A container inside a domain</td><td>Administration
+          delegation and Group <span class="ac" data-full="Policy" data-desc="a written rule that settles a question in advance, so the same answer is given every time: may users install software, what a password must be, what…">Policy</span> scope — an administrivia boundary, not an org chart</td></tr>
+      <tr><td><b>Domain controller (<span class="ac" data-full="Domain controller" data-desc="a server running Active Directory that authenticates users and replicates the directory.">DC</span>)</b></td><td>A server running Active Directory that
+          authenticates users and replicates the directory</td><td>Who answers a logon and keeps
+          the copies in step</td></tr>
+    </table>
+    </div>
+    <h3>The two facts people get wrong</h3>
+    <div class="kv">
+      <div class="k">OUs are for administration</div><div>Designing OUs to mirror the company
+        org chart makes policy impossible to predict, because moving someone between departments
+        changes which Group Policy applies to them. OUs exist so administration can be delegated
+        and policy scoped.</div>
+      <div class="k">Replication and <span class="ac" data-full="Flexible Single Master Operations" data-desc="the five Active Directory roles that only one DC may hold at a time, for operations that cannot be replicated.">FSMO</span></div><div>Many domain controllers hold one directory, so a
+        change made on one replicates to the rest. A handful of operations cannot be replicated
+        safely — the <b>FSMO</b> roles — so only one DC holds each of the five at a time.</div>
+    </div>
+    <h3>Domain and workgroup, and the local SAM</h3>
+    <p>A <b>workgroup</b> machine keeps its own accounts in its own <b><span class="ac" data-full="Security Account Manager" data-desc="the Windows database holding local accounts and password hashes on a machine that is not a domain controller.">SAM</span></b> (Security Account
+    Manager) and trusts no one; a domain-joined machine asks the directory instead. A
+    <b>security principal</b> is anything the directory can authenticate and grant rights to: a
+    user, a group, a computer or a service. The directory is the list of principals and the rules
+    between them.</p>
+    </section><section id="ldap" class=""><h2>LDAP: the open protocol for reading a directory</h2><p class="lede">Active Directory is not the only directory — and the thing every directory speaks is <span class="ac" data-full="Lightweight Directory Access Protocol" data-desc="querying a directory of users, groups and computers; port 389, or 636 over TLS">LDAP</span>. Entries, names, operations and binds are the whole vocabulary.</p>
+    <p>In 1988 the <b>X.500</b> directory standard was approved with its own suite of protocols
+    (DAP, DSP, DISP and DOP). They were heavy, so a lighter way for clients to access the same kind
+    of directory was designed: <b>LDAP</b> — Lightweight Directory Access Protocol — and it became
+    the popular way to query and maintain directories. Active Directory and <span class="ac" data-full="OpenLDAP" data-desc="the open-source LDAP directory server.">OpenLDAP</span> are the two
+    best-known servers that speak it.</p>
+    <h3>The entry and its name</h3>
+    <div class="kv">
+      <div class="k">Entry</div><div>One record in the directory, made of attributes and values —
+        a user, a group, a computer.</div>
+      <div class="k"><span class="ac" data-full="Common name" data-desc="the attribute that names an entry, such as a user&#x27;s full name.">CN</span> — Common Name</div><div>The attribute that names the entry, such as a
+        person's full name.</div>
+      <div class="k"><span class="ac" data-full="Distinguished name" data-desc="an entry&#x27;s full unique name and path in the directory tree, e.g. `CN=Ann,OU=Staff,DC=corp,DC=local`.">DN</span> — Distinguished Name</div><div>The entry's unique full path in the tree:
+        <span class="mono">CN=Ann,OU=Staff,DC=corp,DC=local</span>. Read it right to left — the
+        domain first, then the OUs, then the entry.</div>
+      <div class="k"><span class="ac" data-full="LDAP Data Interchange Format" data-desc="the plain-text file format for directory entries, used to import and export them.">LDIF</span></div><div>LDAP Data Interchange Format: the plain-text format for
+        importing and exporting entries.</div>
+    </div>
+    <h3>Operations and binds</h3>
+    <p>LDAP has an operation for each verb: <b>add</b> an entry, <b>delete</b> one, <b>modify</b>
+    an entry, <b>search</b> the directory. A client authenticates with the <b>bind</b> operation,
+    and there are three flavours:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Bind</th><th>What it sends</th><th>The risk</th></tr>
+      <tr><td><b>Anonymous</b></td><td>No credentials at all</td>
+          <td>Anyone who can reach the server sees whatever it exposes anonymously</td></tr>
+      <tr><td><b>Simple</b></td><td>A name and a password</td>
+          <td>The password travels in plain text unless the connection is wrapped in <span class="ac" data-full="Transport Layer Security" data-desc="encrypts a connection after the TCP handshake completes">TLS</span> (LDAPS,
+          port 636)</td></tr>
+      <tr><td><b>SASL</b></td><td>A negotiated challenge-response mechanism, often <span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span></td>
+          <td>Safer: no password goes over the wire at all</td></tr>
+    </table>
+    </div>
+    <p>Ports to remember: <b>389</b> for LDAP, <b>636</b> for LDAPS. The directory's strength is
+    that it is a database built for reading — searching thousands of entries by attribute is what
+    it is for, while writing is comparatively rare.</p>
+    </section><section id="gpo" class=""><h2>Group Policy: set it once, apply it to many</h2><p class="lede">Group <span class="ac" data-full="Policy" data-desc="a written rule that settles a question in advance, so the same answer is given every time: may users install software, what a password must be, what…">Policy</span> is the feature that turns a directory from a list of users into a way to manage a fleet of desktops. It solves real problems — mapping a drive, setting a password rule, blocking a setting — without visiting each machine.</p>
+    <p>A <b>Group Policy Object</b> (<span class="ac" data-full="Group Policy Object" data-desc="a bundle of settings pushed to machines and users by Active Directory">GPO</span>) is a bundle of settings that is linked to a site, a
+    domain or an organizational unit and applied to the users and computers beneath it. The
+    classic real problem: every user in a department needs the same mapped network drive or the
+    same password policy, and a GPO applies it to all of them without touching each desktop.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Part</th><th>What it is</th><th>When it applies</th></tr>
+      <tr><td><b>Computer configuration</b></td><td>Settings for the machine itself</td>
+          <td>At boot — whoever logs in gets them</td></tr>
+      <tr><td><b>User configuration</b></td><td>Settings for the person</td>
+          <td>At logon — they follow the user to any machine</td></tr>
+    </table>
+    </div>
+    <h3>How a GPO actually lands</h3>
+    <div class="kv">
+      <div class="k"><span class="ac" data-full="Group Policy Management Console" data-desc="the Microsoft tool for creating, linking and inspecting Group Policy objects.">GPMC</span></div><div>The Group Policy Management Console: create, link and inspect
+        GPOs.</div>
+      <div class="k">Precedence</div><div>A computer or user can receive several GPOs — from the
+        site, the domain and each <span class="ac" data-full="Organizational unit" data-desc="a container inside a domain, used to delegate administration and apply Group Policy. It is an administrivia boundary, not an org chart.">OU</span> in its path. They apply in a defined order; the last to apply
+        wins unless a link is enforced, and a block-inheritance link can stop the ones above.</div>
+      <div class="k"><span class="ac" data-full="Resultant set of policy" data-desc="the actual set of settings a user or computer ends up with after all the linked GPOs are combined.">RSOP</span></div><div>The resultant set of policy: the settings a user or computer
+        actually ends up with after every linked GPO is combined.</div>
+      <div class="k">gpupdate /force</div><div>Applies policy immediately instead of waiting for
+        the background refresh.</div>
+      <div class="k">gpresult /r</div><div>Shows what actually applied to this user or machine —
+        the first command when the policy "is not working".</div>
+      <div class="k">WMI filter</div><div>A condition on a GPO — apply it only to machines that
+        match a query, such as one operating-system version.</div>
+    </div>
+    <div class="big60">
+      <b>Why OU design matters here:</b> the GPO that applies is decided by where the object sits
+      in the OU tree. An org-chart OU design makes policy change whenever a person moves
+      department.
+    </div>
+    </section><section id="groups" class=""><h2>Groups and group scopes: where permissions live</h2><p class="lede">Users get identity; groups get permission. The scope of a group decides where it may be used, and the nesting pattern is what keeps a large directory manageable.</p>
+    <p><b><span class="ac" data-full="Role-based access control" data-desc="granting access through roles or groups instead of to individuals, so membership is the only thing you maintain.">RBAC</span></b> grants access to roles or groups rather than to individuals, so the thing you
+    maintain is membership. In Active Directory there are two kinds of group and three scopes:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Scope</th><th>Can contain</th><th>Can be granted rights</th><th>Typical use</th></tr>
+      <tr><td><b>Global</b></td><td>Accounts from its own domain</td>
+          <td>Anywhere in the forest</td><td>Collect users by role ("project managers")</td></tr>
+      <tr><td><b><span class="ac" data-full="Domain" data-desc="a security boundary in Active Directory: a collection of users, computers and objects administered together.">Domain</span> local</b></td><td>Accounts from anywhere</td>
+          <td>Only in its own domain</td><td>Grant access to a resource ("this file share")</td></tr>
+      <tr><td><b>Universal</b></td><td>Accounts from any domain</td>
+          <td>Anywhere in the forest</td><td>Cross-domain roles, at the cost of global catalogue
+          lookups</td></tr>
+    </table>
+    </div>
+    <p>Alongside the scope there is a <b>group type</b>: a <b>security group</b> can be granted
+    permissions; a <b>distribution group</b> exists only for mail and carries no permissions. The
+    classic nesting pattern is <b>users into global groups, global groups into domain local
+    groups, and the permissions on the domain local group</b> — so a user changing role is one
+    group membership change, and the resource grant never changes.</p>
+    <h3>An OU and a group are not the same thing</h3>
+    <p>This is the question the lab asks and the distinction worth memorising: an <span class="ac" data-full="Organizational unit" data-desc="a container inside a domain, used to delegate administration and apply Group Policy. It is an administrivia boundary, not an org chart.">OU</span> is a
+    container for organising objects and applying policy; a group is a security principal that
+    collects members and can be granted access. A group can contain users, computers and other
+    groups — <b>but never an OU</b>, because an OU is not a security principal. And group
+    membership is queried directly: <span class="mono">MemberOf</span> shows only direct
+    membership, not the groups gained through nesting.</p>
+    </section><section id="auth" class=""><h2>Kerberos, SSO and federation</h2><p class="lede">The directory proves who you are once, and hands out proof you can show to each service. That idea scales from a domain to a federation.</p>
+    <p><b><span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span></b> is the network authentication protocol at the heart of Active Directory: a
+    ticket-based system that lets an entity prove its identity over a network without sending its
+    password to every service. Every verification involves a <b>KDC</b> — Key Distribution
+    Center — with three parts:</p>
+    <div class="kv">
+      <div class="k">Authentication server (AS)</div><div>Performs the first authentication and
+        issues the <b>ticket-granting ticket (TGT)</b>.</div>
+      <div class="k">Ticket-granting server (TGS)</div><div>Issues a <b>service ticket</b> for the
+        specific resource the user asked for.</div>
+      <div class="k">Kerberos database</div><div>Holds the IDs and keys of verified users and
+        services.</div>
+      <div class="k">Realm</div><div>The group of systems over which a KDC has authority.</div>
+    </div>
+    <p>The flow in short: the user authenticates to the AS and gets a TGT → the user presents the
+    TGT to the TGS asking for a service → the TGS issues a service ticket → the client presents
+    the service ticket to the file server, which decrypts it with the key it shares with the TGS.
+    That is why the clock matters: tickets live in a time window and a skewed clock breaks the
+    logon before anything else looks wrong.</p>
+    <h3>SSO and federation</h3>
+    <p><b>Single sign-on</b> is the concept: authenticate once to an identity provider and access
+    many applications without logging in again. <b>Federation</b> extends it across
+    organisations: the application trusts an identity provider it does not own, using a standard
+    such as SAML or OpenID Connect, so the password never leaves the provider. The directory is
+    the usual identity provider inside one company; the next security course goes deeper into
+    the protocols.</p>
+    <button class="aud" data-audio="audio/c4m4-kerb.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 32s</button></section><section id="lab" class=""><h2>The lab, end to end: a domain built by hand</h2><p class="lede">A small Windows <span class="ac" data-full="Server" data-desc="a machine or a program that provides a service to other machines or programs.">Server</span> lab — a new forest, two OUs, four users and a nested group tree, then a full domain rename — is worth building once. The shape of what it proves matters as much as the click path.</p>
+    <p>The stages below are the standard build on any lab server. What the lab proves matters as
+    much as the click path.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Stage</th><th>What you do</th><th>What it teaches</th></tr>
+      <tr><td><b>1. Prepare the server</b></td><td>Rename it <span class="mono">DC01</span>, set a
+          static IP and point <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span> at itself</td><td>A domain controller cannot have a changing
+          address or a DNS server that does not know the domain</td></tr>
+      <tr><td><b>2. Install the role</b></td><td>Add the <span class="ac" data-full="Active Directory" data-desc="Microsoft&#x27;s directory service for Windows networks.">AD</span> DS role</td><td>A role installs the
+          software; it does not create a domain</td></tr>
+      <tr><td><b>3. Promote to <span class="ac" data-full="Domain controller" data-desc="a server running Active Directory that authenticates users and replicates the directory.">DC</span></b></td><td>Create a new forest, <span class="mono">corp.example</span>,
+          set the DSRM password</td><td>Promotion creates the domain and restarts the server as a
+          domain controller</td></tr>
+      <tr><td><b>4. OUs and users</b></td><td>Create <span class="mono">Sales</span> and
+          <span class="mono">Support</span> OUs, four users placed by <span class="ac" data-full="Organizational unit" data-desc="a container inside a domain, used to delegate administration and apply Group Policy. It is an administrivia boundary, not an org chart.">OU</span></td><td>OUs hold objects;
+          users live in OUs</td></tr>
+      <tr><td><b>5. Groups</b></td><td>Seven global security groups, nested: role groups → team
+          groups → <span class="mono">Chat-App-Access</span></td><td>Groups grant access; a group can
+          contain groups, not OUs</td></tr>
+      <tr><td><b>6. Verify</b></td><td><span class="mono">Get-ADGroupMember Chat-App-Access -Recursive</span>
+          lists all four users</td><td>Membership through nesting is real access even though a
+          user's <span class="mono">MemberOf</span> only shows direct membership</td></tr>
+    </table>
+    </div>
+    <h3>The bonus: renaming the domain</h3>
+    <p>The lab finishes by renaming the forest root domain with <span class="mono">rendom</span>
+    — for example from <span class="mono">old.example</span> to <span class="mono">new.example</span>.
+    The lessons that matter on any directory work: take a checkpoint first because it is the only
+    undo button; <span class="mono">rendom /prepare</span> must run before
+    <span class="mono">/execute</span> or it fails with error 8245; and UPNs, DNS zones and SPNs
+    are not changed by the rename, so they have to be fixed and then searched for. On a real
+    domain you never rename casually — you plan it and you have backups.</p>
+    </section><section id="ops" class=""><h2>Running a directory: delegation, backups and the join</h2><p class="lede">A directory is a service like any other. The daily work is who may administer which corner, what happens when it breaks, and getting machines and people in and out cleanly.</p>
+    <div class="kv">
+      <div class="k">Delegation</div><div>Give a non-administrator the right to do one specific
+        task in one <span class="ac" data-full="Organizational unit" data-desc="a container inside a domain, used to delegate administration and apply Group Policy. It is an administrivia boundary, not an org chart.">OU</span> — reset passwords in the Canada OU — without making them a domain
+        administrator. That is the main reason OUs exist.</div>
+      <div class="k">Joining and moving</div><div>Joining a machine puts it in the directory so
+        policy and authentication apply; moving a user or computer between OUs changes which
+        Group <span class="ac" data-full="Policy" data-desc="a written rule that settles a question in advance, so the same answer is given every time: may users install software, what a password must be, what…">Policy</span> applies. Both are routine — after a move, run
+        <span class="mono">gpresult</span>.</div>
+      <div class="k">Backups</div><div>A domain controller's backup covers the directory and the
+        system state, not just files. The DSRM password set at promotion is part of the recovery
+        story; a directory you cannot restore is an outage with no way back.</div>
+      <div class="k">Replication health</div><div><span class="mono">dcdiag</span> and
+        <span class="mono">repadmin</span> check that the DCs agree. A <span class="ac" data-full="Domain controller" data-desc="a server running Active Directory that authenticates users and replicates the directory.">DC</span> that has not replicated
+        is quietly serving stale answers.</div>
+      <div class="k"><span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span> errors</div><div>The first suspicion on a logon failure that mentions
+        time is the clock — check <span class="ac" data-full="Network Time Protocol" data-desc="keeps clocks in sync across a network">NTP</span> before anything else.</div>
+    </div>
+    <div class="big60">
+      <b>The handover test:</b> an OU structure plus documented delegation plus a tested backup
+      is what lets a second administrator take over the directory without a phone call.
+    </div>
+    <div class="game" id="gC4m4Ou"><div class="gtitle"><b>OU or group?</b></div><p class="ghint">Six statements. Decide whether each one describes an OU or a group.</p><div id="c4m4OuHost"></div></div></section><section id="recap" class=""><h2>Recap: directory services in twelve facts</h2><p class="lede">The lines worth holding without looking. Ninety-five seconds below.</p>
+    <div class="kv">
+      <div class="k">Directory</div><div>One hierarchical database of users, groups, computers and
+        shares, built for fast lookups.</div>
+      <div class="k">Replication</div><div>Many domain controllers, one unified directory — changes
+        copy between them, so the service survives one dying.</div>
+      <div class="k">OUs</div><div>Containers for delegation and policy. They inherit from a parent
+        and are not an org chart.</div>
+      <div class="k"><span class="ac" data-full="Active Directory" data-desc="Microsoft&#x27;s directory service for Windows networks.">AD</span> layers</div><div><span class="ac" data-full="Forest" data-desc="the top-level container in Active Directory: one or more trees sharing a schema and a global catalogue.">Forest</span>, tree, domain, organizational unit, with domain
+        controllers answering and replicating.</div>
+      <div class="k"><span class="ac" data-full="Lightweight Directory Access Protocol" data-desc="querying a directory of users, groups and computers; port 389, or 636 over TLS">LDAP</span></div><div>Port 389, LDAPS 636. A <span class="ac" data-full="Distinguished name" data-desc="an entry&#x27;s full unique name and path in the directory tree, e.g. `CN=Ann,OU=Staff,DC=corp,DC=local`.">DN</span> is the full unique path; <span class="ac" data-full="Common name" data-desc="the attribute that names an entry, such as a user&#x27;s full name.">CN</span> names the
+        entry. Bind modes: anonymous, simple, SASL.</div>
+      <div class="k">Group <span class="ac" data-full="Policy" data-desc="a written rule that settles a question in advance, so the same answer is given every time: may users install software, what a password must be, what…">Policy</span></div><div><span class="ac" data-full="Group Policy Object" data-desc="a bundle of settings pushed to machines and users by Active Directory">GPO</span> with computer and user halves, applied at boot and
+        logon; gpupdate applies now, gpresult shows what applied.</div>
+      <div class="k">Groups</div><div>Global collects users, domain local grants access in its
+        domain, universal spans domains. Security can be granted permissions; distribution cannot.</div>
+      <div class="k"><span class="ac" data-full="Kerberos" data-desc="the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.">Kerberos</span></div><div>KDC with AS and TGS issues a TGT then a service ticket.
+        Clock skew breaks it.</div>
+    </div>
+    <div class="game" id="gC4m4Blitz"><div class="gtitle"><b>Fact blitz — twelve questions</b></div><p class="ghint">Ninety-five seconds. Answer, see the right one, keep going.</p><div id="c4m4Blitz"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 48 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 48 cards</b></div><p class="ghint">One question per card: <b>37</b> ask you to define a term, <b>11</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 4 quiz — 20 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 4, Module 4 — Directory Services.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c4m4 ---- */
+
+/* ---- directory term matcher ---- */
+matchGame('#c4m4DirHost',[
+  {t:'Directory server',m:'Hosts the directory and answers lookups'},
+  {t:'Replication server',m:'Holds a copy that stays in step with the others'},
+  {t:'Organizational unit',m:'Container for delegation and Group Policy'},
+  {t:'Role-based access control',m:'Grant permission to a role, not a person'},
+  {t:'Distinguished name',m:'The full unique path of an entry in the tree'},
+  {t:'Kerberos',m:'Issues tickets that prove identity to services'},
+  {t:'LDAP',m:'The open protocol for querying a directory'},
+  {t:'Domain controller',m:'Authenticates logons and replicates the directory'}]);
+
+/* ---- OU versus group sorter ---- */
+sortGame('#c4m4OuHost',
+  [{id:'ou',name:'Organizational unit'},{id:'grp',name:'Group'}],
+  [{t:'A container that holds users and computers',b:'ou'},
+   {t:'Can be a member of another group',b:'grp'},
+   {t:'Used to delegate administration and scope policy',b:'ou'},
+   {t:'Can be granted permissions on a resource',b:'grp'},
+   {t:'Cannot be a member of a group',b:'ou'},
+   {t:'Is a security principal',b:'grp'},
+   {t:'Inherits settings from its parent container',b:'ou'},
+   {t:'Collects members for access control',b:'grp'}]);
+
+/* ---- fact blitz ---- */
+blitz('#c4m4Blitz',[
+  {q:'Which protocol queries a directory service?',o:['LDAP','SMTP','NTP','DHCP'],a:'LDAP'},
+  {q:'Which port does LDAPS use?',o:['636','389','445','22'],a:'636'},
+  {q:'What is the top-level container in Active Directory?',o:['forest','domain','tree','OU'],a:'forest'},
+  {q:'What is the unique full name of an LDAP entry called?',o:['distinguished name','common name','alias record','relative path'],a:'distinguished name'},
+  {q:'Which LDAP bind sends the password in plain text?',o:['simple bind','SASL bind','anonymous bind','Kerberos bind'],a:'simple bind'},
+  {q:'Which command applies Group Policy immediately?',o:['gpupdate /force','gpresult /r','dcdiag','nslookup'],a:'gpupdate /force'},
+  {q:'Which command shows the policy that actually applied?',o:['gpresult /r','gpupdate /force','repadmin','setspn'],a:'gpresult /r'},
+  {q:'Which group scope grants rights only in its own domain?',o:['domain local','global','universal','distribution'],a:'domain local'},
+  {q:'Which group type can be granted permissions?',o:['security group','distribution group','organizational unit','replication group'],a:'security group'},
+  {q:'What does the KDC issue after the first authentication?',o:['a ticket-granting ticket','a service ticket','a DNS record','a new password'],a:'a ticket-granting ticket'},
+  {q:'What breaks Kerberos first when clocks drift?',o:['ticket validation','DNS resolution','LDAP binds','Group Policy'],a:'ticket validation'},
+  {q:'Can an organizational unit be a member of a group?',o:['no, an OU is not a principal','yes, if it is global','only in a forest root','only with delegation'],a:'no, an OU is not a principal'}
+],95,'Twelve facts from directory services. Ninety-five seconds.');
+
+flashcards('#cardHost', [{"t": "Directory", "d": "a hierarchical database of identities and objects built for fast lookups: users, groups, computers, shares, printers.", "mod": "m4", "cue": "define", "q": "Directory"}, {"t": "Directory services", "d": "the service a directory provides: one central place for authentication, authorisation and accounting across the systems that trust it.", "mod": "m4", "cue": "define", "q": "Directory services"}, {"t": "Directory server", "d": "the server hosting the directory and answering lookups against it.", "mod": "m4", "cue": "define", "q": "Directory server"}, {"t": "Lightweight Directory Access Protocol (LDAP)", "d": "the open protocol for querying and maintaining a directory service, port 389 (636 over TLS).", "mod": "m4", "cue": "define", "q": "LDAP", "x": "LDAP = Lightweight Directory Access Protocol"}, {"t": "OpenLDAP", "d": "the open-source LDAP directory server.", "mod": "m4", "cue": "define", "q": "OpenLDAP"}, {"t": "Active Directory (AD)", "d": "Microsoft's directory service for Windows networks.", "mod": "m4", "cue": "define", "q": "AD", "x": "AD = Active Directory"}, {"t": "Domain controller (DC)", "d": "a server running Active Directory that authenticates users and replicates the directory.", "mod": "m4", "cue": "define", "q": "DC", "x": "DC = Domain controller"}, {"t": "Forest", "d": "the top-level container in Active Directory: one or more trees sharing a schema and a global catalogue.", "mod": "m4", "cue": "define", "q": "Forest"}, {"t": "Domain", "d": "a security boundary in Active Directory: a collection of users, computers and objects administered together.", "mod": "m4", "cue": "define", "q": "Domain"}, {"t": "Organizational unit (OU)", "d": "a container inside a domain, used to delegate administration and apply Group Policy. It is an administrivia boundary, not an org chart.", "mod": "m4", "cue": "define", "q": "OU", "x": "OU = Organizational unit"}, {"t": "LDAP entry", "d": "one record in the directory, made of attributes and values.", "mod": "m4", "cue": "define", "q": "LDAP entry", "x": "LDAP = Lightweight Directory Access Protocol"}, {"t": "Common name (CN)", "d": "the attribute that names an entry, such as a user's full name.", "mod": "m4", "cue": "define", "q": "CN", "x": "CN = Common name"}, {"t": "Distinguished name (DN)", "d": "an entry's full unique name and path in the directory tree, e.g. `CN=Ann,OU=Staff,DC=corp,DC=local`.", "mod": "m4", "cue": "define", "q": "DN", "x": "DN = Distinguished name"}, {"t": "Bind operation", "d": "how a client authenticates to the directory server.", "mod": "m4", "cue": "define", "q": "Bind operation"}, {"t": "Anonymous bind", "d": "an LDAP connection with no credentials, so it only sees whatever the directory allows anonymously.", "mod": "m4", "cue": "define", "q": "Anonymous bind"}, {"t": "Simple bind", "d": "LDAP authentication with a name and a password; without TLS the password travels in clear text.", "mod": "m4", "cue": "define", "q": "Simple bind"}, {"t": "SASL bind", "d": "LDAP authentication using a negotiated mechanism (often Kerberos) instead of a plain password.", "mod": "m4", "cue": "define", "q": "SASL bind"}, {"t": "LDAP Data Interchange Format (LDIF)", "d": "the plain-text file format for directory entries, used to import and export them.", "mod": "m4", "cue": "define", "q": "LDIF", "x": "LDIF = LDAP Data Interchange Format"}, {"t": "X.500 directory", "d": "the 1988 directory standard that defined the protocols the LDAP world simplified.", "mod": "m4", "cue": "define", "q": "X.500 directory"}, {"t": "Group Policy Object (GPO)", "d": "a set of settings pushed to users and computers in Active Directory, applied at boot and logon.", "mod": "m4", "cue": "define", "q": "GPO", "x": "GPO = Group Policy Object"}, {"t": "Group Policy Management Console (GPMC)", "d": "the Microsoft tool for creating, linking and inspecting Group Policy objects.", "mod": "m4", "cue": "define", "q": "GPMC", "x": "GPMC = Group Policy Management Console"}, {"t": "Computer configuration", "d": "the half of a GPO that applies to a machine regardless of who logs in.", "mod": "m4", "cue": "define", "q": "Computer configuration"}, {"t": "User configuration", "d": "the half of a GPO that applies to a user regardless of which machine they log in at.", "mod": "m4", "cue": "define", "q": "User configuration"}, {"t": "Resultant set of policy (RSOP)", "d": "the actual set of settings a user or computer ends up with after all the linked GPOs are combined.", "mod": "m4", "cue": "define", "q": "RSOP", "x": "RSOP = Resultant set of policy"}, {"t": "Group Policy update", "d": "`gpupdate /force` applies policy immediately; `gpresult /r` reports what actually applied.", "mod": "m4", "cue": "define", "q": "Group Policy update"}, {"t": "Replication", "d": "copying directory changes between domain controllers so every DC holds the same data.", "mod": "m4", "cue": "define", "q": "Replication"}, {"t": "Flexible Single Master Operations (FSMO)", "d": "the five Active Directory roles that only one DC may hold at a time, for operations that cannot be replicated.", "mod": "m4", "cue": "define", "q": "FSMO", "x": "FSMO = Flexible Single Master Operations"}, {"t": "Kerberos", "d": "the ticket-based authentication protocol used by Active Directory; a ticket-granting ticket proves identity to each service, and clock skew breaks it.", "mod": "m4", "cue": "define", "q": "Kerberos"}, {"t": "Role-based access control (RBAC)", "d": "granting access through roles or groups instead of to individuals, so membership is the only thing you maintain.", "mod": "m4", "cue": "define", "q": "RBAC", "x": "RBAC = Role-based access control"}, {"t": "Security group", "d": "a Windows group that can be granted permissions; a distribution group is for mail only and carries no permissions.", "mod": "m4", "cue": "define", "q": "Security group"}, {"t": "Global group", "d": "a group scope that can contain accounts from its own domain and be granted rights anywhere in the forest.", "mod": "m4", "cue": "define", "q": "Global group"}, {"t": "Domain local group", "d": "a group scope that can be granted rights only in its own domain and can contain accounts from anywhere.", "mod": "m4", "cue": "define", "q": "Domain local group"}, {"t": "Universal group", "d": "a group scope that can contain accounts from any domain and be used anywhere, at the cost of a global catalogue lookup.", "mod": "m4", "cue": "define", "q": "Universal group"}, {"t": "Delegation", "d": "giving a non-administrator the right to perform a specific administrative task in a specific OU.", "mod": "m4", "cue": "define", "q": "Delegation"}, {"t": "Security Account Manager (SAM)", "d": "the Windows database holding local accounts and password hashes on a machine that is not a domain controller.", "mod": "m4", "cue": "define", "q": "SAM", "x": "SAM = Security Account Manager"}, {"t": "Workgroup computer", "d": "a machine that manages its own accounts and is not joined to a domain.", "mod": "m4", "cue": "define", "q": "Workgroup computer"}, {"t": "Security principal", "d": "anything a directory can authenticate and grant rights: a user, group, computer or service.", "mod": "m4", "cue": "define", "q": "Security principal"}, {"t": "LDAP", "d": "Lightweight Directory Access Protocol, port 389 (636 over TLS): queries and maintains a directory.", "mod": "m4", "cue": "expand", "q": "What does LDAP stand for?", "a": "Lightweight Directory Access Protocol"}, {"t": "DN", "d": "The unique full path of an entry in the directory tree.", "mod": "m4", "cue": "expand", "q": "What does DN stand for?", "a": "Distinguished name"}, {"t": "CN", "d": "The attribute that names an entry, such as a person's full name.", "mod": "m4", "cue": "expand", "q": "What does CN stand for?", "a": "Common name"}, {"t": "OU", "d": "A container used to delegate administration and apply policy.", "mod": "m4", "cue": "expand", "q": "What does OU stand for?", "a": "Organizational unit"}, {"t": "GPO", "d": "A bundle of settings pushed to users and computers.", "mod": "m4", "cue": "expand", "q": "What does GPO stand for?", "a": "Group Policy Object"}, {"t": "GPMC", "d": "The tool for creating and inspecting GPOs.", "mod": "m4", "cue": "expand", "q": "What does GPMC stand for?", "a": "Group Policy Management Console"}, {"t": "DC", "d": "A server that authenticates users and replicates Active Directory.", "mod": "m4", "cue": "expand", "q": "What does DC stand for?", "a": "Domain controller"}, {"t": "AD", "d": "Microsoft's directory service for Windows networks.", "mod": "m4", "cue": "expand", "q": "What does AD stand for?", "a": "Active Directory"}, {"t": "RBAC", "d": "Granting access through roles and groups instead of individuals.", "mod": "m4", "cue": "expand", "q": "What does RBAC stand for?", "a": "Role-based access control"}, {"t": "FSMO", "d": "The five roles only one domain controller may hold at a time.", "mod": "m4", "cue": "expand", "q": "What does FSMO stand for?", "a": "Flexible Single Master Operations"}, {"t": "RSOP", "d": "The settings a user or computer actually ends up with after all GPOs combine.", "mod": "m4", "cue": "expand", "q": "What does RSOP stand for?", "a": "Resultant set of policy"}]);
+
+quiz('#quizHost', [{"k": "c4m4q1", "lo": "LO1", "q": "What does a directory service store?", "o": ["identities and objects in a fast lookup tree", "the files that live inside shared folders", "the packets captured on the office network", "the power readings collected from the servers"], "a": 0, "why": "A directory is a hierarchical database of users, groups, computers, shares and printers, built for fast reads."}, {"k": "c4m4q2", "lo": "LO1", "q": "Why does a directory use replication servers?", "o": ["to survive one server failing and answer faster", "to encrypt every password while it is in transit", "to replace the need for any DNS records at all", "to store the company's file shares in one place"], "a": 0, "why": "Replicas give redundancy and lower latency: many servers hold one unified datastore and changes copy between them."}, {"k": "c4m4q3", "lo": "LO1", "q": "What does an organizational unit inherit from its parent?", "o": ["settings and policy applied higher in the tree", "the passwords of every member user in the OU", "the domain controller's IP address and name", "the forest's public key certificate and its chain"], "a": 0, "why": "Sub-members inherit characteristics from the parent OU, so a change at the top affects the containers below it."}, {"k": "c4m4q4", "lo": "LO1", "q": "What does RBAC make easier to administer?", "o": ["access rights by changing role membership", "disk capacity by resizing the storage volumes", "DNS by adding and removing zone records", "network routing by adding a new gateway"], "a": 0, "why": "Grant permissions to a role or group once, then change who is in it instead of granting each permission per user."}, {"k": "c4m4q5", "lo": "LO2", "q": "Which is the top-level container in Active Directory?", "o": ["forest", "domain", "organizational unit", "site"], "a": 0, "why": "The forest is the outermost container: one or more trees sharing a schema and a global catalogue."}, {"k": "c4m4q6", "lo": "LO2", "q": "What is a domain controller?", "o": ["a server that authenticates and replicates", "a tool for editing the Group Policy objects", "a container used for delegating administration", "a client that only reads the directory tree"], "a": 0, "why": "A DC answers logon requests and replicates the directory between its peers."}, {"k": "c4m4q7", "lo": "LO2", "q": "Why should OUs not be designed as a copy of the org chart?", "o": ["a transfer would change the policy that applies", "an OU can only contain computer objects", "the org chart changes too slowly for the directory", "OUs cannot be nested below a domain root"], "a": 0, "why": "OUs exist for delegation and policy scope. An org-chart design makes policy follow a person's department."}, {"k": "c4m4q8", "lo": "LO2", "q": "What are the FSMO roles?", "o": ["operations only one domain controller holds", "the five OUs that every forest must contain", "the Group Policy templates used at each boot", "the ports that LDAP listens on for queries"], "a": 0, "why": "A few directory operations cannot replicate safely, so one DC at a time holds each of the five FSMO roles."}, {"k": "c4m4q9", "lo": "LO3", "q": "Which entry name is a distinguished name?", "o": ["the full unique path from entry to domain", "just the common name of one user", "just the organizational unit path", "just the domain suffix in DNS"], "a": 0, "why": "The DN is the full unique path from the leaf up to the domain; CN alone is only the entry's common name."}, {"k": "c4m4q10", "lo": "LO3", "q": "Which LDAP bind sends a password in clear text without TLS?", "o": ["simple bind", "SASL bind", "anonymous bind", "Kerberos bind"], "a": 0, "why": "Simple bind sends the name and password; wrap it in LDAPS on 636, or use SASL with Kerberos."}, {"k": "c4m4q11", "lo": "LO3", "q": "Which pair of ports is right for LDAP and LDAPS?", "o": ["389 and 636", "636 and 389", "445 and 139", "22 and 443"], "a": 0, "why": "LDAP is 389 and LDAPS is 636. 445 belongs to SMB; 22 to SSH."}, {"k": "c4m4q12", "lo": "LO3", "q": "Which directory servers speak LDAP?", "o": ["Active Directory and OpenLDAP", "only Active Directory on Windows servers", "only the OpenLDAP server on Linux hosts", "neither, both still speak X.500 DAP"], "a": 0, "why": "Active Directory and OpenLDAP are the two most common LDAP directories; LDAP itself grew out of X.500."}, {"k": "c4m4q13", "lo": "LO4", "q": "Which half of a GPO applies to the machine regardless of who logs in?", "o": ["computer configuration", "user configuration", "security group scopes", "distribution group types"], "a": 0, "why": "Computer configuration applies at boot; user configuration follows the user to any machine."}, {"k": "c4m4q14", "lo": "LO4", "q": "A GPO setting is not taking effect. Which command shows what actually applied?", "o": ["gpresult /r", "gpupdate /force", "dcdiag /test:dns", "repadmin /syncall"], "a": 0, "why": "gpresult reports the resultant set of policy. gpupdate forces a refresh; it does not show the result."}, {"k": "c4m4q15", "lo": "LO4", "q": "What problem does Group Policy solve in one sentence?", "o": ["applying one setting to many users and machines", "backing up the domain controller's whole system state", "resolving internal names from the router", "replicating folder contents between offices"], "a": 0, "why": "A GPO sets a rule — a mapped drive, a password requirement — once and applies it by OU and domain."}, {"k": "c4m4q16", "lo": "LO4", "q": "What is the resultant set of policy (RSOP)?", "o": ["the settings a user actually ends up with", "the list of GPOs a domain contains", "the precedence order of the forest root links", "the backup of the Group Policy folder"], "a": 0, "why": "RSOP combines every linked GPO for a user or computer, showing what won after precedence."}, {"k": "c4m4q17", "lo": "LO5", "q": "What does single sign-on let a user do?", "o": ["log in once and reach many applications", "skip authentication on public sites", "share one single password with the whole team", "avoid using a directory service"], "a": 0, "why": "One authentication to an identity provider grants access to applications that trust it."}, {"k": "c4m4q18", "lo": "LO5", "q": "What does federation mean in identity?", "o": ["an app trusts a provider it does not own", "a forest has more than one domain controller", "two domains replicate over the same network link", "one password is stored on every server host"], "a": 0, "why": "With federation the application trusts an external identity provider through a standard such as SAML or OIDC."}, {"k": "c4m4q19", "lo": "LO5", "q": "What does the Kerberos ticket-granting ticket prove?", "o": ["the user's identity to the ticket server", "the user's right to open one specific file share", "the server's identity to the client web browser", "the domain controller's current license state"], "a": 0, "why": "The TGT proves the user's identity to the KDC; the user then asks the TGS for a service ticket for a resource."}, {"k": "c4m4q20", "lo": "LO5", "q": "Which statement about a group and an OU is true?", "o": ["a group can be a member of another group", "an OU can be a member of another group", "an OU is a security principal in AD", "a group can never be granted permissions"], "a": 0, "why": "Groups nest inside groups. An OU is a container for organising and policy, not a principal, so it cannot be a member."}]);
+
+</script>
+</body>
+</html>

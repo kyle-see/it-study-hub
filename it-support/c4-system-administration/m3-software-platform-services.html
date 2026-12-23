@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>System Administration and IT Infrastructure Services — Software and Platform Services, Module 3 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+
+
+
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 4 — System Administration · Module 3 — Software and Platform Services</span>
+  <nav><a href="index.html">Course 4</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-what-is-system-administration.html">M1</a><a href="m2-network-infrastructure-services.html">M2</a><a href="m4-directory-services.html">M4</a><a href="m5-data-recovery-backup.html">M5</a><a href="m6-final-project.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9a3.5 3.5 0 0 0 .4-6.98 5.2 5.2 0 0 0-9.9-1.4A3.9 3.9 0 0 0 7.5 18.5Z"/></svg></span><div style="min-width:0"><p class="pe">Course 4 &middot; Module 3</p><h1>Software and Platform Services</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>explain how an email is sent, delivered and filtered</li><li>explain what a web server and a database service do</li><li>describe the collaboration platforms and the admin duties they create</li><li>tell a platform service from a hosted application</li><li>say what to monitor on each service</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 6 facts</span>
+        <div class="kv lfacts"><div class="k">Mail path</div><div>client submits on 587, the relay looks up the domain&#x27;s <span class="ac" data-full="Mail Exchanger" data-desc="the DNS record naming the servers that accept mail for a domain, with a priority">MX</span> record, the destination server accepts it, and the user collects it over <span class="ac" data-full="Internet Message Access Protocol" data-desc="collects mail on port 143 but leaves it on the server and syncs state across devices">IMAP</span> or <span class="ac" data-full="Post Office Protocol 3" data-desc="collects mail on port 110 and usually deletes it from the server - one device, one mailbox">POP3</span>.</div><div class="k"><span class="ac" data-full="Sender Policy Framework" data-desc="a DNS text record listing the servers allowed to send mail for a domain">SPF</span>, <span class="ac" data-full="DomainKeys Identified Mail" data-desc="a signature on outgoing mail, published in DNS, proving it came from the domain unchanged">DKIM</span>, <span class="ac" data-full="Domain-based Message Authentication, Reporting and Conformance" data-desc="the policy tying SPF and DKIM together: what to do when mail claiming your domain fails both">DMARC</span></div><div>SPF lists the servers allowed to send for the domain, DKIM signs the message, DMARC says what to do when either fails. Without all three, anyone can spoof the domain.</div><div class="k">Web server</div><div>serves <span class="ac" data-full="HyperText Transfer Protocol" data-desc="the request/response protocol of the web">HTTP</span> and <span class="ac" data-full="HTTP Secure" data-desc="HTTP wrapped in TLS; port 443">HTTPS</span>, terminates <span class="ac" data-full="Transport Layer Security" data-desc="encrypts a connection after the TCP handshake completes">TLS</span>, and usually fronts an application server. Its logs are the first place to look.</div><div class="k"><span class="ac" data-full="Database" data-desc="a service that stores, queries and manages structured data; the administrator owns its backups, accounts, capacity and indexes.">Database</span></div><div>stores structured data; the admin owns backups, accounts, indexes and capacity. A database backup is only real once it has been restored.</div><div class="k">Collaboration</div><div>chat, wiki and conferencing are usually <span class="ac" data-full="Software as a Service" data-desc="you use the software; the vendor runs everything">SaaS</span>, so the admin duty is identity, retention and access rather than servers.</div><div class="k">What to monitor</div><div>mail queue length, web response time and certificate expiry, database connections and disk - each service fails in its own shape.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Publishing SPF and believing the domain is protected. SPF without DKIM and DMARC still lets someone else send as you.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="software" class=""><h2>Software services and platform services</h2><p class="lede">One kind of service is what employees use to do their job; the other is what developers build on. The line between them names who is responsible when something breaks.</p>
+    <p><b>Software services</b> are the applications an employee touches: the word processor, the
+    browser, the email client, the chat app. They exist so people can do their daily work. The
+    notes sort them into three functions:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Function</th><th>What it covers</th><th>Examples</th></tr>
+      <tr><td><b>Communication services</b></td><td>Letting people talk to each other</td>
+          <td>Email, chat, video conferencing</td></tr>
+      <tr><td><b>Security services</b></td><td>Adding a layer of protection to the infrastructure</td>
+          <td>Endpoint antivirus management, authentication, web filtering</td></tr>
+      <tr><td><b>Productivity services</b></td><td>Software for producing information</td>
+          <td>Documents, spreadsheets, presentations</td></tr>
+    </table>
+    </div>
+    <p><b>Platform services</b> are what developers build, deploy and run applications on. The
+    platform supplies the operating system, the runtime, the database and the deployment pipeline,
+    so the developer does not maintain the machine underneath. A web server you deploy an
+    application to and a database it talks to are platform services. So is a container host: it
+    runs the application in an isolated package with its own filesystem and libraries while
+    sharing the host kernel.</p>
+    <div class="big60">
+      <b>The test:</b> if a person is the user, it is a software service. If an application is
+      the user, it is a platform service — and the admin duties move from "is the screen working"
+      to the data, the accounts and the capacity.
+    </div>
+    <div class="game" id="gC4m3Cat"><div class="gtitle"><b>Sort the service by its function</b></div><p class="ghint">Communication, Security or Productivity? Click an item, then its bucket.</p><div id="c4m3CatHost"></div></div></section><section id="email" class=""><h2>Email: three protocols, one path</h2><p class="lede">Mail is the service users complain about most and understand least. The protocols split the job cleanly: one sends, two retrieve — and none of them is what stops spoofing.</p>
+    <h3>The protocols</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Protocol</th><th>Job</th><th>What it does to the mailbox</th></tr>
+      <tr><td><b><span class="ac" data-full="Simple Mail Transfer Protocol" data-desc="sends and relays mail on port 25; it moves mail between servers, it does not collect it">SMTP</span></b> — Simple Mail Transfer Protocol</td><td>Sending — client to server and
+          server to server</td><td>Nothing; it is the delivery path only. Port 25 between servers,
+          587 for submission.</td></tr>
+      <tr><td><b><span class="ac" data-full="Internet Message Access Protocol" data-desc="collects mail on port 143 but leaves it on the server and syncs state across devices">IMAP</span></b> — Internet Message Access Protocol</td><td>Retrieval</td>
+          <td>Keeps messages on the server and syncs them across every device. Read on the phone,
+          read on the laptop — the state follows.</td></tr>
+      <tr><td><b><span class="ac" data-full="Post Office Protocol 3" data-desc="collects mail on port 110 and usually deletes it from the server - one device, one mailbox">POP3</span></b> — Post Office Protocol 3</td><td>Retrieval</td>
+          <td>Downloads mail to one device and by default deletes the server copy. One device only,
+          no synchronisation.</td></tr>
+    </table>
+    </div>
+    <h3>Setting up a company mail domain</h3>
+    <p>The first step is the domain: a company address is <span class="mono">name@yourdomain</span>,
+    so the domain has to exist and its <b><span class="ac" data-full="Mail Exchanger" data-desc="the DNS record naming the servers that accept mail for a domain, with a priority">MX</span></b> record has to point at the server that accepts
+    mail for it. You either run that server yourself or pay a provider per mailbox. Then the
+    message path is: the sender's client submits over SMTP → the sender's server looks up the
+    recipient domain's MX record → the destination server accepts it (and filters it) → the
+    recipient collects it over IMAP or POP3.</p>
+    <h3>Stopping spoofing: SPF, DKIM, DMARC</h3>
+    <div class="kv">
+      <div class="k"><span class="ac" data-full="Sender Policy Framework" data-desc="a DNS text record listing the servers allowed to send mail for a domain">SPF</span></div><div>A <b><span class="ac" data-full="Text record" data-desc="a DNS record holding arbitrary text - SPF, DKIM, domain verification">TXT</span></b> record listing the servers allowed to send mail for
+        the domain. Receivers check the sending address against the list.</div>
+      <div class="k"><span class="ac" data-full="DomainKeys Identified Mail" data-desc="a signature on outgoing mail, published in DNS, proving it came from the domain unchanged">DKIM</span></div><div>A digital signature on outgoing mail, so the receiver can see
+        the message came from the domain and was not altered in transit.</div>
+      <div class="k"><span class="ac" data-full="Domain-based Message Authentication, Reporting and Conformance" data-desc="the policy tying SPF and DKIM together: what to do when mail claiming your domain fails both">DMARC</span></div><div>The policy: what to do when SPF or DKIM fails — quarantine,
+        reject — and where to send reports about attempts.</div>
+      <div class="k">All three, or none</div><div>SPF alone does not stop spoofing; the From
+        header can still be forged. DMARC is the piece that ties the checks to the sender the user
+        actually sees.</div>
+    </div>
+    <button class="aud" data-audio="audio/c4m3-mail.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 30s</button><div class="game" id="gC4m3Mail"><div class="gtitle"><b>Match the mail protocol to its job</b></div><p class="ghint">Six pairs from the mail path and the anti-spoofing trio.</p><div id="c4m3MailHost"></div></div></section><section id="web" class=""><h2>Web servers, status codes and TLS</h2><p class="lede">The web server is the front door of almost every service now. Knowing what it returns and who signed its certificate answers most tickets about a site.</p>
+    <p>A <b>web server</b> stores web content and answers <span class="ac" data-full="HyperText Transfer Protocol" data-desc="the request/response protocol of the web">HTTP</span> requests: it handles the request,
+    hands it to an application when the page is dynamic, and sends the response back. The first
+    place to look when a site misbehaves is the server's logs and the status code it returned.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Status range</th><th>Whose fault</th><th>What it means</th></tr>
+      <tr><td><b>2xx</b></td><td>Nobody — success</td><td>The request worked</td></tr>
+      <tr><td><b>3xx</b></td><td>Redirection</td><td>The resource moved; follow the new location</td></tr>
+      <tr><td><b>4xx</b></td><td><b><span class="ac" data-full="Client" data-desc="the machine or program that asks a server for a service.">Client</span> side</b></td><td>The request was wrong: 404 not found, 403
+          forbidden, 400 bad request</td></tr>
+      <tr><td><b>5xx</b></td><td><b><span class="ac" data-full="Server" data-desc="a machine or a program that provides a service to other machines or programs.">Server</span> side</b></td><td>The server failed: 500 internal error,
+          502 bad gateway, 503 unavailable</td></tr>
+    </table>
+    </div>
+    <h3>HTTPS, TLS and the certificate authority</h3>
+    <p><b><span class="ac" data-full="HTTP Secure" data-desc="HTTP wrapped in TLS; port 443">HTTPS</span></b> is HTTP carried over <b><span class="ac" data-full="Transport Layer Security" data-desc="encrypts a connection after the TCP handshake completes">TLS</span></b> (formerly <span class="ac" data-full="Secure Sockets Layer" data-desc="the pre-1999 encryption layer TLS replaced; the name survived in products and certificates">SSL</span> — the old name survives in "SSL
+    certificate", but the protocol in use today is TLS). TLS does three things: it authenticates
+    the server with a certificate, it negotiates a symmetric session key, and it provides an
+    integrity check on everything sent afterwards. To use it a server needs a certificate of trust
+    from a <b>certificate authority (<span class="ac" data-full="Certificate authority" data-desc="the entity that issues and signs digital certificates, vouching that the public key in a certificate belongs to the name in it.">CA</span>)</b> — the entity that signs the certificate, vouching that
+    the public key inside belongs to the name in it. When a browser says a site is not secure,
+    the three usual causes are an expired certificate, a name that does not match, and a CA the
+    client does not trust.</p>
+    <div class="kv">
+      <div class="k">4xx vs 5xx</div><div>The notes' rule, straight: 4xx is a client-side issue, 5xx
+        is a server-side issue. Read the first digit before you debug anything.</div>
+      <div class="k">SSL vs TLS</div><div>SSL is the older, retired protocol. People say "SSL
+        certificate" out of habit; the modern protocol is TLS.</div>
+      <div class="k">The certificate is for the name</div><div>A certificate issued for one name
+        does not authenticate a different one. A wildcard covers one level under the domain and
+        the domain itself.</div>
+    </div>
+    <button class="aud" data-audio="audio/c4m3-web.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 29s</button></section><section id="files" class=""><h2>File services: NFS, SMB and two permission layers</h2><p class="lede">Central storage is the oldest service in the building. The protocol sets the port; the permissions decide who wins when two sets of rules disagree.</p>
+    <p>A <b>file storage service</b> keeps files in one place and manages access for users and
+    groups. Two protocols carry almost all of it:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Service</th><th>Protocol and port</th><th>Native home</th><th>Notes</th></tr>
+      <tr><td><b><span class="ac" data-full="Network File System" data-desc="a protocol for sharing files over a network, native to Linux and UNIX, port 2049.">NFS</span></b> — Network File System</td><td>NFS, <span class="ac" data-full="Transmission Control Protocol" data-desc="connection-oriented transport; guarantees order and delivery">TCP</span> 2049</td><td>Linux and UNIX</td>
+          <td>The server exports directories; the client mounts them like a local filesystem, only
+          using a hostname instead of a disk device.</td></tr>
+      <tr><td><b><span class="ac" data-full="Samba" data-desc="the free software that implements SMB on Linux and other systems, so shares work across Windows and UNIX.">Samba</span></b></td><td><span class="ac" data-full="Server Message Block" data-desc="the Windows file-and-printer sharing protocol on port 445; Samba speaks it on Linux">SMB</span>, TCP 445</td><td>Windows — Samba brings it to Linux</td>
+          <td>The notes' reason to choose Samba over NFS: it works better with Windows clients.
+          Samba implements SMB on Linux, so the same share serves both worlds.</td></tr>
+    </table>
+    </div>
+    <h3>Share permissions and filesystem permissions</h3>
+    <p>On an SMB/Samba share there are two permission layers and both apply. The <b>share
+    permission</b> is set on the share itself (who may reach it, read or change). The <b><span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span>
+    permission</b> (or the Linux filesystem permission) is set on the file or folder. When the
+    two disagree the <b>more restrictive one wins</b>: a user with Full Control on the share can
+    still be blocked by a read-only NTFS permission on the folder. That is the trap in this
+    module's learning layer, and it is worth saying out loud in a ticket.</p>
+    <div class="big60">
+      <b>Why the stricter rule wins:</b> the share permission is a doorway, not a grant. Passing
+      the door still leaves the file's own permission to satisfy.
+    </div>
+    </section><section id="db" class=""><h2>Databases: the data and the duties</h2><p class="lede">A database service stores, queries and protects structured data. The admin's job is not the schema — it is the accounts, the backups, the capacity and the disk.</p>
+    <p>A <b>database</b> stores, queries, filters and manages large amounts of structured data. As
+    a platform service it sits behind most applications: the web server handles the request and
+    the database holds the rows. The service admin's duties are the things that stay true whatever
+    the application:</p>
+    <div class="kv">
+      <div class="k">Backups</div><div>A database backup is only real once it has been restored. The
+        dump has to be consistent — copying a live file while it is being written is how a
+        "backup" arrives corrupt.</div>
+      <div class="k">Accounts</div><div>Each application gets its own least-privilege account, not
+        the administrator login. When an application is retired its account is removed.</div>
+      <div class="k">Capacity</div><div>Disk, connections and memory are the three things a
+        database runs out of first. Watch all three before a query slows down.</div>
+      <div class="k">Indexes</div><div>An index is a lookup structure that speeds up reads and
+        slows down writes. A missing index is a slow query, not a broken server.</div>
+      <div class="k">Logs</div><div>Errors and slow-query logs are where a failing application
+        leaves its trace.</div>
+    </div>
+    <p>Two database families turn up in small organisations: a client-server engine such as
+    PostgreSQL or MySQL, and a file-based engine such as SQLite that lives inside the
+    application's folder. File-based engines are simple until two processes write at once, which
+    is why a consistent backup tool matters there even more than the usual.</p>
+    </section><section id="cloud" class=""><h2>Cloud resources: regions, zones, types and scaling</h2><p class="lede">Once the service lives in a provider's data centres, three design questions appear: where is it, who owns the machine, and how does it grow?</p>
+    <h3>Regions and zones</h3>
+    <p>A <b>region</b> is a geographical area containing several data centres. Each data centre in
+    it is a <b>zone</b> (an availability zone), and the zones are independent: if one fails the
+    others keep serving, and workloads can move without the user noticing. Choosing a region is
+    mostly about latency to users and where the data is allowed to live; using more than one zone
+    is how a design survives a data-centre failure.</p>
+    <h3>The three cloud types</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Type</th><th>Who owns the infrastructure</th><th>Typical use</th></tr>
+      <tr><td><b>Public cloud</b></td><td>The provider owns everything and offers it to the
+          public</td><td>Startups, burst capacity, services that change size often</td></tr>
+      <tr><td><b>Private cloud</b></td><td>The organisation owns and runs its own cloud-style
+          infrastructure</td><td>Regulated data, a home lab, a company that wants control</td></tr>
+      <tr><td><b>Hybrid cloud</b></td><td>A mix: some workloads on your hardware, some on a
+          provider's, joined together</td><td>Keep sensitive data in-house, burst the rest</td></tr>
+    </table>
+    </div>
+    <h3>Load balancing and autoscaling</h3>
+    <p>A <b>load balancer</b> spreads incoming requests across several servers and picks a
+    different one to answer each time — with a health check deciding who is eligible. <b>Autoscaling</b>
+    adds capacity when demand rises and removes it when demand falls, so you pay only for what is
+    in use. The catch the notes flag: when a machine is shut down its <b>local disk</b> disappears
+    with it, so anything stored on local disk must be treated as ephemeral and kept somewhere else.</p>
+    <div class="big60">
+      <b><span class="ac" data-full="Software as a Service" data-desc="you use the software; the vendor runs everything">SaaS</span> versus <span class="ac" data-full="Infrastructure as a Service" data-desc="you rent the compute, storage and network">IaaS</span> in one line:</b> with SaaS the provider decides the servers, the capacity
+      and the backups; with IaaS you decide how the infrastructure looks and own the work of running
+      it.
+    </div>
+    <button class="aud" data-audio="audio/c4m3-platform.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 31s</button></section><section id="platform" class=""><h2>Platform services: giving developers a place to run</h2><p class="lede">The modern platform service is a runtime, a database and a deployment pipeline with the operating system underneath handled for you.</p>
+    <p><b><span class="ac" data-full="Platform as a Service" data-desc="the vendor runs the runtime; you bring the app">PaaS</span></b> — Platform as a Service — supplies the operating system, the runtime, the
+    database and the deployment tooling; the developer brings only the application. The notes give
+    Heroku, Azure and Google App Engine as the common options. The trade is the same as everywhere
+    in this module: less control over the machine, less work keeping it patched.</p>
+    <p><b>Containers</b> are the other shape of the same idea. A container packages the application
+    with its libraries and filesystem in an isolated unit that runs on a shared host kernel. The
+    host still needs maintenance, but the application arrives with its own environment, so "it
+    works on my laptop" stops being a bug report. A container platform runs many such units on one
+    machine — and each one needs a name, a port and a health check, which is the admin's new job.</p>
+    <div class="kv">
+      <div class="k">Web server</div><div>Serves the application's <span class="ac" data-full="HyperText Transfer Protocol" data-desc="the request/response protocol of the web">HTTP</span> traffic and usually sits
+        in front of it.</div>
+      <div class="k"><span class="ac" data-full="Database" data-desc="a service that stores, queries and manages structured data; the administrator owns its backups, accounts, capacity and indexes.">Database</span></div><div>Holds the state; the platform manages the backup and the
+        account.</div>
+      <div class="k">Container</div><div>An isolated application package sharing the host's kernel —
+        lighter than a virtual machine and not a security boundary the way a <span class="ac" data-full="Virtual Machine" data-desc="a whole computer emulated in software, sharing the host&#x27;s CPU and memory">VM</span> is.</div>
+      <div class="k">The admin question</div><div>On a platform, what do you still own? The data,
+        the accounts, the configuration and the monitoring.</div>
+    </div>
+    </section><section id="mobile" class=""><h2>Phones and tablets: EMM, MDM and remote wipe</h2><p class="lede">The company phone is a server in someone's pocket. Managing it is a software service with a security duty attached.</p>
+    <p>When an organisation hands out phones and tablets — or lets personal devices reach company
+    mail — the admin duty is device management. <b><span class="ac" data-full="Enterprise mobility management" data-desc="the tooling that manages phones and tablets in an organisation: policy, apps, configuration and security.">EMM</span></b> — enterprise mobility management — is
+    the umbrella: policy, applications, configuration and security for mobile devices.
+    <b><span class="ac" data-full="Mobile Device Management" data-desc="central control of phones and tablets: policy, apps, remote wipe">MDM</span></b> — mobile device management — is the part that enforces device policy through a
+    management profile.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Control</th><th>What it does</th><th>Why it matters</th></tr>
+      <tr><td><b>Device password policy</b></td><td>Requires a PIN, passcode or biometric to unlock
+          the device</td><td>A lost phone without one opens company email to whoever finds it</td></tr>
+      <tr><td><b>Encryption</b></td><td>Encrypts the device storage</td><td>A stolen device is a
+          locked box rather than a readable disk</td></tr>
+      <tr><td><b>Application control</b></td><td>Restricts which apps may be installed or which
+          may reach company data</td><td>Malicious apps are a common phone attack</td></tr>
+      <tr><td><b>Remote wipe</b></td><td>Erases the device — or just the company data on it — on
+          command</td><td>The answer to a lost phone or a departing employee</td></tr>
+    </table>
+    </div>
+    <p>Remote wipe is why the policy question in Module 1 ("should a company phone have a device
+    password?") was an easy yes: the password protects the device in the minutes before anyone
+    can press the wipe.</p>
+    </section><section id="monitor" class=""><h2>What to monitor on each service</h2><p class="lede">Every service fails in its own shape. Watching the right number for the right service is what turns a ticket into a diagnosis.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Service</th><th>Watch</th><th>The failure it catches</th></tr>
+      <tr><td><b>Mail</b></td><td>Queue length and delivery delays</td>
+          <td>A queue growing means mail is accepted but not leaving — the first sign of a
+          blacklist or a broken relay.</td></tr>
+      <tr><td><b>Web</b></td><td>Response time and certificate expiry</td>
+          <td>Slow responses are capacity; an expiring certificate is an outage with a calendar
+          date.</td></tr>
+      <tr><td><b><span class="ac" data-full="Database" data-desc="a service that stores, queries and manages structured data; the administrator owns its backups, accounts, capacity and indexes.">Database</span></b></td><td>Connections, disk and backups</td>
+          <td>Running out of connections or disk stops the application; a failed backup is a
+          disaster waiting for its moment.</td></tr>
+      <tr><td><b>File service</b></td><td>Disk capacity and permissions changes</td>
+          <td>A full share stops everyone; an unexpected permission change is a security event.</td></tr>
+      <tr><td><b>Platform / cloud</b></td><td>Instance health, load balancer targets and scaling
+          events</td><td>A server that failed health checks is removed from rotation before
+          anyone notices the outage.</td></tr>
+      <tr><td><b>Mobile fleet</b></td><td>Enrolment, <span class="ac" data-full="Operating System" data-desc="the layer between the hardware and everything you run: it manages memory, files, processes and devices">OS</span> patch level and non-compliant devices</td>
+          <td>A device out of policy is a device that can be lost without being wiped.</td></tr>
+    </table>
+    </div>
+    <div class="big60">
+      <b>The admin's rule of thumb:</b> monitor the thing that will stop users first — the queue,
+      the response time, the disk — and the thing that will fail silently second — the certificate,
+      the backup, the patch level.
+    </div>
+    </section><section id="recap" class=""><h2>Recap: services and platforms in twelve facts</h2><p class="lede">The lines worth holding without looking. Ninety-five seconds below.</p>
+    <div class="kv">
+      <div class="k">Two kinds</div><div>Software services are used by people; platform services
+        are built on by applications.</div>
+      <div class="k">Mail sending</div><div><span class="ac" data-full="Simple Mail Transfer Protocol" data-desc="sends and relays mail on port 25; it moves mail between servers, it does not collect it">SMTP</span> sends, between client and server and between
+        servers.</div>
+      <div class="k">Mail retrieval</div><div><span class="ac" data-full="Internet Message Access Protocol" data-desc="collects mail on port 143 but leaves it on the server and syncs state across devices">IMAP</span> keeps mail on the server and syncs devices;
+        <span class="ac" data-full="Post Office Protocol 3" data-desc="collects mail on port 110 and usually deletes it from the server - one device, one mailbox">POP3</span> downloads to one device.</div>
+      <div class="k">Anti-spoofing</div><div><span class="ac" data-full="Sender Policy Framework" data-desc="a DNS text record listing the servers allowed to send mail for a domain">SPF</span> says who may send, <span class="ac" data-full="DomainKeys Identified Mail" data-desc="a signature on outgoing mail, published in DNS, proving it came from the domain unchanged">DKIM</span> signs the mail, <span class="ac" data-full="Domain-based Message Authentication, Reporting and Conformance" data-desc="the policy tying SPF and DKIM together: what to do when mail claiming your domain fails both">DMARC</span> says
+        what to do when either fails.</div>
+      <div class="k">Web status</div><div>4xx is client side, 5xx is server side.</div>
+      <div class="k"><span class="ac" data-full="Transport Layer Security" data-desc="encrypts a connection after the TCP handshake completes">TLS</span></div><div><span class="ac" data-full="HTTP Secure" data-desc="HTTP wrapped in TLS; port 443">HTTPS</span> is <span class="ac" data-full="HyperText Transfer Protocol" data-desc="the request/response protocol of the web">HTTP</span> inside TLS; the certificate binds a name and a key,
+        signed by a certificate authority.</div>
+      <div class="k">File services</div><div><span class="ac" data-full="Network File System" data-desc="a protocol for sharing files over a network, native to Linux and UNIX, port 2049.">NFS</span> 2049 on Linux, <span class="ac" data-full="Server Message Block" data-desc="the Windows file-and-printer sharing protocol on port 445; Samba speaks it on Linux">SMB</span> 445 via <span class="ac" data-full="Samba" data-desc="the free software that implements SMB on Linux and other systems, so shares work across Windows and UNIX.">Samba</span> for Windows; when
+        share and <span class="ac" data-full="New Technology File System" data-desc="Windows&#x27; filesystem: permissions, journaling, encryption">NTFS</span> permissions disagree, the stricter wins.</div>
+      <div class="k">Cloud basics</div><div>A region holds zones; public, private or hybrid; load
+        balancers spread load; autoscaled local disks are ephemeral.</div>
+    </div>
+    <div class="game" id="gC4m3Blitz"><div class="gtitle"><b>Fact blitz — twelve questions</b></div><p class="ghint">Ninety-five seconds. Answer, see the right one, keep going.</p><div id="c4m3Blitz"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 47 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 47 cards</b></div><p class="ghint">One question per card: <b>33</b> ask you to define a term, <b>14</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 3 quiz — 20 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 4, Module 3 — Software and Platform Services.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c4m3 ---- */
+
+/* ---- software service function sorter ---- */
+sortGame('#c4m3CatHost',
+  [{id:'comm',name:'Communication'},{id:'sec',name:'Security'},{id:'prod',name:'Productivity'}],
+  [{t:'Email',b:'comm'},{t:'Team chat',b:'comm'},{t:'Video conferencing',b:'comm'},
+   {t:'Endpoint antivirus management',b:'sec'},{t:'Authentication',b:'sec'},{t:'Web filtering',b:'sec'},
+   {t:'Word processor',b:'prod'},{t:'Spreadsheet',b:'prod'},{t:'Presentation software',b:'prod'}]);
+
+/* ---- mail protocol matcher ---- */
+matchGame('#c4m3MailHost',[
+  {t:'SMTP',m:'Sends mail: client to server, server to server'},
+  {t:'IMAP',m:'Keeps mail on the server and syncs every device'},
+  {t:'POP3',m:'Downloads to one device and removes the server copy'},
+  {t:'SPF',m:'A TXT record listing who may send for the domain'},
+  {t:'DKIM',m:'Signs outgoing mail so alteration is detectable'},
+  {t:'DMARC',m:'Says what to do when SPF or DKIM fails'},
+  {t:'MX record',m:'Names the server that accepts mail for a domain'},
+  {t:'Certificate authority',m:'Signs the TLS certificate a server presents'}]);
+
+/* ---- fact blitz ---- */
+blitz('#c4m3Blitz',[
+  {q:'Which protocol sends mail between servers?',o:['SMTP','IMAP','POP3','HTTPS'],a:'SMTP'},
+  {q:'Which protocol keeps mail on the server and syncs devices?',o:['IMAP','POP3','SMTP','MX'],a:'IMAP'},
+  {q:'Which protocol downloads mail to one device?',o:['POP3','IMAP','SMTP','DKIM'],a:'POP3'},
+  {q:'Which record lists the servers allowed to send mail?',o:['SPF','DKIM','MX','PTR'],a:'SPF'},
+  {q:'Which policy says what to do when SPF fails?',o:['DMARC','DKIM','SPF','SOA'],a:'DMARC'},
+  {q:'An HTTP 404 is whose fault?',o:['the client side','the server side','the DNS server','the certificate'],a:'the client side'},
+  {q:'An HTTP 500 is whose fault?',o:['the server side','the client side','the mail relay','the browser only'],a:'the server side'},
+  {q:'What does HTTPS add to HTTP?',o:['TLS encryption and server identity','faster cache delivery','DNS resolution','a second port'],a:'TLS encryption and server identity'},
+  {q:'Who signs a server certificate?',o:['a certificate authority','the operating system','the DNS registrar','the network switch'],a:'a certificate authority'},
+  {q:'Which protocol is native to Linux file sharing?',o:['NFS','SMB','SMTP','IMAP'],a:'NFS'},
+  {q:'Which cloud unit is one data centre inside a region?',o:['a zone','a region','a subnet','a bucket'],a:'a zone'},
+  {q:'What happens to local disks on autoscaled machines?',o:['they are ephemeral','they replicate forever','they become backups','they sync to DNS'],a:'they are ephemeral'}
+],95,'Twelve facts from software and platform services. Ninety-five seconds.');
+
+flashcards('#cardHost', [{"t": "Software service", "d": "an application employees use directly to do their work: email, chat, a word processor, a browser.", "mod": "m3", "cue": "define", "q": "Software service"}, {"t": "Platform service", "d": "a service that gives developers what they need to build, deploy and run software — a web server, a database, a runtime — so they do not manage the machine underneath.", "mod": "m3", "cue": "define", "q": "Platform service"}, {"t": "Communication service", "d": "the part of software services that lets people talk to each other: mail, chat, conferencing.", "mod": "m3", "cue": "define", "q": "Communication service"}, {"t": "Security service", "d": "the part of software services that adds protection: antivirus management, authentication, filtering.", "mod": "m3", "cue": "define", "q": "Security service"}, {"t": "Productivity service", "d": "software for producing things: documents, spreadsheets, presentations.", "mod": "m3", "cue": "define", "q": "Productivity service"}, {"t": "Post Office Protocol 3 (POP3)", "d": "an email protocol that downloads mail to one device and (by default) removes it from the server. Good for one device and no synchronisation.", "mod": "m3", "cue": "define", "q": "POP3", "x": "POP3 = Post Office Protocol 3"}, {"t": "Internet Message Access Protocol (IMAP)", "d": "an email retrieval protocol that keeps the messages on the server and synchronises them across multiple devices.", "mod": "m3", "cue": "define", "q": "IMAP", "x": "IMAP = Internet Message Access Protocol"}, {"t": "Simple Mail Transfer Protocol (SMTP)", "d": "the protocol for sending mail between clients and mail servers, and between mail servers. Only sending.", "mod": "m3", "cue": "define", "q": "SMTP", "x": "SMTP = Simple Mail Transfer Protocol"}, {"t": "Sender Policy Framework (SPF)", "d": "a TXT record listing the servers allowed to send mail for a domain.", "mod": "m3", "cue": "define", "q": "SPF", "x": "SPF = Sender Policy Framework"}, {"t": "DomainKeys Identified Mail (DKIM)", "d": "a digital signature on outgoing mail so the receiving side can verify it was not altered and came from the domain.", "mod": "m3", "cue": "define", "q": "DKIM", "x": "DKIM = DomainKeys Identified Mail"}, {"t": "Domain-based Message Authentication, Reporting and Conformance (DMARC)", "d": "a policy saying what to do when SPF and DKIM fail, and where to send reports. Without it, SPF and DKIM alone do not stop spoofing.", "mod": "m3", "cue": "define", "q": "DMARC", "x": "DMARC = Domain-based Message Authentication, Reporting and Conformance"}, {"t": "Hypertext Transfer Protocol Secure (HTTPS)", "d": "HTTP carried over TLS, the encrypted form of the web on port 443.", "mod": "m3", "cue": "define", "q": "HTTPS", "x": "HTTPS = HTTP Secure"}, {"t": "Transport Layer Security (TLS)", "d": "the protocol that secures a connection: it authenticates the server with a certificate and encrypts the traffic. The successor to SSL.", "mod": "m3", "cue": "define", "q": "TLS", "x": "TLS = Transport Layer Security"}, {"t": "Secure Sockets Layer (SSL)", "d": "the older protocol behind TLS; its name survives in \"SSL certificate\" even though the protocol is gone.", "mod": "m3", "cue": "define", "q": "SSL", "x": "SSL = Secure Sockets Layer"}, {"t": "Certificate authority (CA)", "d": "the entity that issues and signs digital certificates, vouching that the public key in a certificate belongs to the name in it.", "mod": "m3", "cue": "define", "q": "CA", "x": "CA = Certificate authority"}, {"t": "HTTP status code", "d": "a three-digit result code from a web server: 4xx means the request was wrong (client side), 5xx means the server failed.", "mod": "m3", "cue": "define", "q": "HTTP status code", "x": "HTTP = HyperText Transfer Protocol"}, {"t": "Web server", "d": "the software that stores and serves web content and answers HTTP requests, usually in front of an application.", "mod": "m3", "cue": "define", "q": "Web server"}, {"t": "Database", "d": "a service that stores, queries and manages structured data; the administrator owns its backups, accounts, capacity and indexes.", "mod": "m3", "cue": "define", "q": "Database"}, {"t": "Network File System (NFS)", "d": "a protocol for sharing files over a network, native to Linux and UNIX, port 2049.", "mod": "m3", "cue": "define", "q": "NFS", "x": "NFS = Network File System"}, {"t": "Server Message Block (SMB)", "d": "the Windows file-and-printer sharing protocol, port 445. Samba is the Linux implementation that speaks it.", "mod": "m3", "cue": "define", "q": "SMB", "x": "SMB = Server Message Block"}, {"t": "Samba", "d": "the free software that implements SMB on Linux and other systems, so shares work across Windows and UNIX.", "mod": "m3", "cue": "define", "q": "Samba"}, {"t": "Share permission", "d": "the permission set at the SMB/NFS share level; on Windows it applies together with the filesystem (NTFS) permissions and the stricter of the two wins.", "mod": "m3", "cue": "define", "q": "Share permission"}, {"t": "NTFS permission", "d": "the permission on the file or folder itself in Windows, independent of the share it is reached through.", "mod": "m3", "cue": "define", "q": "NTFS permission", "x": "NTFS = New Technology File System"}, {"t": "Region", "d": "a geographical area of a cloud provider containing several data centres.", "mod": "m3", "cue": "define", "q": "Region"}, {"t": "Availability zone", "d": "one data centre in a cloud region; zones are independent, so one can fail while the others keep serving.", "mod": "m3", "cue": "define", "q": "Availability zone"}, {"t": "Public cloud", "d": "cloud services offered to anyone by a third party.", "mod": "m3", "cue": "define", "q": "Public cloud"}, {"t": "Private cloud", "d": "cloud-style services owned and run by the organisation itself, on its own hardware.", "mod": "m3", "cue": "define", "q": "Private cloud"}, {"t": "Hybrid cloud", "d": "some workloads on the organisation's own hardware and some on a provider's, joined together.", "mod": "m3", "cue": "define", "q": "Hybrid cloud"}, {"t": "Load balancer", "d": "a component that spreads incoming requests across several servers and checks which are healthy.", "mod": "m3", "cue": "define", "q": "Load balancer"}, {"t": "Autoscaling", "d": "automatically adding or removing server capacity as demand changes, paying only for what is in use.", "mod": "m3", "cue": "define", "q": "Autoscaling"}, {"t": "Enterprise mobility management (EMM)", "d": "the tooling that manages phones and tablets in an organisation: policy, apps, configuration and security.", "mod": "m3", "cue": "define", "q": "EMM", "x": "EMM = Enterprise mobility management"}, {"t": "Mobile device management (MDM)", "d": "the part of EMM that enforces device policy, including the mobile device management profile and remote wipe.", "mod": "m3", "cue": "define", "q": "MDM", "x": "MDM = Mobile Device Management"}, {"t": "Remote wipe", "d": "command sent to a managed device to erase its data after loss, theft or an employee leaving.", "mod": "m3", "cue": "define", "q": "Remote wipe"}, {"t": "SMTP", "d": "Sending mail, from client to server and server to server.", "mod": "m3", "cue": "expand", "q": "What does SMTP stand for?", "a": "Simple Mail Transfer Protocol"}, {"t": "IMAP", "d": "Reads mail from the server and keeps it there, synced across devices.", "mod": "m3", "cue": "expand", "q": "What does IMAP stand for?", "a": "Internet Message Access Protocol"}, {"t": "POP3", "d": "Downloads mail to one device and removes it from the server.", "mod": "m3", "cue": "expand", "q": "What does POP3 stand for?", "a": "Post Office Protocol 3"}, {"t": "TLS", "d": "Authenticates the server and encrypts the connection.", "mod": "m3", "cue": "expand", "q": "What does TLS stand for?", "a": "Transport Layer Security"}, {"t": "SSL", "d": "The retired predecessor whose name still labels TLS certificates.", "mod": "m3", "cue": "expand", "q": "What does SSL stand for?", "a": "Secure Sockets Layer"}, {"t": "HTTPS", "d": "HTTP carried over TLS, port 443.", "mod": "m3", "cue": "expand", "q": "What does HTTPS stand for?", "a": "HTTP Secure"}, {"t": "SMB", "d": "Server Message Block, port 445: the Windows file and print sharing protocol; Samba speaks it on Linux.", "mod": "m3", "cue": "expand", "q": "What does SMB stand for?", "a": "Server Message Block"}, {"t": "NFS", "d": "Network File System, port 2049: file sharing native to Linux and UNIX.", "mod": "m3", "cue": "expand", "q": "What does NFS stand for?", "a": "Network File System"}, {"t": "CA", "d": "Issues and signs the certificates that prove identity.", "mod": "m3", "cue": "expand", "q": "What does CA stand for?", "a": "Certificate authority"}, {"t": "EMM", "d": "Policy, apps and security for phones and tablets.", "mod": "m3", "cue": "expand", "q": "What does EMM stand for?", "a": "Enterprise mobility management"}, {"t": "MDM", "d": "The device-policy part of EMM, including remote wipe.", "mod": "m3", "cue": "expand", "q": "What does MDM stand for?", "a": "Mobile Device Management"}, {"t": "SPF", "d": "The TXT record listing who may send mail for the domain.", "mod": "m3", "cue": "expand", "q": "What does SPF stand for?", "a": "Sender Policy Framework"}, {"t": "DKIM", "d": "The signature that proves mail came from the domain and was not altered.", "mod": "m3", "cue": "expand", "q": "What does DKIM stand for?", "a": "DomainKeys Identified Mail"}, {"t": "DMARC", "d": "What to do when SPF or DKIM fails.", "mod": "m3", "cue": "expand", "q": "What does DMARC stand for?", "a": "Domain-based Message Authentication, Reporting and Conformance"}]);
+
+quiz('#quizHost', [{"k": "c4m3q1", "lo": "LO1", "q": "Which protocol is used to send email from one server to another?", "o": ["SMTP", "IMAP", "POP3", "HTTPS"], "a": 0, "why": "SMTP is the sending protocol, both from client to server and between servers. IMAP and POP3 are retrieval only."}, {"k": "c4m3q2", "lo": "LO1", "q": "A user wants the same mailbox synced on a laptop and a phone. Which protocol fits?", "o": ["IMAP keeps the mail on the server itself", "POP3 downloads it to one device", "SMTP delivers to every device", "HTTPS caches the mailbox on the client"], "a": 0, "why": "IMAP leaves messages on the server and synchronises read state across devices; POP3 is one device by design."}, {"k": "c4m3q3", "lo": "LO1", "q": "Which record tells other mail servers where to deliver mail for a domain?", "o": ["MX", "TXT", "PTR", "CNAME"], "a": 0, "why": "The MX record names the mail exchanger for the domain, with a priority for choosing between several."}, {"k": "c4m3q4", "lo": "LO1", "q": "What does a DKIM record let a receiver do?", "o": ["verify the message came from the domain unchanged", "list every server allowed to send for the domain", "choose which mail server receives the message", "encrypt every mailbox stored on the server"], "a": 0, "why": "DKIM signs outgoing mail. SPF lists senders; DMARC says what to do when either check fails."}, {"k": "c4m3q5", "lo": "LO1", "q": "A company publishes SPF but not DKIM or DMARC. What is the risk?", "o": ["the From header can still be spoofed in mail", "every outgoing message is rejected by receivers", "IMAP stops syncing mail across the devices", "the MX record stops resolving for the domain"], "a": 0, "why": "SPF alone checks the envelope sender; without DKIM and a DMARC policy the visible From address can still be forged."}, {"k": "c4m3q6", "lo": "LO2", "q": "An HTTP response starts with 403. Whose side is the problem usually on?", "o": ["the client side", "the server side", "the DNS resolver", "the certificate authority"], "a": 0, "why": "4xx means client side — the request was refused or wrong. 5xx means the server failed."}, {"k": "c4m3q7", "lo": "LO2", "q": "An HTTP response starts with 502. What does the first digit tell you?", "o": ["the server side failed", "the client side failed", "the page moved elsewhere", "the request succeeded"], "a": 0, "why": "5xx is server side: bad gateway, internal error, unavailable. Check the server and its logs first."}, {"k": "c4m3q8", "lo": "LO2", "q": "What does HTTPS provide that plain HTTP does not?", "o": ["encrypted traffic and server identity", "faster page responses from a local cache", "automatic DNS resolution for every host", "image compression to save bandwidth"], "a": 0, "why": "HTTPS is HTTP inside TLS: the server presents a certificate and the conversation is encrypted with integrity checks."}, {"k": "c4m3q9", "lo": "LO2", "q": "Why does a server need a certificate from a certificate authority?", "o": ["to prove the key belongs to the name", "to speed up its web requests a little", "to store its database tables safely", "to route packets to its right address"], "a": 0, "why": "The CA signs a certificate binding the name to the public key; a client that trusts the CA can verify the server."}, {"k": "c4m3q10", "lo": "LO2", "q": "Which is an admin duty for a database service?", "o": ["consistent backups and least-privilege accounts", "designing every screen the application shows", "writing all of the application's user interfaces", "choosing the office Wi-Fi channel and router"], "a": 0, "why": "The database admin owns backups, accounts, capacity, indexes and logs — not the application itself."}, {"k": "c4m3q11", "lo": "LO3", "q": "A company moves chat and conferencing to a hosted SaaS service. What is left for the admin?", "o": ["identity, retention and access rules", "patching the vendor's servers nightly", "replacing the vendor's storage disks", "writing the vendor's chat application"], "a": 0, "why": "With SaaS the provider owns the servers; the customer's duty is accounts, retention policy and who may access what."}, {"k": "c4m3q12", "lo": "LO3", "q": "What does an MDM profile on a company phone mainly enforce?", "o": ["device policy like passcode and encryption", "the phone carrier's cellular data plan", "the office DNS servers and the default gateway", "the mail server's TLS certificate and key"], "a": 0, "why": "MDM is the device-policy part of EMM: passcode, encryption, app control and the ability to wipe the device."}, {"k": "c4m3q13", "lo": "LO3", "q": "Why does a company require a passcode on a phone that holds company mail?", "o": ["so a lost phone does not open company email", "so the battery lasts through a full work day", "so the phone can join the office LAN quickly", "so IMAP can synchronise the mailbox faster"], "a": 0, "why": "The passcode protects the device in the window before a remote wipe is issued; the wipe handles the rest."}, {"k": "c4m3q14", "lo": "LO4", "q": "Which of these is a platform service rather than a software service?", "o": ["a database hosted for developers to use", "a word processor that runs in a browser", "a team chat application used by staff", "a payroll system used by the finance team"], "a": 0, "why": "Platform services are built on by applications — web servers, databases, runtimes. Software services are used by people."}, {"k": "c4m3q15", "lo": "LO4", "q": "What does PaaS supply to a developer?", "o": ["the OS, runtime and database to deploy on", "only a bare virtual machine with a root login", "a finished word processor in a browser", "the office network cabling and switches"], "a": 0, "why": "PaaS hands over the platform under the application; IaaS stops at the virtual machine."}, {"k": "c4m3q16", "lo": "LO4", "q": "Which cloud type puts some workloads on company hardware and some on a provider's?", "o": ["hybrid cloud", "public cloud", "private cloud", "dedicated cloud"], "a": 0, "why": "Hybrid joins the two: sensitive workloads stay in house, others run in a provider's data centres."}, {"k": "c4m3q17", "lo": "LO4", "q": "Why must local disks on autoscaled cloud machines be treated as ephemeral?", "o": ["its disk disappears when the machine goes", "the provider wipes every disk once a month", "local disks cannot be encrypted at all", "they replicate automatically to every region"], "a": 0, "why": "Autoscaling shuts machines down when demand falls; anything on their local disk goes with them, so state lives elsewhere."}, {"k": "c4m3q18", "lo": "LO5", "q": "Which metric most directly warns that outgoing mail is not leaving the server?", "o": ["the mail queue length growing", "the web server response time", "the database connection count", "the number of mobile devices enrolled"], "a": 0, "why": "A growing queue means mail is accepted but undelivered — the first sign of a broken relay or a blocklist."}, {"k": "c4m3q19", "lo": "LO5", "q": "Why should certificate expiry be on the web service's monitoring dashboard?", "o": ["an expiring certificate is a scheduled outage", "certificates rewrite the DNS records for it", "expired certificates slow the database down", "the certificate authority needs the disk space"], "a": 0, "why": "Expiry is known in advance and still takes sites down. Monitoring it turns an outage into a renewal ticket."}, {"k": "c4m3q20", "lo": "LO5", "q": "Which set is the right monitoring focus for a database service?", "o": ["connections, disk space and backup status", "enrolment, patch level and device compliance", "queue length, delivery delay and relay state", "response time, cache hit rate and expiry"], "a": 0, "why": "Database failures show as exhausted connections, full disk or an unrestorable backup; the other sets belong to mobile, mail and web."}]);
+
+</script>
+</body>
+</html>

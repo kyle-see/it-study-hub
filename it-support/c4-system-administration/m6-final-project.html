@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>System Administration and IT Infrastructure Services — Final Project, Module 6 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+
+
+
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 4 — System Administration · Module 6 — Final Project</span>
+  <nav><a href="index.html">Course 4</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-what-is-system-administration.html">M1</a><a href="m2-network-infrastructure-services.html">M2</a><a href="m3-software-platform-services.html">M3</a><a href="m4-directory-services.html">M4</a><a href="m5-data-recovery-backup.html">M5</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7.5"/><path d="M10.5 12 16 6.5h4.5M10.5 12 16 17.5h4.5"/><path d="m18.2 4.9 2.3 1.6-2.3 1.6M18.2 15.9l2.3 1.6-2.3 1.6"/></svg></span><div style="min-width:0"><p class="pe">Course 4 &middot; Module 6</p><h1>Final Project</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>write an infrastructure plan covering roles, services, accounts and backups</li><li>produce documentation another administrator could follow</li><li>justify each component by the requirement it serves</li><li>name the single points of failure and what covers each</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 4 facts</span>
+        <div class="kv lfacts"><div class="k">The deliverable</div><div>a design document: scope, requirements, services, accounts, backup, monitoring, rollback.</div><div class="k">Justify everything</div><div>every service names the requirement it serves. An unjustified component is a future mystery for whoever inherits it.</div><div class="k">Failure points</div><div>name each single point of failure and the control that covers it - redundancy, backup, or an accepted risk stated out loud.</div><div class="k">Restore procedure</div><div>write the restore steps, not just the backup schedule. A schedule is a promise; the procedure is the evidence.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Designing for the happy path. The marks are in what happens when a service dies at two in the morning.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="deliverable" class=""><h2>The deliverable is a design document</h2><p class="lede">The capstone of Course 4 is not a server you built. It is a document that plans and justifies a small infrastructure — written so someone else could build or run it.</p>
+    <p>The Final Project asks for a <b>design document</b>. That shape is deliberate: an "
+    "administrator's most reusable artefact is not a machine config, it is the written reasoning —
+    what the system is for, what it consists of, who may touch it, what happens when a piece dies,
+    and how to bring it back. The document has to cover:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Part</th><th>What it contains</th><th>The question it answers</th></tr>
+      <tr><td><b>Scope and requirements</b></td><td>Who the system serves and what it must do</td>
+          <td>Why does this infrastructure exist at all?</td></tr>
+      <tr><td><b>Services and roles</b></td><td>Every service, each tied to a requirement</td>
+          <td>What is running, and what need does it meet?</td></tr>
+      <tr><td><b>Accounts and access</b></td><td>Users, groups, admin roles, least privilege</td>
+          <td>Who can do what, and how is that granted?</td></tr>
+      <tr><td><b><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span> and monitoring</b></td><td>What is copied, where, how often, and what
+          watches it</td><td>How do you know it is healthy, and how do you get data back?</td></tr>
+      <tr><td><b><span class="ac" data-full="Rollback" data-desc="returning a system to its previous known-good state after a change goes wrong. If nobody wrote down how, there is no rollback plan.">Rollback</span> and restore</b></td><td>The written undo and the restore procedure</td>
+          <td>What exactly do you do when the change goes wrong?</td></tr>
+      <tr><td><b>Failure and risk</b></td><td>Single points of failure, risk assessment, <span class="ac" data-full="DR" data-desc="Disaster recovery: restoring systems and data after a disaster; the plan is the written procedure.">DR</span> plan</td>
+          <td>What breaks the whole thing, and what covers it?</td></tr>
+    </table>
+    </div>
+    <div class="big60">
+      <b>The test of a design document:</b> could a competent colleague who has never seen this
+      system follow it, accept it, and run it? If not, it is notes, not a deliverable.
+    </div>
+    </section><section id="requirements" class=""><h2>Start with scope and requirements, and say no to the rest</h2><p class="lede">A requirement is a sentence a design can be tested against. Scope is the list of requirements this project will meet — and, just as important, the list it will not.</p>
+    <p>Before any component is chosen, write down who the system serves and what it must do. A
+    <b>requirement</b> is a claim the finished system can be checked against: "staff can reach the
+    shared file area from the office network", "the nightly backup restores a deleted file within
+    an hour", "the reception printer is available on every weekday". Each one later justifies a
+    component — or shows that a component is not needed.</p>
+    <div class="kv">
+      <div class="k">Scope</div><div>What this design covers: which users, which services, which
+        locations, which failure scenarios. Everything else is explicitly out of scope.</div>
+      <div class="k">Requirement</div><div>A testable statement of need. It names the user, the
+        capability and any constraint (time, network, cost).</div>
+      <div class="k">Constraint</div><div>A limit the design has to respect: budget, existing
+        hardware, a fixed address, a policy, the hours a shop is open.</div>
+      <div class="k">Acceptance</div><div>The final step of the project: proving the delivered
+        system meets the requirements it was designed for. Each requirement becomes a check.</div>
+    </div>
+    <p>A design with no written scope grows forever. Saying "this project does not cover remote
+    access, that is phase two" is not a limitation — it is how the document stays finishable and
+    how acceptance has something definite to judge.</p>
+    </section><section id="services" class=""><h2>Services, accounts and the service catalogue</h2><p class="lede">Every service names the requirement it serves and the account it runs as. Two lists make the design auditable instead of a pile of machines.</p>
+    <h3>The service catalogue</h3>
+    <p>A <b>service catalogue</b> is one row per service: its name, its owner, the requirement it
+    serves and what it depends on. Writing it down exposes the component nobody can justify and
+    the dependency nobody noticed — for example, three services that all rely on the same single
+    name resolver.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Service</th><th>Requirement it serves</th><th>Depends on</th><th>Runs as</th></tr>
+      <tr><td><b>File sharing</b></td><td>Staff can reach the shared area from the office</td>
+          <td>Storage, authentication, network</td><td>Dedicated service account, read/write only
+          on the share</td></tr>
+      <tr><td><b>Directory / authentication</b></td><td>One login for every service</td>
+          <td><span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span>, time</td><td>Directory service account, admin group restricted</td></tr>
+      <tr><td><b>Mail relay</b></td><td>Outbound notifications reach staff</td>
+          <td>DNS, network egress</td><td>Relay account with send-only rights</td></tr>
+      <tr><td><b><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span> job</b></td><td>A deleted file is restorable within the hour</td>
+          <td>Storage, credentials for each service</td><td>Backup account, read access to
+          sources</td></tr>
+    </table>
+    </div>
+    <h3>Accounts and least privilege</h3>
+    <p>For every service ask: what account does it run as, what can that account reach, and does it
+    need to? A service that only reads files should not have an administrator login. People get
+    their own named accounts — never a shared administrator password — and privileged access is
+    the exception, granted to the role that needs it. The joining and leaving checklists from
+    Module 1 are what keep the account list true after the design is accepted.</p>
+    <div class="big60">
+      <b>Justify every component:</b> if a service cannot name the requirement it serves, either
+      the requirement is missing from the scope or the component should not be in the design.
+    </div>
+    <button class="aud" data-audio="audio/c4m6-doc.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 28s</button></section><section id="failures" class=""><h2>Name every single point of failure, and what covers it</h2><p class="lede">The marks of this design are not in the happy path. They are in what happens when a service dies at two in the morning — and every single point of failure gets named.</p>
+    <p>A <b>single point of failure</b> is a component whose failure takes the whole service down.
+    Every design has some: a small office has one router, one internet line, one server. The job
+    is not to pretend otherwise — it is to name each one and say what control covers it, or state
+    plainly that the risk is accepted.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Single point of failure</th><th>What it takes down</th><th>The control that covers
+          it</th></tr>
+      <tr><td><b>The router / gateway</b></td><td><span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span>, <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span>, internet, remote access</td>
+          <td>Documented configuration export and a rebuild procedure; a spare device if the
+          budget allows</td></tr>
+      <tr><td><b>The one server</b></td><td>Every service hosted on it</td>
+          <td>Backups and a written rebuild; a stand-by host for the critical services</td></tr>
+      <tr><td><b>The storage disk</b></td><td>Every file and database on it</td>
+          <td>A backup on different media, off-site — not <span class="ac" data-full="Redundant Array of Independent Disks" data-desc="combining disks for speed, redundancy or both - and RAID is not a backup">RAID</span> alone, because RAID copies
+          deletions</td></tr>
+      <tr><td><b>Power</b></td><td>Every machine at once</td>
+          <td>A <span class="ac" data-full="Uninterruptible Power Supply" data-desc="battery backup that rides out a short outage and allows a clean shutdown">UPS</span> sized for an orderly shutdown; graceful shutdown configured</td></tr>
+      <tr><td><b>One administrator's knowledge</b></td><td>The ability to fix any of the above</td>
+          <td>The design document itself, the runbooks and the rebuild procedures</td></tr>
+    </table>
+    </div>
+    <h3>Redundancy, backup or accepted risk</h3>
+    <p>Each row ends in one of three answers. <b>Redundancy</b> keeps the service running when the
+    part dies (a second disk, a second server, a failover path). <b><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span></b> accepts downtime
+    and gets the data back. <b>Accepted risk</b> says out loud that this house or this shop will
+    live with the outage because the control costs more than the loss — which is a legitimate
+    answer once it is written down, and a hole until it is.</p>
+    <button class="aud" data-audio="audio/c4m6-fail.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 26s</button><div class="game" id="gC4m6Sort"><div class="gtitle"><b>Sort each control by its kind</b></div><p class="ghint">Preventative, detection or recovery? Click a control, then its bucket.</p><div id="c4m6SortHost"></div></div></section><section id="backup" class=""><h2>Backup, monitoring and rollback, written as procedures</h2><p class="lede">A design says what is backed up and what is watched; the runbook says how to restore and undo. Both are deliverables, not appendices.</p>
+    <div class="kv">
+      <div class="k"><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span></div><div>What is copied, how often, to which media and which site —
+        and the retention period. Remember the backup rule: three copies, two media, one off-site,
+        and only a restore proves it.</div>
+      <div class="k">Monitoring</div><div>What is watched on each service and who is alerted:
+        service availability, disk, backups completing, certificate expiry. The design names the
+        detector, not just the metric.</div>
+      <div class="k"><span class="ac" data-full="Rollback" data-desc="returning a system to its previous known-good state after a change goes wrong. If nobody wrote down how, there is no rollback plan.">Rollback</span></div><div>The written undo for every risky change: what state is
+        kept, who can revert it, and how long a revert takes.</div>
+      <div class="k">Restore procedure</div><div>The step-by-step document that brings a service
+        or the data back. Written, reachable by whoever has the access, and tested regularly.</div>
+      <div class="k"><span class="ac" data-full="Runbook" data-desc="the step-by-step document that tells someone how to perform an operational task or restore a service — written so a stranger could follow it.">Runbook</span></div><div>The operational how-to for a recurring task or a recovery
+        — written so a stranger could follow it. The restore procedure is a runbook.</div>
+    </div>
+    <p>The point of writing the restore procedure now is that a backup schedule is only a promise.
+    The procedure is the evidence — and a design that includes it has already answered the worst
+    question a reviewer can ask: "the server died on Saturday. What exactly do you do, in order?"</p>
+    </section><section id="risk" class=""><h2>Risk assessment and the disaster recovery plan</h2><p class="lede">A disaster recovery plan is the operational answer to the worst day. It is built in four steps and tested before it is needed.</p>
+    <p>A <b>disaster recovery plan</b> is the collection of documented procedures for reacting to
+    and recovering from a disaster: what is done before, during and after. It exists to minimise
+    disruption — keep downtime short and prevent significant data loss. <b>Business continuity</b>
+    is the wider idea: keeping the organisation operating during the disruption, not just
+    restoring <span class="ac" data-full="Information Technology" data-desc="using computers, networks and software to get work done - and the job of keeping them working">IT</span> afterwards.</p>
+    <h3>Designing the plan, in four steps</h3>
+    <ol>
+      <li><b>Perform a risk assessment</b> — list what could go wrong, and prioritise by likelihood
+      and impact, so effort goes where a failure hurts most.</li>
+      <li><b>Determine backup and recovery systems</b> — what is protected, how, and how it comes
+      back.</li>
+      <li><b>Determine detection and alert measures, and test the systems</b> — if it fails, who
+      finds out, and does the restore actually work?</li>
+      <li><b>Determine recovery measures</b> — the written steps and the people who take them.</li>
+    </ol>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Measure</th><th>What it is</th><th>Example in a small design</th></tr>
+      <tr><td><b>Preventative</b></td><td>Done before the event, reduces its impact</td>
+          <td>Nightly backup, <span class="ac" data-full="Uninterruptible Power Supply" data-desc="battery backup that rides out a short outage and allows a clean shutdown">UPS</span> with graceful shutdown, patching, a documented rebuild</td></tr>
+      <tr><td><b>Detection</b></td><td>Alerts that the disaster has happened</td>
+          <td><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span>-failed alert, disk-health warning, service-down monitor</td></tr>
+      <tr><td><b>Recovery</b></td><td>Written steps that bring the service back</td>
+          <td>The restore procedure, the rebuild runbook, the rollback plan</td></tr>
+    </table>
+    </div>
+    <p><b>Iteration</b> is the last principle: a plan is design, test, find the failure, revise.
+    A disaster recovery plan that has never been exercised is a document with the same status as
+    an untested backup.</p>
+    <button class="aud" data-audio="audio/c4m6-dr.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 30s</button></section><section id="worked" class=""><h2>A worked example: a design document</h2><p class="lede">The shape this project asks for is a written rebuild kit for a small <span class="ac" data-full="Information Technology" data-desc="using computers, networks and software to get work done - and the job of keeping them working">IT</span> estate — a README, a topology map, per-device runbooks, a change log and a vault for the secrets the docs must not hold.</p>
+    <p>A working example makes the shape concrete. A design document written after a build is as
+    valid a template as one written before it; its pieces map onto this module one for one:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Design document part</th><th>Final-project part</th><th>What it proves</th></tr>
+      <tr><td><b>Overview / README</b></td><td>Scope and the map</td><td>What the system is and
+        how the pieces fit together</td></tr>
+      <tr><td><b>Topology map</b></td><td>Services and single points of failure</td><td>Every
+        component's role, and a "what breaks when X dies" list</td></tr>
+      <tr><td><b>Per-device runbook</b></td><td><span class="ac" data-full="Runbook" data-desc="the step-by-step document that tells someone how to perform an operational task or restore a service — written so a stranger could follow it.">Runbook</span> / restore procedure</td><td>A stranger
+        could rebuild the machine from the steps</td></tr>
+      <tr><td><b>Change log</b></td><td>Change management</td><td>What changed and when, so a
+        regression has a suspect</td></tr>
+      <tr><td><b>Secrets vault</b></td><td>Accounts and secrets</td><td>The docs say where the
+        secret is; the vault holds it — never the document</td></tr>
+    </table>
+    </div>
+    <p>A design document's own history supplies the post-mortem half too: a database backup that
+    went stale because the live file was in a write-ahead mode, the root cause found, and the
+    backup method fixed and written down. That is the same loop this module's project asks for —
+    design, find the gap, fix the procedure, record the reason.</p>
+    </section><section id="handover" class=""><h2>The order of work, and the handover</h2><p class="lede">A project that lands is one that follows a sequence and ends with acceptance. Put the steps in order, write the document, and hand it over.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Stage</th><th>What you produce</th><th>How you know it is done</th></tr>
+      <tr><td><b>1. Requirements and scope</b></td><td>The list of testable requirements and what
+          is out of scope</td><td>Every later component can point at one of them</td></tr>
+      <tr><td><b>2. Services and accounts</b></td><td>The service catalogue and the account
+          list</td><td>Each service names its requirement and its least-privilege account</td></tr>
+      <tr><td><b>3. Failure analysis</b></td><td>The single-points-of-failure table and the
+          controls</td><td>Every point has redundancy, a backup or an accepted risk</td></tr>
+      <tr><td><b>4. <span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span>, monitoring, rollback</b></td><td>The schedules, the detectors and the
+          undo plan</td><td>Every risky change has a written way back</td></tr>
+      <tr><td><b>5. Restore and runbook</b></td><td>The written restore procedure</td><td>Someone
+          else could follow it, and it has been tested</td></tr>
+      <tr><td><b>6. Risk and <span class="ac" data-full="DR" data-desc="Disaster recovery: restoring systems and data after a disaster; the plan is the written procedure.">DR</span> plan</b></td><td>Risk assessment, preventative/detection/recovery
+          measures</td><td>The four steps of the DR plan are all answered</td></tr>
+      <tr><td><b>7. Acceptance and handover</b></td><td>The signed-off document set</td><td>Each
+          requirement is checked against the delivered design</td></tr>
+    </table>
+    </div>
+    <p><b>Acceptance</b> is the final step: proving the delivered system meets the requirements it
+    was designed for. Go back through the requirement list one line at a time and say where the
+    design satisfies it. A requirement with no answer is either a gap to fix or something that
+    should be moved to out-of-scope — and either way, the decision is recorded.</p>
+    <div class="game" id="gC4m6Order"><div class="gtitle"><b>Put the project stages in order</b></div><p class="ghint">Click each stage in the order you would do it.</p><div id="c4m6OrderHost"></div></div></section><section id="recap" class=""><h2>Recap: the Final Project in twelve facts</h2><p class="lede">The lines worth holding without looking. Ninety-five seconds below.</p>
+    <div class="kv">
+      <div class="k">The deliverable</div><div>A design document, not a build: scope, requirements,
+        services, accounts, backup, monitoring, rollback.</div>
+      <div class="k">Justify everything</div><div>Every service names the requirement it serves;
+        a component with no requirement is a future mystery.</div>
+      <div class="k">Scope</div><div>What the design covers and what it does not — acceptance needs
+        something definite to judge.</div>
+      <div class="k">Accounts</div><div>Named accounts, least privilege, no shared admin
+        passwords; service accounts get only what they need.</div>
+      <div class="k">Single points of failure</div><div>Name each one, and answer with redundancy,
+        a backup, or an accepted risk written down.</div>
+      <div class="k">Restore procedure</div><div>The written steps are the evidence; the schedule
+        is only a promise.</div>
+      <div class="k"><span class="ac" data-full="DR" data-desc="Disaster recovery: restoring systems and data after a disaster; the plan is the written procedure.">DR</span> plan</div><div>Risk assessment, backup/recovery, detection/test, recovery
+        measures — and iterate.</div>
+      <div class="k">Acceptance</div><div>Check every requirement against the delivered design,
+        and record the gaps.</div>
+    </div>
+    <div class="game" id="gC4m6Blitz"><div class="gtitle"><b>Fact blitz — twelve questions</b></div><p class="ghint">Ninety-five seconds. Answer, see the right one, keep going.</p><div id="c4m6Blitz"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 15 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 15 cards</b></div><p class="ghint">One question per card: <b>15</b> ask you to define a term, <b>0</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 6 quiz — 20 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 4, Module 6 — Final Project.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c4m6 ---- */
+
+/* ---- project stage order ---- */
+orderGame('#c4m6OrderHost',
+  'Put the Final Project stages in the order you would do them.',
+  ['Write the scope and testable requirements',
+   'List the services and their accounts',
+   'Name each single point of failure and its control',
+   'Write the backup, monitoring and rollback plan',
+   'Write the restore procedure and runbook',
+   'Write the risk assessment and DR plan',
+   'Check acceptance against every requirement and hand over'],
+  'c4m6order');
+
+/* ---- control kind sorter ---- */
+sortGame('#c4m6SortHost',
+  [{id:'prev',name:'Preventative'},{id:'det',name:'Detection'},{id:'rec',name:'Recovery'}],
+  [{t:'A nightly backup of the data',b:'prev'},
+   {t:'A UPS and configured graceful shutdown',b:'prev'},
+   {t:'Patching the operating system',b:'prev'},
+   {t:'An alert when the backup job fails',b:'det'},
+   {t:'A disk-health warning before failure',b:'det'},
+   {t:'A monitor that pages when a service is down',b:'det'},
+   {t:'The written restore procedure',b:'rec'},
+   {t:'The rebuild runbook for a dead host',b:'rec'},
+   {t:'The rollback plan for a bad change',b:'rec'}]);
+
+/* ---- fact blitz ---- */
+blitz('#c4m6Blitz',[
+  {q:'What is the Final Project deliverable?',o:['a design document','a working server rack','a cloud subscription','a firewall rule set'],a:'a design document'},
+  {q:'What must every component in the design do?',o:['name the requirement it serves','use the newest hardware','cost the least money','run on one server'],a:'name the requirement it serves'},
+  {q:'What is a single point of failure?',o:['a component whose loss takes the service down','a duplicate of a critical part','a backup kept off-site','a test that fails during review'],a:'a component whose loss takes the service down'},
+  {q:'Which is a preventative control?',o:['a nightly backup','an alert on a failed job','the restore procedure','a post-mortem report'],a:'a nightly backup'},
+  {q:'Which is a detection control?',o:['a disk-health warning','a UPS with shutdown','a restore runbook','a rebuild procedure'],a:'a disk-health warning'},
+  {q:'Which is a recovery measure?',o:['the written restore procedure','a nightly backup','a disk health warning','a patch schedule'],a:'the written restore procedure'},
+  {q:'What does acceptance mean for the project?',o:['proving the requirements are met','accepting every late feature','signing the budget invoice','choosing a vendor'],a:'proving the requirements are met'},
+  {q:'What is the first step of a DR plan?',o:['perform a risk assessment','test the restore','write the post-mortem','buy the backup tapes'],a:'perform a risk assessment'},
+  {q:'What goes in a post-mortem?',o:['timeline, root cause and actions','the vendor list alone','only the backup schedule','only the team names'],a:'timeline, root cause and actions'},
+  {q:'What is a runbook?',o:['steps a stranger could follow','a list of open risks','a vendor contract','a summary of metrics'],a:'steps a stranger could follow'},
+  {q:'Where do the secrets belong in the design?',o:['in an encrypted vault, not the doc','in the design document appendix','in the source code comments','in the change log'],a:'in an encrypted vault, not the doc'},
+  {q:'What does scope mean in the design?',o:['what the project covers and its limits','the whole company budget','the servers already bought','the vendor warranty period'],a:'what the project covers and its limits'}
+],95,'Twelve facts from the Final Project. Ninety-five seconds.');
+
+flashcards('#cardHost', [{"t": "Disaster recovery plan", "d": "the documented procedures for reacting to, surviving and recovering from a disaster: what is done before, during and after.", "mod": "m6", "cue": "define", "q": "Disaster recovery plan"}, {"t": "Risk assessment", "d": "prioritising what could go wrong by likelihood and impact, so effort goes where a failure would hurt most.", "mod": "m6", "cue": "define", "q": "Risk assessment"}, {"t": "Preventative measure", "d": "anything done before an incident that reduces its impact or downtime: backups, redundancy, patching.", "mod": "m6", "cue": "define", "q": "Preventative measure"}, {"t": "Detection measure", "d": "the alerting or monitoring that tells you a disaster has occurred.", "mod": "m6", "cue": "define", "q": "Detection measure"}, {"t": "Recovery measure", "d": "the written steps that bring the service back after an incident.", "mod": "m6", "cue": "define", "q": "Recovery measure"}, {"t": "Single point of failure", "d": "a component whose failure takes the whole service down; every one in a design should be named, with the control that covers it.", "mod": "m6", "cue": "define", "q": "Single point of failure"}, {"t": "Business continuity", "d": "keeping the organisation operating during a disruption, rather than just restoring IT afterwards.", "mod": "m6", "cue": "define", "q": "Business continuity"}, {"t": "Post-mortem", "d": "the after-action report written once an incident is over: what happened and its timeline, the impact, the root cause, how it was fixed, and what changes so it cannot happen the same way again.", "mod": "m6", "cue": "define", "q": "Post-mortem"}, {"t": "Iteration", "d": "in a plan context, the loop of design, test, find the failure and revise — the point of a DR plan is that it has been exercised, not just written.", "mod": "m6", "cue": "define", "q": "Iteration"}, {"t": "Runbook", "d": "the step-by-step document that tells someone how to perform an operational task or restore a service — written so a stranger could follow it.", "mod": "m6", "cue": "define", "q": "Runbook"}, {"t": "Design document", "d": "the capstone deliverable: scope, requirements, services, accounts, backup, monitoring and rollback, with every component justified by the requirement it serves.", "mod": "m6", "cue": "define", "q": "Design document"}, {"t": "Acceptance", "d": "the final step of a project: proving the delivered system meets the requirements it was designed for.", "mod": "m6", "cue": "define", "q": "Acceptance"}, {"t": "Service catalogue", "d": "the list of services an infrastructure offers, with the owner and the requirement each one serves.", "mod": "m6", "cue": "define", "q": "Service catalogue"}, {"t": "Incident", "d": "an unplanned event that degrades or threatens a service; handled through detection, response, recovery and review.", "mod": "m6", "cue": "define", "q": "Incident"}, {"t": "DR", "d": "Disaster recovery: restoring systems and data after a disaster; the plan is the written procedure.", "mod": "m6", "cue": "define", "q": "DR"}]);
+
+quiz('#quizHost', [{"k": "c4m6q1", "lo": "LO1", "q": "What is the deliverable of the Final Project?", "o": ["a written design document", "a deployed server room with racks", "a cloud subscription plan", "a firewall configuration"], "a": 0, "why": "The capstone is a design document covering scope, requirements, services, accounts, backup, monitoring and rollback."}, {"k": "c4m6q2", "lo": "LO1", "q": "Which section lists each service against its requirement and account?", "o": ["the service catalogue", "the change log for every quarter", "the post-mortem report", "the risk assessment table"], "a": 0, "why": "The catalogue makes the design auditable: every service names its requirement, its dependencies and the account it runs as."}, {"k": "c4m6q3", "lo": "LO1", "q": "What does the rollback plan in a design document describe?", "o": ["the written undo for a risky change", "the budget for spare hardware and tapes", "the list of banned sites for staff", "the order of the project phases"], "a": 0, "why": "Rollback is the written way back to the previous state: what is kept, who can revert and how long it takes."}, {"k": "c4m6q4", "lo": "LO1", "q": "What must be true of a service account in the design?", "o": ["it gets only the access the service needs", "it shares the administrator password with ops", "it is created per user who logs in", "it has domain administrator rights"], "a": 0, "why": "Least privilege: a service that reads files runs as an account that can read files and nothing more."}, {"k": "c4m6q5", "lo": "LO2", "q": "What is the test of a design document?", "o": ["a competent stranger could follow it", "it uses the shortest possible wording", "it is signed by every employee", "it has no appendices at all"], "a": 0, "why": "Documentation is written for someone who has the access and none of the memory; the handover test is whether they can run it."}, {"k": "c4m6q6", "lo": "LO2", "q": "What is a runbook?", "o": ["steps that a stranger could follow", "a summary of the company finances", "a chart of temperatures and load", "a list of vendors and contacts"], "a": 0, "why": "A runbook is the operational how-to for a recurring task or recovery — written so another administrator could execute it."}, {"k": "c4m6q7", "lo": "LO2", "q": "Why must the restore procedure name where the credentials live, not hold them?", "o": ["a document is not a secret store", "the credentials change every hour", "the procedure runs without credentials", "only the vendor may read the password"], "a": 0, "why": "The doc says where the secret is and the vault holds the secret. A password written in a runbook travels with every copy of the runbook."}, {"k": "c4m6q8", "lo": "LO2", "q": "What does acceptance check?", "o": ["each requirement against the delivered design", "the colour scheme and layout of the document", "the vendor's marketing and sales claims", "the number of pages in the final appendix"], "a": 0, "why": "Acceptance goes through the requirement list one by one and confirms the design satisfies each — or records the gap."}, {"k": "c4m6q9", "lo": "LO3", "q": "A database appears in a design but no requirement mentions it. What does that mean?", "o": ["either the scope or the component is wrong", "the database is automatically approved", "the requirements are always optional in a design", "the service catalogue cannot include it"], "a": 0, "why": "Every component names the requirement it serves. No requirement means the scope is missing something or the component should not be there."}, {"k": "c4m6q10", "lo": "LO3", "q": "What is a requirement in this design?", "o": ["a testable need the design can be checked against", "a list of server models that the company likes best", "a vendor quote for all of the recommended hardware", "a promise to deliver the project by a certain date"], "a": 0, "why": "A requirement names the user, the capability and any constraint, so acceptance can test the design line by line."}, {"k": "c4m6q11", "lo": "LO3", "q": "Why does the design state what is out of scope?", "o": ["acceptance needs definite boundaries", "out-of-scope features do not need testing", "the vendor requires a scope note", "it makes the document look shorter"], "a": 0, "why": "A design with no scope grows forever. Saying this project does not cover remote access keeps acceptance judgeable."}, {"k": "c4m6q12", "lo": "LO4", "q": "What is a single point of failure?", "o": ["a part whose failure takes the service down", "a duplicate of every critical part in the rack", "a backup that is kept off-site in a vault", "a test that fails during the final review"], "a": 0, "why": "The router, the one server, the power feed and one administrator's knowledge are classic examples; every one is named with a control."}, {"k": "c4m6q13", "lo": "LO4", "q": "What is the three-way answer for a single point of failure?", "o": ["redundancy, backup or an accepted risk", "ignore it, rename it or delete it quietly", "outsource, audit or sell it", "cache it, mirror it or archive it"], "a": 0, "why": "Each named point is covered by redundancy, by a backup, or by an accepted risk stated out loud."}, {"k": "c4m6q14", "lo": "LO4", "q": "Why is a documented rebuild procedure a control for a single administrator?", "o": ["it keeps the knowledge if the person is away", "it removes the need for any backups at all", "it proves the router is healthy every single morning", "it replaces the need for a second server"], "a": 0, "why": "One administrator's knowledge is a single point of failure; the written document and runbooks are what cover it."}, {"k": "c4m6q15", "lo": "LO4", "q": "Why is RAID alone not the control for a failed storage disk?", "o": ["it keeps the array up but copies deletions", "it is much slower than one single disk drive", "it cannot survive losing even one disk", "it holds no data at all on any disk"], "a": 0, "why": "RAID survives a drive failure, not a deletion, a corruption or ransomware. The backup on other media is the answer to data loss."}, {"k": "c4m6q16", "lo": "LO1", "q": "Which order matches the four steps of designing a DR plan?", "o": ["risk assessment, backup systems, detection and test, recovery", "backup systems, risk assessment, recovery, detection and testing", "recovery, detection, backup systems, risk assessment", "detection, recovery, risk assessment, backup systems"], "a": 0, "why": "Assess the risk first, then choose backup and recovery, set and test detection, then write the recovery measures."}, {"k": "c4m6q17", "lo": "LO1", "q": "Which measure is preventative?", "o": ["a nightly backup of the data", "an alert when a job fails", "the written restore procedure", "the incident post-mortem"], "a": 0, "why": "Preventative measures happen before the event and reduce its impact; detection alerts you, recovery steps bring the service back."}, {"k": "c4m6q18", "lo": "LO2", "q": "What does a post-mortem contain?", "o": ["timeline, root cause and specific actions", "only the names of the people who were involved", "a copy of the vendor contract", "the monthly budget report"], "a": 0, "why": "The notes' list: brief summary, detailed timeline, root cause, resolution, and specific actions so it cannot recur."}, {"k": "c4m6q19", "lo": "LO3", "q": "What is business continuity, as distinct from disaster recovery?", "o": ["keeping operating during the disruption", "restoring every server long afterwards", "buying insurance for the office site", "writing the full incident report"], "a": 0, "why": "Business continuity keeps the organisation working through the event; disaster recovery restores IT afterwards."}, {"k": "c4m6q20", "lo": "LO4", "q": "In a small-office design, the router dies and takes DNS and internet with it. What does a good document do?", "o": ["names it a single point of failure with a control", "removes the router from the network diagram entirely", "marks the risk as somebody else's problem", "adds another requirement about printing"], "a": 0, "why": "The document names the point, names the control (config export, rebuild procedure, spare) or records the accepted risk out loud."}]);
+
+</script>
+</body>
+</html>

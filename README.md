@@ -36,9 +36,8 @@ Support is optional and changes nothing: <https://buymeacoffee.com/kyle.see>.
 ## How this was built
 
 Every page here — the prose, the drills, the generators that build them and the gate that checks them —
-was written by a model running on the author's own machine, under his direction and review: a
-`pi-agent` session driving **DeepSeek-V4.1-Flash-1017** (Unsloth `UD-Q3_K_XL`) served locally through
-**llama-swap**. No Claude, OpenAI or other hosted model wrote any of it. The loop was a person's: he set
+was written by a local AI model running on the author's own machine, under his direction and review.
+No Claude, OpenAI or other hosted model wrote any of it. The loop was a person's: he set
 the syllabus, the house style and the standard a page had to reach, read every page, and sent it back
 until it did. The machines did the typing and the arithmetic, and a gate recomputes the numbers before
 anything is published — which is why the site can promise that a wrong answer is never marked right.

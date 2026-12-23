@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>IT Security: Defense against the digital dark arts — Securing Your Networks, Module 4 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+
+
+
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 5 — IT Security · Module 4 — Securing Your Networks</span>
+  <nav><a href="index.html">Course 5</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-security-threats.html">M1</a><a href="m2-cryptology.html">M2</a><a href="m3-three-as.html">M3</a><a href="m5-defense-in-depth.html">M5</a><a href="m6-security-culture.html">M6</a><a href="m7-ai-workflows.html">M7</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15.5c2.6-8 5.2-10.5 7.6-6s3.6 9 6 9 2.9-2.5 5.4-8.5"/><circle cx="12" cy="19.5" r="1.1"/></svg></span><div style="min-width:0"><p class="pe">Course 5 &middot; Module 4</p><h1>Securing Your Networks</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>explain <span class="ac" data-full="Wi-Fi Protected Access 2" data-desc="the long-standing Wi-Fi encryption standard - PSK at home, Enterprise with RADIUS at work">WPA2</span> and <span class="ac" data-full="Wi-Fi Protected Access 3" data-desc="current Wi-Fi security: replaces the offline-crackable handshake, adds forward secrecy">WPA3</span>, and why <span class="ac" data-full="Wired Equivalent Privacy" data-desc="the broken predecessor to WPA">WEP</span> is unusable</li><li>place a firewall, a proxy and an <span class="ac" data-full="Intrusion Detection System" data-desc="watches traffic and alerts on suspicious patterns; it reports, it does not block">IDS</span>/<span class="ac" data-full="Intrusion Prevention System" data-desc="the same detection placed inline so it can drop traffic - faster, and riskier when wrong">IPS</span> in a network and say what each does</li><li>explain segmentation and a <span class="ac" data-full="Demilitarized Zone" data-desc="a segment for internet-facing servers, isolated so a compromised one is not a foothold inside">DMZ</span></li><li>explain what a <span class="ac" data-full="Virtual Private Network" data-desc="an encrypted tunnel across an untrusted network">VPN</span> protects and what it does not</li><li>harden a wireless network</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 9 facts</span>
+        <div class="kv lfacts"><div class="k">Wireless security</div><div>WEP is broken, <span class="ac" data-full="Wi-Fi Protected Access" data-desc="the encryption standard for wireless networks">WPA</span> is deprecated, WPA2 (<span class="ac" data-full="Advanced Encryption Standard" data-desc="the modern symmetric block cipher: 128-bit blocks and 128, 192 or 256-bit keys, approved for top-secret data.">AES</span>) is the minimum, WPA3 adds forward secrecy and a better handshake.</div><div class="k">Enterprise Wi-Fi</div><div>802.1X with a <span class="ac" data-full="Remote Authentication Dial-In User Service" data-desc="the central server that decides whether a Wi-Fi or VPN user may in, and logs that they did">RADIUS</span> server, so every user has their own credential instead of one shared passphrase.</div><div class="k">Firewall</div><div>filters by rule: address, port, protocol. Stateful tracks connections and allows the replies. Default deny is the posture.</div><div class="k">DMZ</div><div>a segment for services that must be reachable from outside, kept away from the internal network.</div><div class="k">Segmentation</div><div>VLANs and separate networks limit how far an attacker can move. Guest Wi-Fi and <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span> on their own segment is the standard example.</div><div class="k"><span class="ac" data-full="Proxy" data-desc="an intermediary for application traffic that can inspect, cache, filter and log it.">Proxy</span></div><div>an intermediary for application traffic that can cache, filter and log. It is not encryption.</div><div class="k">VPN</div><div>an encrypted tunnel. It protects traffic in transit and nothing on either endpoint.</div><div class="k">IDS and IPS</div><div>detect and alert versus detect and block. Both need tuning or they become noise everyone ignores.</div><div class="k">Hardening checklist</div><div>change defaults, disable <span class="ac" data-full="Wi-Fi Protected Setup" data-desc="a push-button or PIN pairing convenience with known weaknesses; disabled on a hardened network.">WPS</span> and unused services, patch firmware, strong passphrase, enable logging, separate management network.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Hiding the <span class="ac" data-full="Service Set Identifier" data-desc="the Wi-Fi network name devices see and join">SSID</span> or filtering <span class="ac" data-full="Media Access Control" data-desc="a NIC&#x27;s 48-bit hardware address; only meaningful on the local link">MAC</span> addresses and calling it security. Both are trivially bypassed and both are still offered as features.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="hardening" class=""><h2>Hardening, implicit deny and knowing what normal looks like</h2><p class="lede">Hardening is removing the attack surface on purpose. Implicit deny makes the default answer to traffic 'no' — and baselining is how you know later that something changed.</p>
+    <p><b>Network hardening</b> is the process of securing a network by reducing its potential
+    vulnerabilities through configuration changes and specific steps: turn off services nobody
+    uses, change default passwords, patch firmware, close ports that are not needed, and remove
+    accounts that should not exist. <b>Implicit deny</b> is the rule that anything not explicitly
+    permitted or allowed should be denied — a firewall is far easier to secure when it starts
+    from deny-all rather than allow-all.</p>
+    <h3>Baseline, then analyse</h3>
+    <div class="kv">
+      <div class="k">Baselining</div><div>Establish what normal network traffic looks like before
+        you can say what is unusual. The baseline is the reference point for every anomaly.</div>
+      <div class="k"><span class="ac" data-full="Log" data-desc="the ordered record of what a system did and saw.">Log</span> analysis</div><div>Collect firewall logs, authentication logs and
+        application logs, and analyse them for signs of intrusion or malware.</div>
+      <div class="k">Normalisation</div><div>Logs from different devices are formatted differently;
+        normalising puts them in one form so they can be compared.</div>
+      <div class="k">Correlation analysis</div><div>Match events across systems — a suspicious
+        connection in the firewall log, then the same source in the authentication log — to see
+        one incident instead of two unrelated lines.</div>
+      <div class="k">Post-fail analysis</div><div>Investigating how a compromise happened after
+        it is detected: walking the logs backwards to the first foothold.</div>
+    </div>
+    <div class="big60">
+      <b>The posture in one line:</b> deny by default, baseline the normal, and read the logs
+      together rather than one device at a time.
+    </div>
+    </section><section id="switch" class=""><h2>Switch protections: stopping the attacks that stay on the LAN</h2><p class="lede">ARP spoofing, rogue <span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span> and IP spoofing all happen inside one subnet where a router never looks. The switch is where they are stopped.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Feature</th><th>What it does</th><th>The attack it stops</th></tr>
+      <tr><td><b>Flood guard</b></td><td>Limits traffic volume from a port</td>
+          <td>Denial-of-service floods at the access layer</td></tr>
+      <tr><td><b>DHCP snooping</b></td><td>Monitors DHCP traffic on the switch and builds a map
+          of IP addresses to physical ports</td><td>A rogue DHCP server handing out a false
+          gateway or <span class="ac" data-full="Domain Name System" data-desc="translates names a human can read into IP addresses">DNS</span>; also the table <span class="ac" data-full="Dynamic ARP inspection" data-desc="a switch feature that checks ARP packets against the DHCP snooping table and drops the forged ones.">DAI</span> and <span class="ac" data-full="IP source guard" data-desc="a switch feature that filters traffic by source address against the known bindings, blocking IP spoofing.">IPSG</span> rely on</td></tr>
+      <tr><td><b>Dynamic ARP Inspection (DAI)</b></td><td>Intercepts ARP packets and compares
+          their <span class="ac" data-full="Media Access Control" data-desc="a NIC&#x27;s 48-bit hardware address; only meaningful on the local link">MAC</span>-IP bindings with the DHCP snooping table; drops inconsistent ones</td>
+          <td>ARP spoofing and man-in-the-middle attacks on the segment</td></tr>
+      <tr><td><b>IP Source Guard (IPSG)</b></td><td>Filters traffic on a Layer 2 port against the
+          snooping bindings and static bindings</td><td>IP address spoofing</td></tr>
+      <tr><td><b>802.1X</b></td><td>Port-based network access control: no traffic until the device
+          authenticates</td><td>Unauthorised devices on wired or wireless</td></tr>
+    </table>
+    </div>
+    <p>These work together: DHCP snooping builds the truth about who holds which IP on which
+    port, and DAI and IPSG read that truth to reject ARP and IP traffic that contradicts it. A
+    <b>gratuitous ARP</b> — an unsolicited ARP response announcing an address mapping — is the
+    legitimate mechanism ARP spoofing abuses, which is why DAI checks the bindings rather than
+    trusting the announcement.</p>
+    <button class="aud" data-audio="audio/c5m4-hard.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 30s</button></section><section id="wireless" class=""><h2>Wireless security: WEP is dead, WPA2 is the floor, WPA3 is better</h2><p class="lede">Wi-Fi broadcasts into the street. The encryption standard, the handshake and the authentication mode decide whether the street can join or listen.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Standard</th><th>Status</th><th>What it adds or lacked</th></tr>
+      <tr><td><b><span class="ac" data-full="Wired Equivalent Privacy" data-desc="the broken predecessor to WPA">WEP</span></b> — Wired Equivalent Privacy</td><td>Broken — never use</td>
+          <td>Crackable in minutes; its failure is the reason <span class="ac" data-full="Wi-Fi Protected Access" data-desc="the encryption standard for wireless networks">WPA</span> exists</td></tr>
+      <tr><td><b>WPA</b></td><td>Deprecated</td><td>A short-term replacement for WEP-era hardware;
+          keep compatibility, not strength</td></tr>
+      <tr><td><b><span class="ac" data-full="Wi-Fi Protected Access 2" data-desc="the long-standing Wi-Fi encryption standard - PSK at home, Enterprise with RADIUS at work">WPA2</span></b></td><td>The minimum acceptable</td><td><span class="ac" data-full="Advanced Encryption Standard" data-desc="the modern symmetric block cipher: 128-bit blocks and 128, 192 or 256-bit keys, approved for top-secret data.">AES</span> with <span class="ac" data-full="CCMP" data-desc="Counter Mode CBC-MAC Protocol: the AES-based encryption mode in WPA2.">CCMP</span>; the 4-way handshake
+          derives the session key</td></tr>
+      <tr><td><b><span class="ac" data-full="Wi-Fi Protected Access 3" data-desc="current Wi-Fi security: replaces the offline-crackable handshake, adds forward secrecy">WPA3</span></b></td><td>Current</td><td>Forward secrecy and a stronger handshake that
+          resists offline guessing</td></tr>
+    </table>
+    </div>
+    <h3>Personal versus Enterprise</h3>
+    <div class="kv">
+      <div class="k"><span class="ac" data-full="Pre-shared key" data-desc="the shared passphrase used in WPA-Personal networks.">PSK</span> / Personal</div><div>One shared passphrase for every device. Simple, and
+        when one device or person is compromised everyone's key is the same.</div>
+      <div class="k">Enterprise</div><div>802.1X with a <span class="ac" data-full="Remote Authentication Dial-In User Service" data-desc="the central server that decides whether a Wi-Fi or VPN user may in, and logs that they did">RADIUS</span> server: each user has their own
+        credential, and the network can revoke one person without changing the passphrase for
+        everyone else.</div>
+      <div class="k">CCMP</div><div>The AES-based encryption mode used by WPA2 — the reason WPA2
+        is a real upgrade over WPA's original cipher.</div>
+      <div class="k"><span class="ac" data-full="Wi-Fi Protected Setup" data-desc="a push-button or PIN pairing convenience with known weaknesses; disabled on a hardened network.">WPS</span></div><div>Wi-Fi Protected Setup: the push-button/PIN shortcut. The PIN
+        has been attacked, so it should be off.</div>
+    </div>
+    <h3>The hardening checklist</h3>
+    <p>Change the default admin password and firmware settings; disable WPS and unused services;
+    patch the firmware; use WPA2 or WPA3 with a strong passphrase; enable logging; put the
+    management interface on a separate network; and put guest and <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span> devices on their own
+    segment. Two things <b>not</b> on the list, because they are obscurity: hiding the <span class="ac" data-full="Service Set Identifier" data-desc="the Wi-Fi network name devices see and join">SSID</span> and
+    filtering <span class="ac" data-full="Media Access Control" data-desc="a NIC&#x27;s 48-bit hardware address; only meaningful on the local link">MAC</span> addresses. Both are trivially bypassed and both are still offered as features.</p>
+    <button class="aud" data-audio="audio/c5m4-wifi.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 33s</button><div class="game" id="gC5m4Wireless"><div class="gtitle"><b>Match the wireless term to its job</b></div><p class="ghint">Six pairs from the wireless vocabulary.</p><div id="c5m4WirelessHost"></div></div></section><section id="firewalls" class=""><h2>Firewalls, DMZs, bastions and proxies</h2><p class="lede">Where a control sits decides what it can see. A firewall filters packets, a <span class="ac" data-full="Demilitarized Zone" data-desc="a segment for internet-facing servers, isolated so a compromised one is not a foothold inside">DMZ</span> gives outside-facing services a room of their own, and a proxy stands between a client and the internet.</p>
+    <div class="kv">
+      <div class="k">Host-based firewall</div><div>Software on a single machine filtering that
+        machine's own traffic. Catches what the network firewall missed, and protects a host
+        wherever it is.</div>
+      <div class="k">Network firewall</div><div>Filters traffic between segments by rule: source
+        and destination address, port, protocol. <b>Implicit deny</b> is its default posture.</div>
+      <div class="k">Stateful firewall</div><div>Tracks connections: if an inside host opened a
+        connection, the reply from outside is allowed back in automatically; an unsolicited
+        inbound packet is not.</div>
+      <div class="k">DMZ</div><div>A demilitarised zone: a segment for servers that must be
+        reachable from outside, kept away from the internal network so compromising them does
+        not mean reaching the <span class="ac" data-full="Local Area Network" data-desc="one local network - office, floor, home">LAN</span>.</div>
+      <div class="k">Bastion host</div><div>A hardened host exposed to the outside as the only
+        way into a private network — minimal services, monitored, and the first thing to patch.</div>
+      <div class="k"><span class="ac" data-full="Proxy" data-desc="an intermediary for application traffic that can inspect, cache, filter and log it.">Proxy</span></div><div>An intermediary for application traffic; it can inspect,
+        cache, filter and log. A forward proxy serves clients; a reverse proxy stands in front
+        of servers and terminates <span class="ac" data-full="Transport Layer Security" data-desc="encrypts a connection after the TCP handshake completes">TLS</span>.</div>
+    </div>
+    <p>A <span class="ac" data-full="Virtual Private Network" data-desc="an encrypted tunnel across an untrusted network">VPN</span> and a proxy are often confused because both give remote access. A VPN encrypts a
+    tunnel at the network layer and puts the client on the network; a proxy relays application
+    requests and can be reached over an encrypted channel without granting network access. A
+    proxy is also useful for protecting client devices' traffic and can provide remote access
+    without a VPN.</p>
+    </section><section id="segmentation" class=""><h2>Segmentation, VLANs, guest and IoT</h2><p class="lede">One flat network means one compromised device can talk to everything. Segmentation splits it so a failure is contained.</p>
+    <p><b>Network segmentation</b> splits a network into separate parts so a compromised device
+    cannot reach everything. A <b><span class="ac" data-full="Virtual LAN" data-desc="a logical network carved out of a switch, independent of cabling">VLAN</span></b> — virtual local area network — is a logical network
+    carved out of switches, independent of the physical cabling. Traffic on one VLAN does not
+    cross into another unless a router or a firewall rule allows it.</p>
+    <h3>The standard small-office zones</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Segment</th><th>What lives there</th><th>Why it is separate</th></tr>
+      <tr><td><b>Main <span class="ac" data-full="Local Area Network" data-desc="one local network - office, floor, home">LAN</span></b></td><td>Staff computers, servers</td><td>The trusted core, where
+          access to services is needed</td></tr>
+      <tr><td><b>Guest Wi-Fi</b></td><td>Visitors' phones and laptops</td><td>Visitors must not
+          reach internal servers, and their devices are not trusted</td></tr>
+      <tr><td><b><span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span></b></td><td>Cameras, TVs, smart devices</td><td>Devices with weak firmware
+          and no patch story must not reach the LAN or each other</td></tr>
+      <tr><td><b><span class="ac" data-full="Demilitarized Zone" data-desc="a segment for internet-facing servers, isolated so a compromised one is not a foothold inside">DMZ</span></b></td><td>Servers exposed to the internet</td><td>The outward-facing room
+          is separated from the private network</td></tr>
+    </table>
+    </div>
+    <p>The rule that makes segmentation worth the work is that the firewall between the segments
+    actually denies traffic. A "guest network" that can reach the office file share is a different
+    <span class="ac" data-full="Service Set Identifier" data-desc="the Wi-Fi network name devices see and join">SSID</span>, not a segmented network.</p>
+    </section><section id="vpn" class=""><h2>VPN and IPsec: what a tunnel protects, and what it does not</h2><p class="lede">A <span class="ac" data-full="Virtual Private Network" data-desc="an encrypted tunnel across an untrusted network">VPN</span> joins a remote device or network to a private network through an encrypted tunnel. It protects traffic in transit — it is not a security policy for the endpoints.</p>
+    <p>A <b>VPN</b> — virtual private network — lets a remote host or network connect to an
+    internal private network, passing its data over a public channel such as the internet. The
+    traffic is encrypted between the endpoints of the tunnel.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>IPsec mode</th><th>What is encrypted</th><th>What stays visible</th></tr>
+      <tr><td><b>Transport mode</b></td><td>The packet's payload</td><td>The original IP
+          headers</td></tr>
+      <tr><td><b><span class="ac" data-full="Tunnel" data-desc="the encrypted envelope that carries traffic across a network without exposing it.">Tunnel</span> mode</b></td><td>The entire original packet</td><td>Only the new outer
+          IP header of the tunnel</td></tr>
+    </table>
+    </div>
+    <p><b><span class="ac" data-full="IPsec" data-desc="Internet Protocol Security: the IP-layer VPN suite, transport or tunnel mode.">IPsec</span></b> is the IP-layer VPN protocol suite; it encrypts and encapsulates packets and
+    supports both modes. <b>L2TP</b> is a tunnelling protocol often paired with IPsec to carry
+    the tunnel — it supplies no encryption on its own, which is why it is paired.</p>
+    <div class="big60">
+      <b>What a VPN does not do:</b> it does not protect a compromised endpoint, does not stop
+      malware on a device already inside, and does not replace an access policy. It protects the
+      path, not the machine at either end.
+    </div>
+    </section><section id="monitoring" class=""><h2>Sniffing, Wireshark and the IDS/IPS</h2><p class="lede">Packets do not lie. A capture shows exactly what crossed the wire — and an <span class="ac" data-full="Intrusion Detection System" data-desc="watches traffic and alerts on suspicious patterns; it reports, it does not block">IDS</span> watches the same traffic and alerts on what should not be there.</p>
+    <h3>Capturing traffic</h3>
+    <div class="kv">
+      <div class="k">Packet sniffing</div><div>Intercepting network packets in their entirety for
+        analysis — legitimate for a network admin, the method of an on-path attacker.</div>
+      <div class="k">Promiscuous mode</div><div>A network adapter mode where all packets that
+        reach the interface can be viewed, not just the ones addressed to it.</div>
+      <div class="k">Port mirroring</div><div>A switch feature that copies traffic from a port,
+        a range of ports or a whole <span class="ac" data-full="Virtual LAN" data-desc="a logical network carved out of a switch, independent of cabling">VLAN</span> to a specific monitoring port.</div>
+      <div class="k">Monitor mode</div><div>The wireless equivalent: scan channels to see all
+        Wi-Fi traffic being sent by access points and clients.</div>
+    </div>
+    <h3>The tools</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Tool</th><th>What it is</th><th>Why you use it</th></tr>
+      <tr><td><b>tcpdump</b></td><td>Lightweight command-line capture (libpcap)</td>
+          <td>On a server with no <span class="ac" data-full="Graphical User Interface" data-desc="windows, icons and pointers rather than typed commands">GUI</span>; can write captures to a file and read them back</td></tr>
+      <tr><td><b>Wireshark</b></td><td>A graphical capture and analysis tool using libpcap</td>
+          <td>Decodes application protocols, extracts transferred files, filters by protocol —
+          and decrypts a capture if the key is known</td></tr>
+    </table>
+    </div>
+    <p>The tcpdump line to be able to read: timestamp, Layer 3 protocol, the connection quad
+    (source address, source port, destination address, destination port), <span class="ac" data-full="Transmission Control Protocol" data-desc="connection-oriented transport; guarantees order and delivery">TCP</span> flags, sequence and
+    acknowledgement numbers, window size, options and payload size. Wireshark's three-pane
+    layout is the packet list, the layered decode of the selected packet, and its hex and <span class="ac" data-full="American Standard Code for Information Interchange" data-desc="the original 7-bit character table: 128 codes, A is 65, a is 97">ASCII</span>.</p>
+    <h3>IDS and IPS</h3>
+    <p>An <b>IDS</b> — intrusion detection system — monitors traffic and alerts; an <b><span class="ac" data-full="Intrusion Prevention System" data-desc="the same detection placed inline so it can drop traffic - faster, and riskier when wrong">IPS</span></b>
+    detects and blocks inline. A <b><span class="ac" data-full="Network intrusion detection system" data-desc="an IDS placed to monitor a network segment or subnet.">NIDS</span></b> is deployed on a network segment or subnet to watch
+    that segment. Both need tuning or they become noise everyone ignores, and logs feed a
+    <b><span class="ac" data-full="Security information and event management" data-desc="the platform that aggregates logs, normalises them and correlates alerts across the network.">SIEM</span></b> that correlates across devices. Detection without response is a dashboard; a
+    captured packet is evidence.</p>
+    </section><section id="endpoints" class=""><h2>Endpoints: boot, disk, applications and the test</h2><p class="lede">The network controls stop an attacker getting to the machine. The endpoint controls decide whether the machine gives them anything once they arrive.</p>
+    <div class="kv">
+      <div class="k">Secure boot</div><div>Firmware checks the signature of the boot loader so a
+        tampered boot path does not start.</div>
+      <div class="k"><span class="ac" data-full="Trusted Platform Module" data-desc="a chip that stores keys and measurements so the machine can prove what it booted">TPM</span></div><div>The hardware crypto chip that stores keys and measures the
+        boot state — the anchor for full-disk encryption and attestation.</div>
+      <div class="k">Full-disk encryption (<span class="ac" data-full="Full disk encryption" data-desc="encrypting an entire disk so a stolen machine&#x27;s data cannot be read offline.">FDE</span>)</div><div>Encrypts the whole disk so a stolen
+        laptop is a locked box, not a readable drive.</div>
+      <div class="k">Antivirus / <span class="ac" data-full="Endpoint detection and response" data-desc="agent software on endpoints that monitors behaviour, records events and can respond to a suspected compromise.">EDR</span></div><div>Signature and behaviour detection of malware on the
+        endpoint, with EDR adding response and history.</div>
+      <div class="k">Application allow-listing</div><div>Only approved applications may run — the
+        opposite of a blocklist, and much harder to bypass.</div>
+      <div class="k">Vulnerability scan</div><div>A tool finds known weaknesses and missing
+        patches so they can be fixed.</div>
+      <div class="k">Penetration test</div><div>An authorised attempt to actually exploit the
+        system, done by a person, to prove what an attacker could achieve.</div>
+    </div>
+    <p>A vulnerability scan finds the door; a penetration test proves it opens. The scan runs on
+    a schedule and produces a list to patch; the pen test is a point-in-time exercise with an
+    agreed scope and written authorisation.</p>
+    <button class="aud" data-audio="audio/c5m4-net.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 31s</button><div class="game" id="gC5m4Sort"><div class="gtitle"><b>Sort the control by where it lives</b></div><p class="ghint">Network control or host endpoint control? Click an item, then its bucket.</p><div id="c5m4SortHost"></div></div></section><section id="recap" class=""><h2>Recap: securing networks in twelve facts</h2><p class="lede">The lines worth holding without looking. Ninety-five seconds below.</p>
+    <div class="kv">
+      <div class="k">Hardening</div><div>Remove what is not needed, patch firmware, and default to
+        implicit deny.</div>
+      <div class="k">Switch protections</div><div><span class="ac" data-full="Dynamic Host Configuration Protocol" data-desc="hands out IP addresses automatically; the opposite is a static address set by hand">DHCP</span> snooping builds the IP-to-port map; <span class="ac" data-full="Dynamic ARP inspection" data-desc="a switch feature that checks ARP packets against the DHCP snooping table and drops the forged ones.">DAI</span>
+        stops ARP spoofing; IP source guard stops IP spoofing.</div>
+      <div class="k">Wireless standards</div><div><span class="ac" data-full="Wired Equivalent Privacy" data-desc="the broken predecessor to WPA">WEP</span> broken, <span class="ac" data-full="Wi-Fi Protected Access" data-desc="the encryption standard for wireless networks">WPA</span> deprecated, <span class="ac" data-full="Wi-Fi Protected Access 2" data-desc="the long-standing Wi-Fi encryption standard - PSK at home, Enterprise with RADIUS at work">WPA2</span> with <span class="ac" data-full="Advanced Encryption Standard" data-desc="the modern symmetric block cipher: 128-bit blocks and 128, 192 or 256-bit keys, approved for top-secret data.">AES</span>/<span class="ac" data-full="CCMP" data-desc="Counter Mode CBC-MAC Protocol: the AES-based encryption mode in WPA2.">CCMP</span>
+        the minimum, <span class="ac" data-full="Wi-Fi Protected Access 3" data-desc="current Wi-Fi security: replaces the offline-crackable handshake, adds forward secrecy">WPA3</span> better.</div>
+      <div class="k">Enterprise Wi-Fi</div><div>802.1X with <span class="ac" data-full="Remote Authentication Dial-In User Service" data-desc="the central server that decides whether a Wi-Fi or VPN user may in, and logs that they did">RADIUS</span> gives each user a credential;
+        <span class="ac" data-full="Pre-shared key" data-desc="the shared passphrase used in WPA-Personal networks.">PSK</span> uses one shared passphrase.</div>
+      <div class="k">Wireless obscurity</div><div>Hiding the <span class="ac" data-full="Service Set Identifier" data-desc="the Wi-Fi network name devices see and join">SSID</span> and filtering MACs are trivial
+        to bypass; turn <span class="ac" data-full="Wi-Fi Protected Setup" data-desc="a push-button or PIN pairing convenience with known weaknesses; disabled on a hardened network.">WPS</span> off.</div>
+      <div class="k">Firewall & <span class="ac" data-full="Demilitarized Zone" data-desc="a segment for internet-facing servers, isolated so a compromised one is not a foothold inside">DMZ</span></div><div>Stateful rules track connections; a DMZ isolates
+        outward-facing servers; a bastion is the hardened way in.</div>
+      <div class="k">Segmentation</div><div>VLANs and zones keep guest, <span class="ac" data-full="Internet of Things" data-desc="ordinary devices with a network connection - thermostats, cameras, doorbells, and the security problem that follows">IoT</span> and DMZ away from the
+        main <span class="ac" data-full="Local Area Network" data-desc="one local network - office, floor, home">LAN</span>.</div>
+      <div class="k">Detection</div><div>Captures show the truth (tcpdump, Wireshark); <span class="ac" data-full="Intrusion Detection System" data-desc="watches traffic and alerts on suspicious patterns; it reports, it does not block">IDS</span> alerts,
+        <span class="ac" data-full="Intrusion Prevention System" data-desc="the same detection placed inline so it can drop traffic - faster, and riskier when wrong">IPS</span> blocks; a <span class="ac" data-full="Virtual Private Network" data-desc="an encrypted tunnel across an untrusted network">VPN</span> protects the path, not the endpoint.</div>
+    </div>
+    <div class="game" id="gC5m4Blitz"><div class="gtitle"><b>Fact blitz — twelve questions</b></div><p class="ghint">Ninety-five seconds. Answer, see the right one, keep going.</p><div id="c5m4Blitz"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 58 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 58 cards</b></div><p class="ghint">One question per card: <b>45</b> ask you to define a term, <b>13</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 4 quiz — 20 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 5, Module 4 — Securing Your Networks.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c5m4 ---- */
+
+/* ---- wireless matcher ---- */
+matchGame('#c5m4WirelessHost',[
+  {t:'WEP',m:'Broken and crackable in minutes — never use'},
+  {t:'WPA',m:'Short-term replacement, now deprecated'},
+  {t:'WPA2',m:'AES with CCMP — the minimum acceptable'},
+  {t:'WPA3',m:'Forward secrecy and a stronger handshake'},
+  {t:'PSK',m:'One shared passphrase for every device'},
+  {t:'802.1X',m:'Per-user credentials through a RADIUS server'},
+  {t:'CCMP',m:'The AES-based encryption mode in WPA2'},
+  {t:'WPS',m:'The push-button/PIN shortcut — turn it off'}]);
+
+/* ---- control layer sorter ---- */
+sortGame('#c5m4SortHost',
+  [{id:'net',name:'Network control'},{id:'host',name:'Host endpoint control'}],
+  [{t:'A stateful firewall filtering traffic between zones',b:'net'},
+   {t:'A DMZ separating outward-facing servers',b:'net'},
+   {t:'VLANs keeping guest and IoT off the main LAN',b:'net'},
+   {t:'DHCP snooping and Dynamic ARP Inspection',b:'net'},
+   {t:'An IDS watching a network segment',b:'net'},
+   {t:'Secure boot checking the boot loader signature',b:'host'},
+   {t:'Full-disk encryption anchored in the TPM',b:'host'},
+   {t:'Antivirus and application allow-listing',b:'host'},
+   {t:'A vulnerability scan of the installed software',b:'host'}]);
+
+/* ---- fact blitz ---- */
+blitz('#c5m4Blitz',[
+  {q:'Which wireless standard is broken and must not be used?',o:['WEP','WPA','WPA2','WPA3'],a:'WEP'},
+  {q:'Which standard is the minimum acceptable Wi-Fi security?',o:['WPA2','WEP','WPA','SSID hiding'],a:'WPA2'},
+  {q:'What does 802.1X give a network?',o:['port access control with per-user credentials','a faster wireless channel','a shared passphrase for guests','a hidden network name'],a:'port access control with per-user credentials'},
+  {q:'What does implicit deny mean?',o:['anything not permitted is refused','all traffic is allowed by default','the firewall logs everything','only inbound traffic is blocked'],a:'anything not permitted is refused'},
+  {q:'What does a DMZ hold?',o:['servers reachable from outside, kept apart','the backup tapes','the administrator workstation','the guest Wi-Fi only'],a:'servers reachable from outside, kept apart'},
+  {q:'What does an IDS do?',o:['detects and alerts on suspicious traffic','blocks traffic inline','encrypts the whole network','assigns IP addresses'],a:'detects and alerts on suspicious traffic'},
+  {q:'What does an IPS do differently from an IDS?',o:['it blocks the traffic inline','it only logs the traffic','it hides the SSID','it issues certificates'],a:'it blocks the traffic inline'},
+  {q:'What does DHCP snooping protect against?',o:['a rogue DHCP server on the switch','a SYN flood','a weak Wi-Fi passphrase','a stolen laptop'],a:'a rogue DHCP server on the switch'},
+  {q:'What does DAI protect against?',o:['ARP spoofing on the LAN','DNS cache poisoning','password guessing','SQL injection'],a:'ARP spoofing on the LAN'},
+  {q:'What does a VPN protect?',o:['traffic in transit through a tunnel','the endpoint against malware','every application on the host','the physical building'],a:'traffic in transit through a tunnel'},
+  {q:'Which IPsec mode encrypts the whole packet?',o:['tunnel mode','transport mode','promiscuous mode','monitor mode'],a:'tunnel mode'},
+  {q:'What does Wireshark need to decode encrypted traffic?',o:['the encryption key','a RADIUS server','the SSID','a TPM chip'],a:'the encryption key'}
+],95,'Twelve facts from securing networks. Ninety-five seconds.');
+
+flashcards('#cardHost', [{"t": "Network hardening", "d": "reducing a network's vulnerabilities by removing services, tightening configuration and disabling the unnecessary.", "mod": "m4", "cue": "define", "q": "Network hardening"}, {"t": "Implicit deny", "d": "the default-deny rule: anything not explicitly permitted is refused.", "mod": "m4", "cue": "define", "q": "Implicit deny"}, {"t": "Network segmentation", "d": "splitting a network into separate parts so a compromised device cannot reach everything.", "mod": "m4", "cue": "define", "q": "Network segmentation"}, {"t": "VLAN (Virtual Local Area Network)", "d": "a logical network carved out of switches, independent of the physical cabling.", "mod": "m4", "cue": "define", "q": "VLAN (Virtual Local Area Network)", "x": "VLAN = Virtual LAN"}, {"t": "DMZ (Demilitarized Zone)", "d": "a segment for servers that must be reachable from outside, kept apart from the internal network.", "mod": "m4", "cue": "define", "q": "DMZ (Demilitarized Zone)", "x": "DMZ = Demilitarized Zone"}, {"t": "Bastion host", "d": "a hardened host exposed to the outside as the only way in to a private network, which is monitored and kept minimal.", "mod": "m4", "cue": "define", "q": "Bastion host"}, {"t": "Host-based firewall", "d": "firewall software running on a machine that filters that machine's own traffic.", "mod": "m4", "cue": "define", "q": "Host-based firewall"}, {"t": "Proxy", "d": "an intermediary for application traffic that can inspect, cache, filter and log it.", "mod": "m4", "cue": "define", "q": "Proxy"}, {"t": "Reverse proxy", "d": "a proxy on the server side that hides backends and terminates TLS for them.", "mod": "m4", "cue": "define", "q": "Reverse proxy"}, {"t": "Tunnel", "d": "the encrypted envelope that carries traffic across a network without exposing it.", "mod": "m4", "cue": "define", "q": "Tunnel"}, {"t": "L2TP (Layer 2 Tunneling Protocol)", "d": "a tunnelling protocol that has no encryption of its own and is paired with IPsec.", "mod": "m4", "cue": "define", "q": "L2TP (Layer 2 Tunneling Protocol)"}, {"t": "Wireless security", "d": "protecting radio traffic from eavesdropping and unauthorised access: WEP broken, WPA deprecated, WPA2 the minimum, WPA3 newer.", "mod": "m4", "cue": "define", "q": "Wireless security"}, {"t": "Wired Equivalent Privacy (WEP)", "d": "the original Wi-Fi encryption; broken years ago and must not be used.", "mod": "m4", "cue": "define", "q": "WEP", "x": "WEP = Wired Equivalent Privacy"}, {"t": "Wi-Fi Protected Access (WPA)", "d": "the short-term replacement for WEP; deprecated in favour of WPA2.", "mod": "m4", "cue": "define", "q": "WPA", "x": "WPA = Wi-Fi Protected Access"}, {"t": "Wi-Fi Protected Access 2 (WPA2)", "d": "Wi-Fi security based on AES. Personal mode uses a shared passphrase; Enterprise mode uses 802.1X with a RADIUS server.", "mod": "m4", "cue": "define", "q": "WPA2", "x": "WPA2 = Wi-Fi Protected Access 2"}, {"t": "Wi-Fi Protected Access 3 (WPA3)", "d": "the current Wi-Fi standard: better handshake, forward secrecy, protected management frames.", "mod": "m4", "cue": "define", "q": "WPA3", "x": "WPA3 = Wi-Fi Protected Access 3"}, {"t": "Wi-Fi Protected Setup (WPS)", "d": "a push-button or PIN pairing convenience with known weaknesses; disabled on a hardened network.", "mod": "m4", "cue": "define", "q": "WPS", "x": "WPS = Wi-Fi Protected Setup"}, {"t": "CCMP (Counter Mode CBC-MAC Protocol)", "d": "the AES-based encryption mode in WPA2.", "mod": "m4", "cue": "define", "q": "CCMP (Counter Mode CBC-MAC Protocol)", "x": "CBC = Cipher block chaining · MAC = Media Access Control"}, {"t": "Four-way handshake", "d": "the WPA exchange that confirms both sides hold the shared key and derives the session keys.", "mod": "m4", "cue": "define", "q": "Four-way handshake"}, {"t": "Pre-shared key (PSK)", "d": "the shared passphrase used in WPA-Personal networks.", "mod": "m4", "cue": "define", "q": "PSK", "x": "PSK = Pre-shared key"}, {"t": "Flood guard", "d": "a control that detects and drops traffic patterns used in denial-of-service attacks.", "mod": "m4", "cue": "define", "q": "Flood guard"}, {"t": "DHCP snooping", "d": "a switch feature that tracks DHCP leases and only allows DHCP replies from trusted ports; it also builds the IP-to-port map other protections use.", "mod": "m4", "cue": "define", "q": "DHCP snooping", "x": "DHCP = Dynamic Host Configuration Protocol"}, {"t": "Dynamic ARP inspection (DAI)", "d": "a switch feature that checks ARP packets against the DHCP snooping table and drops the forged ones.", "mod": "m4", "cue": "define", "q": "DAI", "x": "DAI = Dynamic ARP inspection"}, {"t": "IP source guard (IPSG)", "d": "a switch feature that filters traffic by source address against the known bindings, blocking IP spoofing.", "mod": "m4", "cue": "define", "q": "IPSG", "x": "IPSG = IP source guard"}, {"t": "Packet sniffing", "d": "capturing network packets and reading them for analysis.", "mod": "m4", "cue": "define", "q": "Packet sniffing"}, {"t": "Promiscuous mode", "d": "a network adapter mode that captures all traffic it sees, not only packets addressed to it.", "mod": "m4", "cue": "define", "q": "Promiscuous mode"}, {"t": "Port mirroring", "d": "a switch feature that copies traffic from one port or VLAN to a monitoring port.", "mod": "m4", "cue": "define", "q": "Port mirroring"}, {"t": "Monitor mode", "d": "a wireless adapter mode that captures radio traffic from all access points, not just the one it is joined to.", "mod": "m4", "cue": "define", "q": "Monitor mode"}, {"t": "tcpdump", "d": "a command-line packet capture utility that writes captures to a file and can read them back.", "mod": "m4", "cue": "define", "q": "tcpdump"}, {"t": "Wireshark", "d": "a graphical packet capture and analysis tool with protocol decoders and display filters.", "mod": "m4", "cue": "define", "q": "Wireshark"}, {"t": "Intrusion detection system (IDS)", "d": "a system that watches traffic or activity for suspicious patterns and alerts; it does not block.", "mod": "m4", "cue": "define", "q": "IDS", "x": "IDS = Intrusion Detection System"}, {"t": "Intrusion prevention system (IPS)", "d": "an IDS placed inline that can drop the traffic it recognises as malicious.", "mod": "m4", "cue": "define", "q": "IPS", "x": "IPS = Intrusion Prevention System"}, {"t": "Network intrusion detection system (NIDS)", "d": "an IDS placed to monitor a network segment or subnet.", "mod": "m4", "cue": "define", "q": "NIDS", "x": "NIDS = Network intrusion detection system"}, {"t": "Log analysis", "d": "collecting logs from different network and client devices and analysing them automatically for attacks or misbehaviour.", "mod": "m4", "cue": "define", "q": "Log analysis"}, {"t": "Normalization (logs)", "d": "converting logs from different devices into one common format before they can be compared.", "mod": "m4", "cue": "define", "q": "Normalization (logs)"}, {"t": "Correlation analysis", "d": "matching events across different systems' logs to see one incident in pieces.", "mod": "m4", "cue": "define", "q": "Correlation analysis"}, {"t": "Baseline", "d": "a record of what normal traffic or behaviour looks like, so unusual becomes visible.", "mod": "m4", "cue": "define", "q": "Baseline"}, {"t": "Vulnerability scanner", "d": "a tool that probes systems for known weaknesses and misconfigurations.", "mod": "m4", "cue": "define", "q": "Vulnerability scanner"}, {"t": "Penetration test", "d": "an authorised simulated attack that tests the controls rather than looking for them.", "mod": "m4", "cue": "define", "q": "Penetration test"}, {"t": "Secure boot", "d": "firmware that only starts a bootloader the signed platform key approves.", "mod": "m4", "cue": "define", "q": "Secure boot"}, {"t": "Full disk encryption (FDE)", "d": "encrypting an entire disk so a stolen machine's data cannot be read offline.", "mod": "m4", "cue": "define", "q": "FDE", "x": "FDE = Full disk encryption"}, {"t": "Antivirus software", "d": "software that watches files and behaviour for known malware patterns.", "mod": "m4", "cue": "define", "q": "Antivirus software"}, {"t": "Application allow-listing", "d": "only approved applications may run on a machine.", "mod": "m4", "cue": "define", "q": "Application allow-listing"}, {"t": "Host hardening", "d": "reducing a host's attack surface: defaults changed, services removed, ports closed, logging on.", "mod": "m4", "cue": "define", "q": "Host hardening"}, {"t": "VLAN", "d": "Virtual Local Area Network: a logical network carved out of switches.", "mod": "m4", "cue": "expand", "q": "What does VLAN stand for?", "a": "Virtual LAN"}, {"t": "DMZ", "d": "The segment where internet-facing servers live, apart from the internal network.", "mod": "m4", "cue": "expand", "q": "What does DMZ stand for?", "a": "Demilitarized Zone"}, {"t": "WEP", "d": "Broken Wi-Fi encryption, never use it.", "mod": "m4", "cue": "expand", "q": "What does WEP stand for?", "a": "Wired Equivalent Privacy"}, {"t": "WPA", "d": "The short-term WEP replacement, now deprecated.", "mod": "m4", "cue": "expand", "q": "What does WPA stand for?", "a": "Wi-Fi Protected Access"}, {"t": "WPA2", "d": "AES-based Wi-Fi security; Personal uses a PSK, Enterprise uses 802.1X.", "mod": "m4", "cue": "expand", "q": "What does WPA2 stand for?", "a": "Wi-Fi Protected Access 2"}, {"t": "WPA3", "d": "The current standard, better handshake and forward secrecy.", "mod": "m4", "cue": "expand", "q": "What does WPA3 stand for?", "a": "Wi-Fi Protected Access 3"}, {"t": "WPS", "d": "The convenient pairing feature that should be disabled.", "mod": "m4", "cue": "expand", "q": "What does WPS stand for?", "a": "Wi-Fi Protected Setup"}, {"t": "PSK", "d": "The shared passphrase in WPA-Personal.", "mod": "m4", "cue": "expand", "q": "What does PSK stand for?", "a": "Pre-shared key"}, {"t": "CCMP", "d": "Counter Mode CBC-MAC Protocol: the AES-based encryption mode in WPA2.", "mod": "m4", "cue": "define", "q": "CCMP"}, {"t": "DAI", "d": "Checks ARP against the DHCP snooping table.", "mod": "m4", "cue": "expand", "q": "What does DAI stand for?", "a": "Dynamic ARP inspection"}, {"t": "IPSG", "d": "Filters traffic by source address against known bindings.", "mod": "m4", "cue": "expand", "q": "What does IPSG stand for?", "a": "IP source guard"}, {"t": "IDS", "d": "Watches and alerts, does not block.", "mod": "m4", "cue": "expand", "q": "What does IDS stand for?", "a": "Intrusion Detection System"}, {"t": "IPS", "d": "Detection placed inline so it can drop traffic.", "mod": "m4", "cue": "expand", "q": "What does IPS stand for?", "a": "Intrusion Prevention System"}, {"t": "NIDS", "d": "An IDS watching a network segment.", "mod": "m4", "cue": "expand", "q": "What does NIDS stand for?", "a": "Network intrusion detection system"}]);
+
+quiz('#quizHost', [{"k": "c5m4q1", "lo": "LO1", "q": "Why is WEP unusable on a network?", "o": ["it can be cracked in minutes", "it is too slow for phones", "it only works on wired LANs", "it uses AES with a very long key size"], "a": 0, "why": "WEP's keys are recoverable almost immediately; WPA was created to replace it, and WPA2 is now the floor."}, {"k": "c5m4q2", "lo": "LO1", "q": "What does WPA3 add over WPA2?", "o": ["forward secrecy and a stronger handshake", "a shorter minimum passphrase length for users", "MAC address filtering for clients", "the removal of encryption entirely"], "a": 0, "why": "WPA3 uses a handshake that resists offline guessing and gives forward secrecy, on top of WPA2's AES/CCMP."}, {"k": "c5m4q3", "lo": "LO1", "q": "What is the difference between WPA2 Personal and Enterprise?", "o": ["Enterprise uses 802.1X and a RADIUS server", "Personal encrypts and Enterprise does not", "Enterprise uses WEP for compatibility", "Personal needs a per-user certificate on every device"], "a": 0, "why": "Personal uses one shared passphrase; Enterprise authenticates each user through 802.1X with RADIUS."}, {"k": "c5m4q4", "lo": "LO1", "q": "Why is hiding the SSID not wireless security?", "o": ["the network name still travels in traffic", "it breaks WPA2 encryption for every client", "it allows any device to join the network", "it disables the RADIUS server for guests"], "a": 0, "why": "Clients reveal the network name in their probe requests; hiding it is obscurity and is trivially bypassed."}, {"k": "c5m4q5", "lo": "LO2", "q": "What does a stateful firewall do?", "o": ["tracks connections and allows the replies back", "checks only the packet's source address field", "encrypts every packet that it forwards", "replaces the need for a DMZ completely"], "a": 0, "why": "Stateful inspection remembers open connections, so return traffic is allowed while unsolicited inbound packets are refused."}, {"k": "c5m4q6", "lo": "LO2", "q": "What is the difference between an IDS and an IPS?", "o": ["an IDS alerts, an IPS blocks inline", "an IDS blocks, an IPS only logs", "an IDS encrypts, an IPS decrypts", "an IDS is wireless, an IPS is wired"], "a": 0, "why": "Detection alerts and leaves the decision to a person; prevention sits inline and drops the traffic."}, {"k": "c5m4q7", "lo": "LO2", "q": "What does a proxy do that a VPN does not?", "o": ["relays application traffic and can filter it", "encrypts all of the traffic at the IP layer", "assigns the client a new network address", "gives full access to the whole internal LAN"], "a": 0, "why": "A proxy works at the application layer and can inspect, cache and log requests without joining the network."}, {"k": "c5m4q8", "lo": "LO2", "q": "What does a host-based firewall protect?", "o": ["the traffic on that single machine", "every host on the same subnet", "the traffic between two offices", "the wireless access point and its clients"], "a": 0, "why": "It runs on the host and filters its own traffic — a second line behind the network firewall."}, {"k": "c5m4q9", "lo": "LO3", "q": "What is a DMZ?", "o": ["a separate segment for outside-facing servers", "the main office local area network for staff", "a backup network used only at night", "the firewall's default-deny policy"], "a": 0, "why": "A DMZ holds servers that must be reachable from outside, kept apart so compromising them does not reach the LAN."}, {"k": "c5m4q10", "lo": "LO3", "q": "Why is one flat network risky?", "o": ["one compromised device can reach everything", "it is much harder to buy the right switches for", "it cannot run WPA2 encryption on the flat LAN", "it uses far too many IP addresses on the network"], "a": 0, "why": "Segmentation limits how far an attacker can move; guest and IoT devices get their own zones for that reason."}, {"k": "c5m4q11", "lo": "LO3", "q": "What makes a guest network actually segmented?", "o": ["firewall rules that deny traffic to the LAN", "a different SSID and a different network name", "a shorter DHCP lease time for guest devices", "using WPA3 on the guest SSID and main SSID"], "a": 0, "why": "A separate SSID without a firewall rule denying access to the internal network is a name, not a separation."}, {"k": "c5m4q12", "lo": "LO3", "q": "Why does an IoT segment matter in a small office?", "o": ["those devices patch rarely and need little", "they use more bandwidth than the office phones", "they cannot use normal DHCP addresses at all", "they always run Linux and cannot be stopped"], "a": 0, "why": "Weak firmware and no patch story make IoT devices a soft entry point, so they are kept away from the LAN."}, {"k": "c5m4q13", "lo": "LO4", "q": "What does a VPN protect?", "o": ["traffic in transit between the endpoints", "the machines at either end from malware attacks", "every account on the internal network", "the physical security of the office"], "a": 0, "why": "It encrypts the path. A compromised endpoint on either side is outside what the tunnel can fix."}, {"k": "c5m4q14", "lo": "LO4", "q": "Which IPsec mode encrypts the whole original packet?", "o": ["tunnel mode", "transport mode", "promiscuous mode", "monitor mode"], "a": 0, "why": "Tunnel mode wraps the entire packet in a new IP header; transport mode encrypts only the payload."}, {"k": "c5m4q15", "lo": "LO4", "q": "Why is L2TP paired with IPsec?", "o": ["L2TP supplies no encryption on its own", "L2TP is much faster without it in place", "IPsec replaces the need for any tunnel at all", "L2TP only works on wireless networks"], "a": 0, "why": "L2TP creates the tunnel but does not encrypt it; IPsec provides the encryption."}, {"k": "c5m4q16", "lo": "LO4", "q": "What does a VPN not give you?", "o": ["security for a compromised endpoint", "an encrypted tunnel over the internet", "a connection to the private network", "protection of traffic in transit"], "a": 0, "why": "The tunnel covers the path, not the machine; an endpoint already infected is still infected when it connects."}, {"k": "c5m4q17", "lo": "LO5", "q": "Which is part of hardening a wireless network?", "o": ["disable WPS and patch the firmware", "hide the SSID and filter every client MAC", "use WEP for older devices", "turn off logging to save space"], "a": 0, "why": "WPS off, firmware patched, WPA2/WPA3 with a strong passphrase, logging on. SSID hiding and MAC filtering are obscurity."}, {"k": "c5m4q18", "lo": "LO5", "q": "What does DHCP snooping build?", "o": ["a map of IP addresses to switch ports", "a list of allowed wireless SSIDs for the site", "an audit of every password attempt on the LAN", "a full copy of the switch routing table"], "a": 0, "why": "It tracks DHCP assignments so DAI and IP source guard can validate ARP and IP traffic against that binding table."}, {"k": "c5m4q19", "lo": "LO5", "q": "What does normalising log data do?", "o": ["puts unlike log formats in one comparable form", "encrypts the logs at rest on every device", "deletes duplicate log entries from the store", "turns the logs into alerts without any rules"], "a": 0, "why": "Firewall, authentication and application logs use different formats; normalisation lets correlation compare them."}, {"k": "c5m4q20", "lo": "LO5", "q": "What is the difference between a vulnerability scan and a pen test?", "o": ["a scan finds weaknesses, a pen test exploits them", "a scan exploits weaknesses, a pen test lists them", "a scan is manual, a pen test automated", "there is no difference, both are automated"], "a": 0, "why": "A scan finds known weaknesses on a schedule; a pen test is an authorised human attempt to prove what an attacker could do."}]);
+
+</script>
+</body>
+</html>

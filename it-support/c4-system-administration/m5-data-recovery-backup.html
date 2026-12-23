@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>System Administration and IT Infrastructure Services — Data Recovery and Backup, Module 5 (study)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  
+  --stone-50:#faf7f2;  --stone-100:#f3ede3; --stone-150:#ebe3d4;
+  --stone-200:#ddd1bd; --stone-300:#c5b69c; --stone-400:#a3917a;
+  --stone-500:#7a6a55; --stone-600:#594c3c; --stone-700:#423829;
+  --stone-800:#2c241a; --stone-900:#1a1410;
+  --amber-300:#f0c34a; --amber-400:#e5a82b; --amber-500:#c4881a; --amber-600:#9c690e;
+  --orange-400:#d96a3b; --orange-500:#b9501f; --orange-600:#8f3a13;
+  --rust:#a04020; --moss:#5a6b3c;
+  --paper:#faf7f2; --paper-2:#f3ede3; --paper-3:#ebe3d4;
+  --ink:#2c241a;
+
+  
+  --display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+
+  
+  --bg:#0f0a07;
+  --bg-grad:linear-gradient(180deg,#1a1410 0%,#0f0a07 100%);
+  --surface:#1a1410;
+  --surface-2:#221a13;
+  --surface-3:#2c241a;
+  --text:#f3ede3;
+  --text-strong:#faf7f2;
+  --text-dim:#c5b69c;
+  --text-mute:#a3917a;
+  --rule:rgba(240,195,74,0.16);
+  --rule-2:rgba(240,195,74,0.30);
+  --accent:var(--amber-400);
+  --accent-bright:var(--amber-300);
+  --accent-on:#1a1410;
+  --fill:var(--amber-400);
+  --on-fill:#1a1410;
+  --accent-2:var(--orange-400);
+  --good:var(--moss);
+  --good-bright:#8fae63;
+  --bad:var(--rust);
+  --bad-bright:#c9553a;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+  --shadow-sm:0 2px 10px rgba(0,0,0,0.35);
+  --tint-accent:rgba(240,195,74,0.09);
+  --tint-good:rgba(90,107,60,0.18);
+  --tint-bad:rgba(160,64,32,0.18);
+  --tint-2:rgba(217,106,59,0.12);
+  --code-bg:#221a13;
+}
+
+html[data-theme="light"]{
+  --bg:#faf7f2;
+  --bg-grad:linear-gradient(180deg,#f3ede3 0%,#faf7f2 100%);
+  --surface:#ffffff;
+  --surface-2:#f3ede3;
+  --surface-3:#ebe3d4;
+  --text:var(--ink);
+  --text-strong:#1a1410;
+  
+  --text-dim:#423829;
+  --text-mute:#594c3c;
+  --rule:rgba(67,53,35,0.14);
+  --rule-2:rgba(67,53,35,0.28);
+  
+  --accent:#7d4f06;
+  --accent-bright:#5f3b04;
+  --accent-on:#ffffff;
+  --fill:#7d4f06;
+  --on-fill:#ffffff;
+  --accent-2:var(--orange-500);
+  --good:var(--moss);
+  --good-bright:#4d6a2f;
+  --bad:var(--rust);
+  --bad-bright:#8b3212;
+  --shadow:0 8px 28px rgba(67,53,35,0.13);
+  --shadow-sm:0 1px 4px rgba(67,53,35,0.10);
+  --tint-accent:rgba(196,136,26,0.10);
+  --tint-good:rgba(90,107,60,0.12);
+  --tint-bad:rgba(160,64,32,0.10);
+  --tint-2:rgba(185,80,31,0.08);
+  --code-bg:#f3ede3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--sans);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 50% -20%,rgba(240,195,74,0.055),transparent 70%);
+  background-repeat:no-repeat;
+}
+
+
+.topbar{
+  position:sticky;top:0;z-index:60;background:var(--bg-grad);
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;flex-wrap:wrap;
+}
+.mark{display:flex;gap:4px;flex:none;align-items:center}
+.mark i{width:3px;height:15px;border-radius:2px;display:block;background:var(--amber-400)}
+.mark i:nth-child(2){background:var(--orange-400);height:11px}
+.mark i:nth-child(3){background:var(--rust);height:7px}
+.topbar .title{font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text-strong);letter-spacing:-.01em}
+.topbar nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  font-size:12.5px;color:var(--text-dim);text-decoration:none;
+  padding:5px 10px;border-radius:6px;transition:all .15s;
+}
+.topbar nav a:hover{background:var(--surface-3);color:var(--accent-bright)}
+.topbar nav a.on{background:var(--tint-accent);color:var(--accent-bright);font-weight:600}
+#themeBtn{
+  background:var(--surface-3);color:var(--text-dim);border:1px solid var(--rule);
+  border-radius:6px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;
+}
+#themeBtn:hover{color:var(--accent-bright);border-color:var(--rule-2)}
+
+main{max-width:1080px;margin:0 auto;padding:30px 20px 100px}
+
+
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:14px;
+  padding:24px 26px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);
+  scroll-margin-top:80px;
+}
+h2{
+  margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;line-height:1.25;
+}
+h3{
+  font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);margin:28px 0 9px;
+  padding-bottom:6px;border-bottom:1px solid var(--rule);
+}
+h4{font-size:13.5px;font-weight:600;margin:16px 0 6px;color:var(--text-strong)}
+p{margin:10px 0}
+.lede{color:var(--text-dim);font-size:13.5px;margin:0 0 20px;max-width:84ch;line-height:1.6}
+strong,b{color:var(--text-strong)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{color:var(--accent-bright);border-bottom-color:var(--accent)}
+sup{font-size:.72em}
+hr{height:1px;background:var(--rule);margin:22px 0;border:0}
+
+
+.big60{
+  background:var(--tint-accent);border-left:3px solid var(--amber-400);
+  border-radius:0 10px 10px 0;padding:14px 18px;font-size:14px;margin:16px 0;
+  color:var(--text);
+}
+.big60.g{background:var(--tint-good);border-left-color:var(--moss)}
+.big60.r{background:var(--tint-bad);border-left-color:var(--rust)}
+.big60.y{background:var(--tint-accent);border-left-color:var(--amber-300)}
+.big60.p{background:var(--tint-2);border-left-color:var(--orange-400)}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:500;padding:4px 10px;
+  border-radius:99px;background:var(--surface-3);border:1px solid var(--rule);
+  color:var(--text-dim);
+}
+.chip.b,.chip.y{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+.chip.g{background:var(--tint-good);color:var(--good-bright);border-color:var(--rule-2)}
+.chip.r{background:var(--tint-bad);color:var(--bad-bright);border-color:var(--rule-2)}
+.chip.p{background:var(--tint-2);color:var(--accent-2);border-color:var(--rule-2)}
+
+
+button{
+  font:inherit;cursor:pointer;border:none;border-radius:7px;
+  padding:8px 16px;font-weight:600;font-size:13px;transition:all .15s;
+}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--fill);color:var(--on-fill)}
+.primary:hover:not(:disabled){background:var(--amber-300)}
+.secondary{background:var(--surface-3);color:var(--text);border:1px solid var(--rule)}
+.secondary:hover:not(:disabled){border-color:var(--rule-2);color:var(--accent-bright)}
+.ghost{background:transparent;color:var(--text-mute);padding:6px 10px;font-size:12px}
+.ghost:hover{background:var(--surface-3);color:var(--text)}
+.rowbtns{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+
+.rowbtns button.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+
+code,.mono{
+  font-family:var(--mono);font-size:12.5px;background:var(--code-bg);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px;color:var(--accent-bright);
+}
+.mono{white-space:nowrap}
+
+
+.ac{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--accent-bright)}
+
+.actip{
+  position:fixed;left:0;top:0;z-index:200;pointer-events:none;display:none;
+  max-width:min(320px,calc(100vw - 16px));
+  background:var(--stone-900);color:var(--stone-100);
+  font-family:var(--sans);font-size:11.5px;font-weight:400;line-height:1.45;
+  padding:8px 11px;border-radius:8px;text-align:left;
+  box-shadow:0 4px 16px rgba(0,0,0,.55);border:1px solid rgba(240,195,74,0.30);
+}
+.actip.on{display:block}
+.actip b{color:var(--amber-300);font-weight:600}
+
+
+.tbl-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:0}
+th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;text-align:left;padding:10px 13px;
+  border-bottom:1px solid var(--rule-2);background:var(--surface-2);white-space:nowrap;
+}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td,table tr:hover td{background:var(--surface-2)}
+td b,th b{color:var(--text-strong)}
+
+
+.kv{display:grid;grid-template-columns:160px 1fr;gap:9px 18px;font-size:13px;margin:14px 0}
+.kv .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;padding-top:2px;
+}
+.src{font-size:11.5px;color:var(--text-mute);font-style:italic}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  border-radius:99px;padding:2px 8px;vertical-align:middle;border:1px solid var(--rule);
+}
+.tag.b,.tag.y{background:var(--tint-accent);color:var(--accent-bright)}
+.tag.g{background:var(--tint-good);color:var(--good-bright)}
+.tag.r{background:var(--tint-bad);color:var(--bad-bright)}
+.tag.p{background:var(--tint-2);color:var(--accent-2)}
+
+
+.stack{display:flex;flex-direction:column;gap:6px;margin:16px 0}
+.band{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--rule);
+  border-left:3px solid var(--amber-400);border-radius:8px;
+  padding:10px 15px;background:var(--surface-2);
+}
+.band .bn{font-weight:600;font-size:13.5px;flex:1 1 auto;color:var(--text-strong)}
+.band .bp{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.a-amber{border-left-color:var(--amber-400)} .a-orange{border-left-color:var(--orange-400)}
+.a-rust{border-left-color:var(--rust)} .a-moss{border-left-color:var(--moss)}
+.a-paper{border-left-color:var(--stone-300)} .a-dim{border-left-color:var(--stone-500)}
+.a-accent{border-left-color:var(--amber-300)}
+
+
+.bitrow{display:flex;gap:4px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.bit{
+  width:40px;text-align:center;font-family:var(--mono);font-size:18px;font-weight:700;
+  border-radius:6px;padding:8px 0;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);
+}
+.bit.on{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.bitplace{width:40px;text-align:center;font-size:10px;color:var(--text-mute);font-family:var(--mono)}
+.prompt{
+  font-family:var(--mono);font-size:16px;font-weight:700;background:var(--code-bg);
+  border:1px solid var(--rule-2);border-radius:8px;padding:11px 15px;
+  display:inline-block;margin:6px 0;color:var(--accent-bright);
+}
+.prompt .u{border-bottom:2px solid var(--amber-400);color:var(--accent)}
+
+
+.game{
+  border:1px solid var(--rule);border-radius:12px;padding:18px 20px 20px;
+  margin:18px 0;background:var(--surface-2);
+}
+.game > .gtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.game > .gtitle b{
+  font-family:var(--display);font-size:16px;font-weight:600;color:var(--text-strong);
+  letter-spacing:-.01em;
+}
+.game .ghint{font-size:12.5px;color:var(--text-mute);margin:0 0 14px;max-width:80ch;line-height:1.55}
+.gbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;color:var(--text-mute);
+  padding-top:12px;border-top:1px solid var(--rule);
+}
+.gbar .score{font-weight:700;color:var(--accent-bright)}
+.gbar .streak{font-weight:700;color:var(--good-bright)}
+.fb{font-size:13px;font-weight:600;min-height:22px;margin-top:12px}
+.fb.ok{color:var(--good-bright)} .fb.no{color:var(--bad-bright)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .4s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .22s}
+
+
+.q{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.q .qt{
+  font-size:14px;font-weight:600;margin-bottom:11px;display:flex;gap:9px;
+  align-items:baseline;flex-wrap:wrap;color:var(--text-strong);
+}
+.lo{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--accent-bright);
+  background:var(--tint-accent);border:1px solid var(--rule-2);
+  border-radius:99px;padding:2px 8px;flex:none;
+}
+.q .opt{
+  display:block;width:100%;text-align:left;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:8px;padding:9px 13px;margin:6px 0;
+  font-weight:400;font-size:13px;color:var(--text);transition:all .13s;
+}
+.q .opt:hover:not(:disabled){background:var(--surface-3);border-color:var(--rule-2)}
+.q .opt.sel{border-color:var(--amber-400);background:var(--tint-accent)}
+.q .opt.right{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.q .opt.wrong{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.q .why{
+  display:none;font-size:12.5px;color:var(--text-dim);margin-top:10px;
+  background:var(--surface-3);border-left:2px solid var(--amber-500);
+  border-radius:0 8px 8px 0;padding:9px 12px;line-height:1.55;
+}
+.q .why.show{display:block}
+
+
+.fcard{perspective:1200px;height:236px;margin:16px auto 10px;max-width:640px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.fcard .face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--rule-2);
+  border-radius:12px;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 30px;
+  font-size:17px;font-weight:600;font-family:var(--display);color:var(--text-strong);letter-spacing:-.01em;
+}
+.fcard .front .cue{
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:14px;
+}
+.fcard .front .fq{
+  font-family:var(--display);font-size:22px;line-height:1.3;font-weight:600;
+  letter-spacing:-.015em;color:var(--text-strong);
+}
+.fcard .front .fq.term{font-family:var(--sans);font-size:19px;letter-spacing:0}
+.fcard .front .ctx{
+  margin-top:15px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;
+  color:var(--text-mute);line-height:1.5;
+}
+.fcard .back{
+  transform:rotateY(180deg);background:var(--surface-2);border-color:var(--amber-500);
+  font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.62;
+  display:block;overflow:auto;text-align:left;color:var(--text);
+}
+.fcard .back .ans{
+  display:block;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.25;
+  color:var(--accent-bright);margin-bottom:12px;letter-spacing:-.01em;
+}
+.fcard .back .term{
+  display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+
+.frules{margin:0 0 12px;font-size:12px;color:var(--text-mute);line-height:1.6;max-width:640px}
+.frules b{color:var(--text-dim);font-weight:600}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:0 auto 4px;max-width:640px}
+.fchip{
+  font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--rule);background:var(--surface);color:var(--text-mute);
+  border-radius:99px;padding:4px 11px;cursor:pointer;transition:all .13s;
+}
+.fchip:hover{border-color:var(--rule-2);color:var(--text)}
+.fchip.on{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.fdone{text-align:center;padding:34px 20px;color:var(--text-mute);font-size:13px}
+.fdone b{display:block;font-family:var(--display);font-size:18px;color:var(--text-strong);margin-bottom:8px}
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.mcol{display:flex;flex-direction:column;gap:7px}
+.mitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:10px 13px;font-size:12.5px;text-align:left;font-weight:400;
+  color:var(--text);transition:all .13s;
+}
+.mitem:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3)}
+.mitem.sel{border-color:var(--amber-400);background:var(--tint-accent);font-weight:600}
+.mitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.6;cursor:default}
+
+
+.sitems{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;min-height:44px}
+.sitem{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);
+  font-family:var(--mono);transition:all .13s;
+}
+.sitem:hover{border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.sitem.sel{border-color:var(--amber-400);background:var(--tint-accent);color:var(--accent-bright)}
+.sitem.done{border-color:var(--moss);background:var(--tint-good);opacity:.55;cursor:default;color:var(--good-bright)}
+.sitem.bad{border-color:var(--rust);background:var(--tint-bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0}
+.bucket{
+  border:1px dashed var(--rule-2);border-radius:10px;padding:11px 13px;min-height:96px;
+  background:var(--surface);transition:all .18s;cursor:pointer;
+}
+.bucket.hot{border-color:var(--amber-400);background:var(--tint-accent)}
+.bucket .bh{
+  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:9px;
+}
+.bucket .bitems{display:flex;gap:6px;flex-wrap:wrap}
+.bucket .bitem{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;background:var(--tint-good);
+  border:1px solid var(--moss);color:var(--good-bright);border-radius:6px;padding:3px 8px;
+}
+
+
+.olist{display:flex;flex-direction:column;gap:6px;margin:14px 0;min-height:40px}
+.oslot{
+  display:flex;align-items:center;gap:11px;border:1px dashed var(--rule-2);
+  border-radius:8px;padding:9px 13px;background:var(--surface);min-height:44px;
+  font-size:12.5px;color:var(--text-dim);
+}
+.oslot .pos{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--text-mute);width:22px;flex:none}
+.oslot.filled{border-style:solid;border-color:var(--amber-500);background:var(--tint-accent);font-weight:600;color:var(--text)}
+.oslot.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.oslot.bad{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+.otiles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.otile{
+  border:1px solid var(--rule);border-radius:8px;background:var(--surface);
+  padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--text);transition:all .13s;
+  text-align:left;
+}
+.otile:hover:not(:disabled){border-color:var(--rule-2);background:var(--surface-3);color:var(--accent-bright)}
+.otile.used{display:none}
+
+
+.iobox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.iobox input{
+  font-family:var(--mono);font-size:15px;padding:9px 13px;border:1px solid var(--rule-2);
+  border-radius:8px;width:210px;letter-spacing:.05em;background:var(--code-bg);
+  color:var(--accent-bright);
+}
+.iobox input::placeholder{color:var(--text-mute)}
+.iobox input:focus{outline:none;border-color:var(--amber-400);box-shadow:0 0 0 3px var(--tint-accent)}
+.iobox input.ok{border-color:var(--moss);background:var(--tint-good);color:var(--good-bright)}
+.iobox input.no{border-color:var(--rust);background:var(--tint-bad);color:var(--bad-bright)}
+
+
+.aud{
+  display:inline-flex;align-items:center;gap:8px;background:var(--surface-3);
+  border:1px solid var(--rule);border-radius:99px;padding:5px 13px 5px 6px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text-dim);
+  cursor:pointer;margin:8px 7px 0 0;transition:all .15s;
+}
+.aud:hover{background:var(--tint-accent);border-color:var(--rule-2);color:var(--accent-bright)}
+.aud .ico{
+  width:20px;height:20px;border-radius:50%;background:var(--fill);color:var(--on-fill);
+  display:grid;place-items:center;font-size:9px;flex:none;
+}
+.aud.playing{background:var(--tint-good);border-color:var(--moss);color:var(--good-bright)}
+.aud.playing .ico{background:var(--moss);color:#fff}
+.aud.missing{opacity:.35;cursor:not-allowed}
+
+
+#tutorBtn{
+  position:fixed;right:24px;bottom:24px;z-index:120;background:var(--fill);
+  color:var(--accent-on);border-radius:99px;padding:12px 22px;font-weight:700;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  box-shadow:0 6px 22px rgba(229,168,43,.32);
+}
+#tutorBtn:hover{background:var(--amber-300);transform:translateY(-1px)}
+#tutorPanel{
+  position:fixed;right:0;top:0;bottom:0;width:440px;max-width:95vw;
+  background:var(--surface);border-left:1px solid var(--rule-2);
+  box-shadow:-8px 0 40px rgba(0,0,0,.55);z-index:130;display:flex;flex-direction:column;
+  transform:translateX(101%);transition:transform .3s cubic-bezier(.3,.8,.4,1);
+}
+#tutorPanel.open{transform:translateX(0)}
+#tutorPanel .tph{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--rule);background:var(--bg-grad);
+}
+#tutorPanel .tph b{font-family:var(--display);font-size:15px;color:var(--text-strong)}
+#tutorPanel .tph .close{margin-left:auto;background:transparent;color:var(--text-mute);padding:2px 8px;font-size:20px;line-height:1}
+#tutorPanel .tph .close:hover{color:var(--accent)}
+#tutorBody{flex:1;overflow:auto;padding:16px 18px}
+#tutorBody .tq{
+  background:var(--tint-accent);border-left:2px solid var(--amber-400);
+  border-radius:0 8px 8px 0;padding:10px 13px;font-size:12.5px;margin-bottom:11px;
+  color:var(--accent-bright);
+}
+#tutorBody .ta{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;
+  padding:12px 14px;font-size:12.5px;white-space:pre-wrap;line-height:1.65;
+  margin-bottom:11px;color:var(--text);
+}
+#tutorBody .tn{font-size:12px;color:var(--text-mute);line-height:1.65}
+#tutorFoot{border-top:1px solid var(--rule);padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+#tutorAsk{display:flex;gap:8px}
+#tutorAsk input{
+  flex:1;font:inherit;font-size:12.5px;padding:9px 12px;border:1px solid var(--rule-2);
+  border-radius:8px;background:var(--code-bg);color:var(--text);
+}
+#tutorAsk input::placeholder{color:var(--text-mute)}
+#tutorAsk input:focus{outline:none;border-color:var(--amber-400)}
+.tpresets{display:flex;gap:6px;flex-wrap:wrap}
+.tpreset{
+  font-family:var(--mono);font-size:10px;font-weight:600;background:var(--surface-3);
+  border:1px solid var(--rule);color:var(--text-mute);border-radius:99px;padding:5px 11px;
+}
+.tpreset:hover{background:var(--tint-accent);color:var(--accent-bright);border-color:var(--rule-2)}
+#tutorStatus{font-family:var(--mono);font-size:10px;color:var(--text-mute)}
+
+footer{
+  color:var(--text-mute);font-size:11.5px;line-height:1.8;padding:0 6px;
+  font-family:var(--sans);
+}
+footer p{margin:6px 0}
+
+footer .cred{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px}
+
+@media print{
+  .topbar nav,#tutorBtn,#tutorPanel,.game,#themeBtn{display:none}
+  body{background:#fff;color:#000}
+  section{box-shadow:none;break-inside:avoid-page;border-color:#ccc;background:#fff}
+  
+  :root{--text:#000;--text-strong:#000;--text-dim:#333;--text-mute:#4a4a4a;
+        --surface:#fff;--surface-2:#fff;--surface-3:#fff;--code-bg:#f4f4f4}
+}
+@media(max-width:640px){
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv .k{margin-top:8px}
+  main{padding:18px 12px 90px}
+  section{padding:18px 16px 22px;border-radius:11px}
+  h2{font-size:19px}
+  
+  .topbar{position:static}
+  
+  html,body{overflow-x:clip}
+  
+  section:target{margin-left:0}
+}
+
+
+.lcan{margin:8px 0 0;padding-left:0;list-style:none;font-size:13.5px;line-height:1.65}
+.lcan li{position:relative;padding-left:22px;margin:7px 0;color:var(--text-dim)}
+.lcan li::before{content:"\2192";position:absolute;left:0;top:0;color:var(--accent);
+  font-family:var(--mono);font-size:12px}
+.lcan li b{color:var(--text)}
+.lblk{margin:16px 0 0}
+.lblk>.ltag{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.lfacts{font-size:13px}
+.lfacts .k{width:auto;white-space:nowrap}
+.learnbox{border:1px solid var(--rule);border-radius:12px;padding:16px 18px 6px;background:var(--surface-2)}
+.learnbox .lede{margin-top:0}
+
+.exq{border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--surface-2);
+  padding:13px 18px;margin:12px 0;font-size:15.5px;line-height:1.6;color:var(--text)}
+@media(max-width:640px){.lfacts .k{white-space:normal}}
+
+
+
+section:target{border-left:3px solid var(--accent);padding-left:14px;margin-left:-17px;
+  background:var(--tint-accent);border-radius:0 10px 10px 0}
+mark{background:var(--fill);color:var(--on-fill);border-radius:3px;padding:0 2px;font-weight:600}
+</style>
+
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('c2:theme');
+    if(!t)t='dark';
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark')}
+})();
+</script>
+
+<style>
+
+
+
+.grain{
+  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+.g{flex:none;vertical-align:-3px}
+.gm{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--tint-accent);
+  border:1px solid var(--rule-2);color:var(--accent-bright)}
+
+
+.mast{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--rule);
+  background:
+    radial-gradient(700px 340px at 82% 30%,rgba(240,195,74,.10),transparent 70%),
+    linear-gradient(180deg,var(--surface-2) 0%,var(--bg) 100%);
+  margin:0 0 20px;min-height:392px;display:flex;align-items:center}
+.mast-art{position:absolute;inset:0 0 0 auto;width:66%;background-size:cover;
+  background-position:center right;opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 26%,#000 62%)}
+.mast-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,var(--bg) 100%);opacity:.85}
+.mast.empty .mast-art{display:none}
+.mast-in{position:relative;z-index:3;padding:44px 40px;max-width:min(660px,84%)}
+.mast .eyebrow{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.mast h1{font-family:var(--display);font-size:clamp(2.15rem,4.6vw,3.5rem);line-height:1.04;
+  letter-spacing:-.025em;font-weight:600;color:var(--text-strong);margin:0 0 18px}
+.mast h1 em{font-style:normal;color:var(--accent)}
+.mast .lede{font-size:14px;max-width:52ch;margin:0 0 22px;color:var(--text-dim)}
+.mast-rule{height:1px;background:linear-gradient(90deg,var(--accent),transparent);
+  margin:0 0 18px;max-width:260px}
+.mast-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.mast-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.mast-chips .mchip{background:transparent}
+.mast .cta{display:inline-flex;align-items:center;gap:8px;background:var(--fill);color:var(--on-fill);
+  border:0;border-radius:8px;padding:9px 17px;font-weight:700;font-size:13px;border-bottom:0}
+.mast .cta:hover{background:var(--accent-bright);color:var(--on-fill)}
+@media(max-width:760px){
+  .mast{min-height:0}
+  .mast-art{width:100%;opacity:.32;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+  .mast-in{padding:30px 22px;max-width:100%}
+}
+
+
+.home > section{
+  background:transparent;border:0;border-top:1px solid var(--rule);border-radius:0;
+  box-shadow:none;padding:30px 2px 14px;margin:0 0 8px;
+}
+.home > section:first-of-type{border-top:0;padding-top:6px}
+.home > section > h2{font-size:27px}
+
+
+.plates{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:1080px){.plates{grid-template-columns:1fr 1fr}}
+.cp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;overflow:hidden;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cp:hover{border-color:var(--rule-2);box-shadow:var(--shadow)}
+.cp-frame{position:relative;display:block;aspect-ratio:16/8;
+  background:linear-gradient(150deg,var(--surface-3),var(--stone-900) 60%,var(--surface));
+  border-bottom:1px solid var(--rule);overflow:hidden;border-bottom:0}
+.cp-frame img,.cp-frame .plate{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .3s}
+.cp:hover .cp-frame img{transform:scale(1.022)}
+.cp-frame::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;
+  background:linear-gradient(180deg,transparent,var(--surface) 92%);pointer-events:none}
+.cp-frame .plate-empty{display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;color:var(--accent);opacity:.34;
+  background:radial-gradient(circle at 50% 46%,rgba(240,195,74,.10),transparent 62%)}
+.cp-soon{opacity:.9}
+.cp-body{padding:17px 20px 19px;display:flex;flex-direction:column;gap:0;flex:1 1 auto}
+.cp-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.cp-num{font-family:var(--display);font-size:52px;line-height:.82;font-weight:600;
+  letter-spacing:-.04em;color:var(--accent);opacity:.20;flex:none;margin-left:auto;
+  font-variant-numeric:tabular-nums}
+.cp h3{margin:0;font-family:var(--display);font-size:19px;line-height:1.22;font-weight:600;
+  color:var(--text-strong);letter-spacing:-.015em;text-transform:none}
+.cp h3 a{color:inherit;border-bottom:0}
+.cp h3 a:hover{color:var(--accent-bright)}
+.cp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 11px}
+.cp .sub{font-size:12.5px;color:var(--text-mute);line-height:1.6;margin:0 0 14px}
+
+
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;
+  margin:0 0 14px}
+.mtile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  transition:border-color .15s,background .15s,color .15s;text-decoration:none}
+a.mtile:hover{border-color:var(--rule-2);background:var(--surface-3)}
+a.mtile:hover .mt{color:var(--accent-bright)}
+.mtile .mg{color:var(--accent);display:flex;flex:none;opacity:.95}
+.mtile .mn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--accent);flex:none;min-width:19px}
+.mtile .mt{font-size:11.8px;line-height:1.3;color:var(--text-dim);overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mtile.soon{background:transparent;border-style:dashed;opacity:.66}
+.mtile.soon .mg,.mtile.soon .mn{color:var(--text-mute)}
+.mtile.soon .mt{color:var(--text-mute)}
+.cp .go{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--accent);border-bottom:0;margin-top:auto}
+.cp .go:hover{color:var(--accent-bright)}
+
+
+.pagehead{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:0 2px}
+.pagehead .gm{width:46px;height:46px;border-radius:12px}
+.pagehead .pe{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 3px}
+.pagehead h1{margin:0;font-family:var(--display);font-size:26px;font-weight:600;
+  letter-spacing:-.02em;line-height:1.16;color:var(--text-strong)}
+.pagehead .prule{height:1px;flex:1 1 auto;margin-left:8px;
+  background:linear-gradient(90deg,var(--rule-2),transparent)}
+@media(max-width:640px){.pagehead h1{font-size:21px}.pagehead .gm{width:38px;height:38px}}
+
+
+.route{position:relative;padding-left:26px}
+.route::before{content:"";position:absolute;left:6px;top:10px;bottom:14px;width:2px;
+  background:linear-gradient(180deg,var(--rule-2),var(--rule) 40%,transparent);border-radius:2px}
+.route > .lcard{position:relative;margin-left:0}
+.route > .lcard::before{content:"";position:absolute;left:-26px;top:22px;width:9px;height:9px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.route > .lcard.lcard-c{margin-top:26px}
+.route > .lcard.lcard-c::before{left:-30px;top:18px;width:15px;height:15px;border-width:2px;
+  background:var(--accent);box-shadow:0 0 0 4px var(--tint-accent)}
+.route h3 .gm{width:26px;height:26px;border-radius:7px;margin-right:2px}
+@media(max-width:640px){.route{padding-left:18px}.route::before{left:2px}
+  .route > .lcard::before{left:-18px}.route > .lcard.lcard-c::before{left:-22px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="mark"><i></i><i></i><i></i></span>
+  <span class="title">Course 4 — System Administration · Module 5 — Data Recovery and Backup</span>
+  <nav><a href="index.html">Course 4</a><a href="../../search.html" title="Search every page, section and definition">⌕ search</a><a href="../../glossary.html" title="Every term, with a definition">▤ glossary</a><a href="#essentials">Essentials</a><a href="m1-what-is-system-administration.html">M1</a><a href="m2-network-infrastructure-services.html">M2</a><a href="m3-software-platform-services.html">M3</a><a href="m4-directory-services.html">M4</a><a href="m6-final-project.html">M6</a><a href="#quiz">Quiz</a><a href="#cards">Flashcards</a><button id="themeBtn" onclick="themeToggle()" title="Switch theme">◑ dark</button></nav>
+</header>
+<main>
+<div class="grain" aria-hidden="true"></div><div class="pagehead"><span class="gm"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.2" rx="7" ry="2.8"/><path d="M5 6.2v11.6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6.2"/><path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8"/></svg></span><div style="min-width:0"><p class="pe">Course 4 &middot; Module 5</p><h1>Data Recovery and Backup</h1></div><span class="prule"></span></div><section id="essentials" class=""><h2>The essentials &mdash; hold these before the detail</h2><p class="lede">The module at entry-certification level: what you must be able to do, and the facts the quizzes and drills on this page are testing. Read this first, every time.</p>
+    <div class="learnbox">
+      <div class="lblk"><span class="ltag">You can &mdash; by the end of this module</span>
+        <ul class="lcan"><li>distinguish backup, archive and replication</li><li>choose a backup type and schedule for a given need</li><li>explain the 3-2-1 rule and why an untested backup is not a backup</li><li>explain <span class="ac" data-full="Redundant Array of Independent Disks" data-desc="combining disks for speed, redundancy or both - and RAID is not a backup">RAID</span> levels, and why RAID is not backup</li><li>say what to do first when data is lost</li></ul></div>
+      <div class="lblk"><span class="ltag">Know this &mdash; the need-to-know core, 8 facts</span>
+        <div class="kv lfacts"><div class="k">Three different things</div><div>a backup is a copy you can restore from; an archive is long-term retention; replication is a live copy that copies deletions and corruption too.</div><div class="k">Types</div><div>full copies everything; incremental copies changes since the last backup of any kind; differential copies changes since the last full.</div><div class="k">Restore arithmetic</div><div>full plus every incremental in order, or full plus the latest differential. That is why incrementals are small and slow to restore.</div><div class="k">3-2-1</div><div>three copies, two different media, one off-site. Add one offline or immutable copy and you are defended against ransomware.</div><div class="k">RAID</div><div>0 stripes with no redundancy, 1 mirrors, 5 stripes with one parity disk, 6 with two, 10 mirrors then stripes.</div><div class="k">RAID is not backup</div><div>it keeps the array running when a disk dies. It does not keep yesterday&#x27;s version of a file, and it copies deletions.</div><div class="k">First moves</div><div>stop writing to the device, work from an image, and confirm a backup exists before touching anything.</div><div class="k">Deleted files</div><div>recoverable until the blocks are overwritten - and TRIM on an <span class="ac" data-full="Solid-State Drive" data-desc="flash storage with no moving parts: faster, quieter, and it dies without warning when a cell wears out">SSD</span> can make that immediate.</div></div></div>
+      <div class="big60 r"><b>The trap:</b> Believing RAID is a backup. It survives a dead disk; it does not survive a delete, a corrupt file or ransomware.</div>
+      <p class="src">Everything below this box explains these lines, in this order, with a drill
+      after each part that tests it. If you can say every line above without looking, the drills are
+      revision. If you cannot, read the section that matches the line and come back &mdash; that is
+      the whole study method. The same objectives for every module, built and not yet built, are on
+      <a href="../../learn/index.html">the learning path</a>.</p>
+    </div></section><section id="recovery" class=""><h2>Data recovery: the first move decides the outcome</h2><p class="lede">Recovery is trying to get data back after an event that deleted, corrupted or destroyed it. What you do in the first minute matters more than any tool you run afterwards.</p>
+    <p><b>Data recovery</b> is the process of restoring data after an unexpected event that
+    results in loss or corruption. The notes name two factors that decide the approach: the
+    <b>nature of the data lost</b> — damaged hardware may mean recovering from the device, while a
+    deletion or corruption may mean restoring from backup — and the <b>presence of backups</b>.
+    The best preparation is a thought-out disaster plan made before the event.</p>
+    <div class="kv">
+      <div class="k">1. Stop writing</div><div>Every write to the device can overwrite the blocks the
+        lost file still occupies. Take the machine off the network, and do not install recovery
+        software onto the same disk.</div>
+      <div class="k">2. Work from an image</div><div>Make a byte-for-byte image of the drive and run
+        recovery against the copy. Attempts then cannot make the original worse.</div>
+      <div class="k">3. Check the backup first</div><div>If a backup exists, restoring it is faster
+        and safer than any forensic recovery. Know where it is and when it was taken.</div>
+      <div class="k">4. Remember TRIM</div><div>On an <span class="ac" data-full="Solid-State Drive" data-desc="flash storage with no moving parts: faster, quieter, and it dies without warning when a cell wears out">SSD</span>, the TRIM command may already have told
+        the controller those blocks are free — deleted files can be unrecoverable at once.</div>
+    </div>
+    <div class="big60">
+      <b>The rule:</b> stop writing, image the disk, confirm the backup — in that order. Tools come
+      after. A recovery attempt on the original drive is a write.
+    </div>
+    <button class="aud" data-audio="audio/c4m5-first.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 27s</button></section><section id="kinds" class=""><h2>Backup, archive and replication are three different things</h2><p class="lede">People say 'backup' for all three. Only one of them gives you yesterday's version of a file after you delete it — and it is not the live copy or the long-term shelf.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Term</th><th>What it is</th><th>What it is for</th><th>What it does not do</th></tr>
+      <tr><td><b><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span></b></td><td>A copy of data made so it can be restored later, held
+          separately from the original</td><td>Recovering from deletion, corruption, ransomware or
+          a dead machine</td><td>Stay current — it is a snapshot in time, by design</td></tr>
+      <tr><td><b><span class="ac" data-full="Archive" data-desc="long-term retention of data that is no longer needed day to day, kept for records and legal reasons rather than fast recovery.">Archive</span></b></td><td>Long-term retention of data no longer needed day to day</td>
+          <td>Records and legal retention, on cheap slow media such as tape</td><td>Give you a fast
+          restore</td></tr>
+      <tr><td><b>Replication</b></td><td>A live copy kept continuously in step with the original</td>
+          <td>Availability and failover — a second server ready to serve</td><td>Protect against
+          deletion or corruption: both copies change together</td></tr>
+    </table>
+    </div>
+    <h3>What actually needs backing up</h3>
+    <p>The notes' rule: back up only what is necessary for operations and cannot be found
+    elsewhere. In practice that list is: emails, sales databases, financial spreadsheets, server
+    configurations, databases — and, they add explicitly, critical configuration such as firewall
+    rules belongs in the plan too. A website's static images can often be re-downloaded; the
+    only copy of the invoice table cannot.</p>
+    <h3>Why replication is not a backup</h3>
+    <p>Replication copies deletions and corruption just as faithfully as it copies good data.
+    Delete the wrong folder on the primary and the replica follows within seconds; encrypt the
+    primary with ransomware and a live replica may be encrypted too. It keeps the service
+    available when a machine dies. It does not keep a previous version.</p>
+    <div class="game" id="gC4m5Kind"><div class="gtitle"><b>Sort the statement by what it describes</b></div><p class="ghint">Backup, archive or replication? Click a statement, then its bucket.</p><div id="c4m5KindHost"></div></div></section><section id="strategy" class=""><h2>Where the copies live: 3-2-1, media and objectives</h2><p class="lede">A backup on the same desk as the server is a backup until the room floods. The strategy is about copies, media and places — and the numbers are about how much loss is acceptable.</p>
+    <h3>Local versus off-site</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Storage</th><th>Advantages</th><th>Disadvantages</th></tr>
+      <tr><td><b>Local</b></td><td>Physically nearby, quick to restore, low bandwidth</td>
+          <td>Data loss if damage happens at that location — fire, flood, theft</td></tr>
+      <tr><td><b>Off-site</b></td><td>Safer in multiple locations, survives a site disaster</td>
+          <td>Needs security and encryption; needs large amounts of bandwidth</td></tr>
+    </table>
+    </div>
+    <p>Ideally backups live in multiple physical locations: one copy local for fast restores and
+    another replicated off-site so a catastrophe cannot take both. That is the practical form of
+    the <b>three-two-one rule</b>:</p>
+    <div class="kv">
+      <div class="k">Three copies</div><div>One original plus at least two backups.</div>
+      <div class="k">Two different media</div><div>Not both on the same kind of disk or the same
+        failure mode.</div>
+      <div class="k">One off-site</div><div>Far enough away that the same disaster does not take
+        it, and encrypted because it leaves your control.</div>
+      <div class="k">Plus one offline or immutable</div><div>A copy ransomware cannot reach or
+        encrypt — tape, a detached drive, or object storage locked for a period.</div>
+    </div>
+    <h3>Tape, and why it is still here</h3>
+    <p>A <b>data tape</b> is the standard archival medium: magnetic tape, very cheap per gigabyte,
+    and slow and inconvenient to retrieve. That makes it a good choice for long-term archival
+    data that will rarely be needed, and a poor choice for a fast restore. The same is true of
+    any archive: low cost and low speed.</p>
+    <h3>RPO and RTO</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Objective</th><th>Question it answers</th><th>What it sets</th></tr>
+      <tr><td><b><span class="ac" data-full="Recovery point objective" data-desc="the maximum acceptable amount of data loss, measured in time — how old a backup may be when it is needed.">RPO</span></b> — recovery point objective</td><td>How much data may we lose?</td>
+          <td>The backup frequency: an hourly RPO needs hourly copies, not nightly</td></tr>
+      <tr><td><b><span class="ac" data-full="Recovery time objective" data-desc="the maximum acceptable time to get the service back after a failure.">RTO</span></b> — recovery time objective</td><td>How long may the service be down?</td>
+          <td>The restore method: a fast restore may need a stand-by replica, not a rebuild</td></tr>
+    </table>
+    </div>
+    </section><section id="types" class=""><h2>Full, differential, incremental — and the restore arithmetic</h2><p class="lede">Three backup types differ in how much they copy and, more importantly, in how many pieces a restore needs. Learn the arithmetic and the choice follows.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Type</th><th>What it copies</th><th>Cost to make</th><th>Cost to restore</th></tr>
+      <tr><td><b>Full</b></td><td>Everything, whether it changed or not</td><td>Largest, slowest
+          to create</td><td>Simplest — one set, one restore</td></tr>
+      <tr><td><b>Differential</b></td><td>Everything changed since the last <b>full</b> backup</td>
+          <td>Grows each day since the full</td><td>Full plus the latest differential</td></tr>
+      <tr><td><b>Incremental</b></td><td>Everything changed since the last backup of <b>any</b>
+          kind</td><td>Smallest, fastest to create</td><td>Full plus every incremental, in
+          order</td></tr>
+    </table>
+    </div>
+    <h3>The worked week</h3>
+    <p>Take one full backup on Sunday night, then a backup every night. Here is what each night
+    holds, and what a restore on Friday evening needs:</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Night</th><th>Differential holds</th><th>Incremental holds</th></tr>
+      <tr><td>Sunday</td><td>Full</td><td>Full</td></tr>
+      <tr><td>Monday</td><td>Mon changes</td><td>Mon changes</td></tr>
+      <tr><td>Tuesday</td><td>Mon + Tue changes</td><td>Tue changes only</td></tr>
+      <tr><td>Wednesday</td><td>Mon + Tue + Wed changes</td><td>Wed changes only</td></tr>
+      <tr><td>Thursday</td><td>Mon + Tue + Wed + Thu changes</td><td>Thu changes only</td></tr>
+      <tr><td><b>Friday restore needs</b></td><td><b>Full + Thursday's differential</b></td>
+          <td><b>Full + Mon + Tue + Wed + Thu incrementals</b></td></tr>
+    </table>
+    </div>
+    <p>That is the trade in one table: the differential set is bigger every day but restores in
+    two pieces; the incremental set is small every day but one missing or corrupt incremental
+    breaks the chain after it — the notes' warning is that you may not be able to recover more
+    recently than the last full backup.</p>
+    <div class="big60">
+      <b>The line to remember:</b> a full plus the latest differential, or a full plus every
+      incremental in order. Incrementals are cheap to make and expensive to restore — and every
+      link in the chain has to exist.
+    </div>
+    <button class="aud" data-audio="audio/c4m5-types.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 30s</button><div class="game" id="gC4m5Restore"><div class="gtitle"><b>Put the restore steps in order</b></div><p class="ghint">A Friday restore from Sunday's full and the nightly incrementals. Click the steps in order.</p><div id="c4m5RestoreHost"></div></div></section><section id="raid" class=""><h2>RAID: stripes, twins and summary cards</h2><p class="lede">Several disks combined into one logical volume. A file is a deck of cards, and every <span class="ac" data-full="Redundant Array of Independent Disks" data-desc="combining disks for speed, redundancy or both - and RAID is not a backup">RAID</span> level is one of three moves on that deck: deal it, twin it, or write a summary card.</p>
+    <p><b>RAID</b> — Redundant Array of Independent Disks — takes several physical disks and
+    combines them into one large virtual disk. Three tools do all the work:</p>
+    <div class="kv">
+      <div class="k">Stripe (deal)</div><div>Deal the cards one per drive. Fastest, full capacity,
+        and one lost card ruins the hand. Alone this is <b>RAID 0</b>.</div>
+      <div class="k">Mirror (twins)</div><div>Every card gets an identical twin on a partner drive —
+        pairs, not a spread. This is <b>RAID 1</b>.</div>
+      <div class="k">Parity (the summary card)</div><div>Compute one extra card that encodes the
+        hand (an XOR of the dealt cards). Lose one card and the summary recomputes it. That is the
+        summary card behind RAID 4/5/6.</div>
+    </div>
+    <h3>The levels that matter</h3>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Level</th><th>Recipe</th><th>Disks that can die</th><th>Usable of N</th>
+          <th>Cost (raw ÷ usable)</th></tr>
+      <tr><td><b>0</b></td><td>Deal only — striping</td><td>0</td><td>N</td><td>1.00×</td></tr>
+      <tr><td><b>1</b></td><td>Twins — mirroring</td><td>1 per pair</td><td>N/2</td>
+          <td>2.00×</td></tr>
+      <tr><td><b>5</b></td><td>One summary card per stripe, dealt around the ring</td><td>1</td>
+          <td>N−1</td><td>1.33× at 4 disks, 1.14× at 8</td></tr>
+      <tr><td><b>6</b></td><td>Two different summaries per stripe</td><td>2</td><td>N−2</td>
+          <td>2.00× at 4 disks, 1.50× at 6</td></tr>
+      <tr><td><b>10</b></td><td>Mirror pairs, then deal those pairs</td><td>1 per pair</td>
+          <td>N/2</td><td>2.00×, always</td></tr>
+    </table>
+    </div>
+    <p>RAID 4 is the historical stepping stone: one summary card parked on its own drive, which
+    makes every write go through that one disk. RAID 5 deals the summary around the ring instead.
+    RAID 6 writes two <b>different</b> checksums so two cards can be lost. RAID 10 skips parity
+    entirely: twin every card, then deal the pairs.</p>
+    <div class="big60">
+      <b>RAID is not a backup.</b> It keeps the array running when a disk dies. It does not keep
+      yesterday's version of a file — it copies deletions and corruption faithfully, and
+      ransomware encrypts a RAID array as happily as a single disk.
+    </div>
+    <button class="aud" data-audio="audio/c4m5-raid.mp3" title="Play the audio for this card"><span class="ico">&#9654;</span>listen · 29s</button><div class="game" id="gC4m5Raid"><div class="gtitle"><b>Match the RAID level to its recipe</b></div><p class="ghint">Six pairs from the deck metaphor.</p><div id="c4m5RaidHost"></div></div></section><section id="tools" class=""><h2>The tools: rsync, Time Machine, Backup and Restore</h2><p class="lede">The first-party tools are enough for most jobs — if you know which mode you are in and whether a copy is a backup or a snapshot.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Tool</th><th>What it does</th><th>The detail that matters</th></tr>
+      <tr><td><b>rsync</b></td><td>Synchronises files between locations, copying only what changed
+          and compressing in transit</td><td>Can run over <span class="ac" data-full="Secure Shell" data-desc="an encrypted remote terminal on port 22">SSH</span> for a secure transfer; its efficiency
+          is what makes a nightly mirror cheap</td></tr>
+      <tr><td><b>Time Machine</b></td><td>Apple's built-in backup</td><td>Incremental; restores the
+          whole system or individual files, and lets you go back to older versions</td></tr>
+      <tr><td><b><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span> and Restore</b></td><td>Microsoft's built-in backup</td><td>Two modes: a
+          file-based mode that puts files in a zip archive, and a system image that saves the
+          entire disk block by block</td></tr>
+      <tr><td><b><span class="ac" data-full="Snapshot" data-desc="a point-in-time view of storage, useful as fast rollback, but it usually lives on the same storage as the data and is not a backup.">Snapshot</span></b></td><td>A point-in-time view of storage</td><td>Fast rollback, not
+          backup — it usually lives on the same storage as the data, so losing the disk loses the
+          snapshot</td></tr>
+    </table>
+    </div>
+    <h3>Consistent database dumps and change detection</h3>
+    <p>Copying a live database file while it is being written is how a backup arrives corrupt.
+    A database needs its own consistent dump — an export taken in a way the engine guarantees is
+    valid — rather than a file copy. And a good backup job writes a dated archive only when
+    something actually changed, which saves disk and makes it obvious when nothing has changed
+    for weeks.</p>
+    <h3>Encryption</h3>
+    <p>An off-site copy leaves your control — encryption is what keeps it private if the media is
+    lost or the cloud bucket is misconfigured. The encryption key is then part of the recovery
+    plan: a backup nobody can decrypt is a pile of bytes.</p>
+    </section><section id="restore" class=""><h2>Restoration procedures and disaster recovery testing</h2><p class="lede">A backup is a promise; a restore is the evidence. The procedure has to be written down, reachable by the right people, and actually run.</p>
+    <p><b>Restoration procedures</b> should be documented and accessible so that anyone with the
+    right access can bring operations back when needed — not just the one person who made the
+    backup. A procedure is written for a stranger who has your access and none of your memory.</p>
+    <div class="kv">
+      <div class="k">Document the steps</div><div>Where the backups are, how to reach them, the
+        credentials (in a vault, not the document), the order to restore, and how to check the
+        result.</div>
+      <div class="k">Test it regularly</div><div><b>Disaster recovery testing</b> is running the
+        documented procedure to prove it still works — now and in the future, because systems
+        change under the document.</div>
+      <div class="k">Restore to a clean place</div><div>A test restore goes to another machine or
+        folder, not over live data. If it overwrites production, it is no longer a test.</div>
+      <div class="k">Record the result</div><div>A test that fails is the most valuable test there
+        is: it found the broken step before an outage did.</div>
+    </div>
+    <div class="big60">
+      <b>The definition worth memorising:</b> an untested backup is not a backup — it is a belief.
+      The only evidence is a restore that ran.
+    </div>
+    </section><section id="drplan" class=""><h2>Disaster recovery plans and post-mortems</h2><p class="lede">The plan is what you do before, during and after a disaster. The post-mortem is what you write once it is over so it does not happen the same way twice.</p>
+    <p>A <b>disaster recovery plan</b> is the collection of documented procedures for reacting to
+    and recovering from a disaster, from the operational point of view: what is done before,
+    during and after. Its goal is to minimise disruption — keep downtime short and prevent
+    significant data loss.</p>
+    <div class="tbl-wrap">
+    <table>
+      <tr><th>Kind of measure</th><th>What it is</th><th>Examples</th></tr>
+      <tr><td><b>Preventative</b></td><td>Anything done before the event that reduces its impact</td>
+          <td>Regular backups, redundant systems, spare hardware, patching</td></tr>
+      <tr><td><b>Detection</b></td><td>What alerts you that the disaster happened</td>
+          <td>Monitoring, an alert that the backup failed, a disk health warning</td></tr>
+      <tr><td><b>Recovery</b></td><td>The written steps that bring the service back</td>
+          <td>The restore procedure, the rebuild runbook, the failover step</td></tr>
+    </table>
+    </div>
+    <h3>Designing the plan</h3>
+    <ol>
+      <li><b>Perform a risk assessment</b> — list what could go wrong, how likely and how damaging,
+      so effort goes where a failure would hurt most.</li>
+      <li><b>Determine backup and recovery systems</b> — what is backed up, how, where, and how it
+      is restored.</li>
+      <li><b>Determine detection and alert measures, and test the systems</b> — if it fails at 2
+      a.m., who finds out, and does the test restore work?</li>
+      <li><b>Determine recovery measures</b> — the steps and the people who take them.</li>
+    </ol>
+    <h3>The post-mortem</h3>
+    <p>A <b>post-mortem</b> is written after an incident, outage or project, and documents what
+    happened leading up to, during and after the event. The notes' contents list:</p>
+    <div class="kv">
+      <div class="k">Brief summary</div><div>What the incident was, how long it lasted, the impact,
+        how it was fixed.</div>
+      <div class="k">A detailed timeline</div><div>What happened, in order, with times.</div>
+      <div class="k">A root cause</div><div>Why it happened — not who to blame.</div>
+      <div class="k">Resolution and recovery</div><div>What was actually done to fix it.</div>
+      <div class="k">Specific actions</div><div>What changes so the same scenario cannot recur.</div>
+    </div>
+    </section><section id="recap" class=""><h2>Recap: data recovery and backup in twelve facts</h2><p class="lede">The lines worth holding without looking. Ninety-five seconds below.</p>
+    <div class="kv">
+      <div class="k">Three different things</div><div><span class="ac" data-full="Backup" data-desc="a copy of data made so it can be restored later, held separately from the original.">Backup</span> can restore; archive is long-term
+        retention; replication is a live copy that copies deletions too.</div>
+      <div class="k">First moves</div><div>Stop writing, image the drive, confirm the backup — and
+        remember TRIM on an <span class="ac" data-full="Solid-State Drive" data-desc="flash storage with no moving parts: faster, quieter, and it dies without warning when a cell wears out">SSD</span>.</div>
+      <div class="k">3-2-1</div><div>Three copies, two media, one off-site — plus one offline or
+        immutable against ransomware.</div>
+      <div class="k">Types</div><div>Full copies everything; differential copies since the last
+        full; incremental copies since the last backup of any kind.</div>
+      <div class="k">Restore arithmetic</div><div>Full + latest differential, or full + every
+        incremental in order.</div>
+      <div class="k"><span class="ac" data-full="Redundant Array of Independent Disks" data-desc="combining disks for speed, redundancy or both - and RAID is not a backup">RAID</span></div><div>0 stripes, 1 mirrors, 5 one parity, 6 two parities, 10 mirror
+        then stripe. None of them is a backup.</div>
+      <div class="k"><span class="ac" data-full="Recovery point objective" data-desc="the maximum acceptable amount of data loss, measured in time — how old a backup may be when it is needed.">RPO</span> and <span class="ac" data-full="Recovery time objective" data-desc="the maximum acceptable time to get the service back after a failure.">RTO</span></div><div>RPO is how much data may be lost; RTO is how long the
+        service may be down.</div>
+      <div class="k">The proof</div><div>Only a restore that ran proves the backup — and a
+        post-mortem records the root cause and the fix.</div>
+    </div>
+    <div class="game" id="gC4m5Blitz"><div class="gtitle"><b>Fact blitz — twelve questions</b></div><p class="ghint">Ninety-five seconds. Answer, see the right one, keep going.</p><div id="c4m5Blitz"></div></div></section><section id="cards" class=""><h2>Flashcards</h2><p class="lede">The kit's glossary — 27 terms in this module, Coursera and CompTIA A+ together. <a href="../../glossary.html">Every term in the kit, defined</a>, is one page and works offline.</p><div class="game" id="gCards"><div class="gtitle"><b>Flashcards — 27 cards</b></div><p class="ghint">One question per card: <b>24</b> ask you to define a term, <b>3</b> ask what an acronym stands for. Every answer explains why, not just what.</p><div id="cardHost"></div></div></section><section id="quiz" class=""><h2>Quiz</h2><p class="lede">The thing to do last, and again in the morning.</p><div class="game" id="gQuiz"><div class="gtitle"><b>Module 5 quiz — 20 questions</b></div><p class="ghint">Every question shows why the answer is right. Misses go into the review queue.</p><div id="quizHost"></div></div></section>
+</main>
+
+<footer>
+      <p><b>Course 4, Module 5 — Data Recovery and Backup.</b> Part of the Google IT Support Professional Certificate study
+      kit. Every definition and explanation on this page is written for this site; the course supplies the
+      syllabus and the vocabulary, not the prose.</p>
+      <p>Personal study notes. Not affiliated with, sponsored by or endorsed by Google, CompTIA, Coursera or NPower; course titles and trademarks belong to their owners. Study aid only. Nothing here is submitted for grading.</p>
+    <p class="cred">Written by a local AI model running on the author's own machine,
+  under his direction and review. No Claude, OpenAI or other hosted model wrote any of it, and no
+  page of it needed a network.</p>
+</footer>
+<script>
+
+var STORE='c2:v1';
+function _load(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function _save(s){try{localStorage.setItem(STORE,JSON.stringify(s))}catch(e){}}
+var S=_load(); S.missed=S.missed||{}; S.done=S.done||{}; S.best=S.best||{};
+function markMiss(k){S.missed[k]=(S.missed[k]||0)+1;_save(S)}
+function markHit(k){if(S.missed[k]){S.missed[k]--;if(S.missed[k]<=0)delete S.missed[k]}_save(S)}
+function missedCount(){return Object.keys(S.missed).length}
+
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+
+
+function quiz(hostId,items,opts){
+  opts=opts||{};
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var state={i:0,right:0,answered:0};
+  var score=el('div',null,''); score.style.cssText='font-size:13.5px;font-weight:700;margin-bottom:12px';
+  host.appendChild(score);
+  var wrap=el('div'); host.appendChild(wrap);
+  var start=opts.reviewOnly?items.filter(function(q){return S.missed[q.k||q.q]}):items;
+  if(!start.length){score.textContent='Nothing in the review queue. Nice.';return}
+  var list=shuffle(start);
+  function draw(){
+    wrap.innerHTML='';
+    if(state.i>=list.length){
+      var pct=Math.round(state.right/list.length*100);
+      var msg=pct>=90?'Solid. ':pct>=75?'Close. ':pct>=60?'Shaky. ':'Not yet. ';
+      score.innerHTML=msg+'<span style="color:'+(pct>=75?'#137333':'#b31914')+'">'+state.right+'/'+list.length+' ('+pct+'%)</span>';
+      var again=el('button','secondary','Again'); again.onclick=function(){state={i:0,right:0,answered:0};list=shuffle(list);draw()};
+      wrap.appendChild(again);
+      return;
+    }
+    var q=list[state.i];
+    score.textContent='Question '+(state.i+1)+' of '+list.length+'   ·   '+state.right+' right';
+    var box=el('div','q');
+    var qt=el('div','qt');
+    if(q.lo)qt.appendChild(el('span','lo',q.lo));
+    qt.appendChild(el('span',null,esc(q.q)));
+    box.appendChild(qt);
+    var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+    var order=q.o.map(function(t,i){return{i:i,t:t}});
+    if(!q.noShuffle)order=shuffle(order);
+    var btns=[];
+    order.forEach(function(o){
+      var b=el('button','opt',esc(o.t));
+      b.addEventListener('click',function(){
+        state.answered++;
+        btns.forEach(function(x){x.disabled=true});
+        var isRight=(o.t===correct);
+        if(isRight){b.classList.add('right');state.right++;markHit(q.k||q.q)}
+        else{
+          b.classList.add('wrong');markMiss(q.k||q.q);
+          btns.forEach(function(x){if(x.textContent===String(correct))x.classList.add('right')});
+          if(navigator.vibrate)navigator.vibrate(35);
+        }
+        if(q.why){var w=el('div','why show',q.why);box.appendChild(w)}
+        var nx=el('button','primary','Next'); nx.style.marginTop='10px';
+        nx.onclick=function(){state.i++;draw()};
+        box.appendChild(nx);
+      });
+      btns.push(b); box.appendChild(b);
+    });
+    wrap.appendChild(box);
+  }
+  draw();
+}
+
+
+
+function flashcards(hostId,cards){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var known={}, missed={}, mode='all', idx=0, flipped=false;
+
+  var rules=el('p','frules','<b>How this works.</b> One card, one question. Say the answer out loud, '
+    +'then click the card to check it. <b>I know it</b> drops the card from the deck; '
+    +'<b>Show me again</b> keeps it and counts it as a miss. The filters below change which cards '
+    +'are in the deck, not the rules.');
+  var chips=el('div','fchips');
+  var card=el('div','fcard');
+  card.innerHTML='<div class="inner"><div class="face front"></div><div class="face back"></div></div>';
+  var front=$('.front',card), back=$('.back',card);
+  var know=el('button','primary','I know it'), no=el('button','secondary','Show me again');
+  var btns=el('div','rowbtns'); btns.appendChild(know); btns.appendChild(no);
+  var bar=el('div','gbar'); var cnt=el('span',null,'');
+
+  var nAcr=cards.filter(function(c){return c.cue==='expand'}).length;
+  var modes=[['all','all '+cards.length],['acronyms','acronyms '+nAcr],['missed','missed']];
+  modes.forEach(function(m){
+    var b=el('button','fchip',m[1]); b.dataset.mode=m[0];
+    b.addEventListener('click',function(){ setMode(m[0]); });
+    chips.appendChild(b);
+  });
+
+  function pool(){
+    var src=cards.filter(function(c){
+      if(known[c.t]) return false;
+      if(mode==='acronyms') return c.cue==='expand';
+      if(mode==='missed')   return !!missed[c.t];
+      return true;
+    });
+    return src;
+  }
+  function toReview(){ return Object.keys(missed).filter(function(k){return !known[k]}).length; }
+
+  function setMode(m){
+    mode=m; flipped=false;
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===m); });
+    drawPool(true);
+  }
+
+  function paint(){
+    var c=order[idx];
+    var cue = c.cue==='expand' ? 'expand this acronym' : 'define this term';
+    front.innerHTML='<span class="cue">'+cue+'</span>'
+      +'<span class="fq'+(c.cue==='define'?' term':'')+'">'+esc(c.q||c.t)+'</span>'
+      +(c.x?'<span class="ctx">'+esc(c.x)+'</span>':'');
+    back.innerHTML=(c.a?'<span class="ans">'+esc(c.a)+'</span>':'')
+      +'<span class="term">'+esc(c.t)+'</span>'+c.d
+      +(c.why?'<div style="margin-top:9px;font-size:12px;color:var(--text-mute)">'+c.why+'</div>':'');
+    card.classList.remove('flip'); flipped=false;
+    cnt.textContent=(idx+1)+' / '+order.length
+      +'   ·   '+toReview()+' to review'
+      +(Object.keys(known).length?'   ·   '+Object.keys(known).length+' known':'');
+  }
+
+  function done(){
+    host.innerHTML='';
+    host.appendChild(el('div','fdone','<b>Deck clear.</b>'
+      +'Every card in this filter is marked known or has been answered. '
+      +'Missed cards stay in the deck — switch to <b>missed</b> to work them. '
+      +'<br><br><button class="secondary" id="fReset">Start the deck again</button>'));
+    var r=$('#fReset',host);
+    if(r) r.addEventListener('click',function(){ known={}; missed={}; setMode('all'); });
+  }
+
+  var order=[];
+  function drawPool(shuffleIt){
+    order=pool();
+    if(shuffleIt) order=shuffle(order);
+    idx=0;
+    host.innerHTML='';
+    host.appendChild(rules); host.appendChild(chips);
+    host.appendChild(card); host.appendChild(btns); host.appendChild(bar);
+    bar.appendChild(cnt);
+    host.querySelectorAll('.fchip').forEach(function(c){ c.classList.toggle('on', c.dataset.mode===mode); });
+    if(!order.length){ done(); return; }
+    paint();
+  }
+
+  card.addEventListener('click',function(){card.classList.toggle('flip');flipped=!flipped});
+  know.addEventListener('click',function(){
+    known[order[idx].t]=1; delete missed[order[idx].t];
+    order.splice(idx,1);
+    if(idx>=order.length) idx=0;
+    if(!order.length){ done(); return; }
+    paint();
+  });
+  no.addEventListener('click',function(){
+    missed[order[idx].t]=1;
+    
+    idx=(idx+1)%order.length; if(idx===0 && order.length>1) order=shuffle(order);
+    paint();
+  });
+
+  drawPool(true);
+}
+
+
+function matchGame(hostId,pairs){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var set=shuffle(pairs).slice(0,6);
+  var left=shuffle(set), right=shuffle(set);
+  var selL=null, selR=null, done=0, tries=0;
+  var grid=el('div','mgrid');
+  var cl=el('div','mcol'), cr=el('div','mcol');
+  grid.appendChild(cl); grid.appendChild(cr);
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(grid); host.appendChild(fb); host.appendChild(bar);
+  left.forEach(function(p){
+    var b=el('button','mitem',esc(p.t));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cl).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selL=b; check();};
+    cl.appendChild(b);
+  });
+  right.forEach(function(p){
+    var b=el('button','mitem',esc(p.m));
+    b.dataset.key=p.t;
+    b.onclick=function(){if(b.classList.contains('done'))return;
+      $$('.mitem.sel',cr).forEach(function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); selR=b; check();};
+    cr.appendChild(b);
+  });
+  function check(){
+    if(!selL||!selR)return;
+    tries++;
+    if(selL.dataset.key===selR.dataset.key){
+      selL.classList.add('done'); selR.classList.add('done');
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      markHit(selL.dataset.key); done++;
+      fb.className='fb ok'; fb.textContent='Right.';
+      if(done===set.length){fb.textContent='All '+set.length+' matched in '+tries+' tries.'; bar.innerHTML='<span class="score">Done</span>'}
+    }else{
+      var a=selL,b=selR;
+      fb.className='fb no'; fb.textContent='Not those two.';
+      a.classList.add('shake'); b.classList.add('shake');
+      markMiss(a.dataset.key);
+      setTimeout(function(){a.classList.remove('shake','sel');b.classList.remove('shake','sel')},420);
+    }
+    bar.innerHTML='<span class="score">'+done+' / '+set.length+'</span> &nbsp;·&nbsp; '+tries+' tries';
+    selL=null; selR=null;
+  }
+  bar.innerHTML='<span class="score">0 / '+set.length+'</span>';
+}
+
+
+function sortGame(hostId,buckets,items){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var pool=el('div','sitems');
+  var bk=el('div','buckets');
+  var fb=el('div','fb'); var bar=el('div','gbar');
+  host.appendChild(pool); host.appendChild(bk); host.appendChild(fb); host.appendChild(bar);
+  var sel=null, placed=0, wrong=0;
+  var order=shuffle(items);
+  order.forEach(function(it){
+    var t=el('button','sitem',esc(it.t));
+    t.dataset.b=it.b; t.dataset.key=it.t;
+    t.onclick=function(){
+      if(t.classList.contains('done'))return;
+      $$('.sitem.sel',pool).forEach(function(x){x.classList.remove('sel')});
+      t.classList.add('sel'); sel=t;
+    };
+    pool.appendChild(t);
+  });
+  buckets.forEach(function(b){
+    var box=el('div','bucket');
+    box.innerHTML='<div class="bh">'+esc(b.name)+'</div>';
+    var inner=el('div','bitems'); box.appendChild(inner);
+    box.onclick=function(){
+      if(!sel)return;
+      if(sel.dataset.b===b.id){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        inner.appendChild(el('span','bitem',esc(sel.dataset.key)));
+        markHit(sel.dataset.key); placed++;
+        fb.className='fb ok'; fb.textContent='Yes.';
+        sel=null;
+        if(placed===order.length){fb.className='fb ok';fb.textContent='All '+order.length+' sorted.'}
+      }else{
+        wrong++; sel.classList.add('shake'); var s=sel;
+        setTimeout(function(){s.classList.remove('shake','sel')},420);
+        sel=null; fb.className='fb no'; fb.textContent='Not that one.';
+        markMiss(s.dataset.key);
+      }
+      bar.innerHTML='<span class="score">'+placed+' / '+order.length+'</span> &nbsp;·&nbsp; '+wrong+' wrong';
+    };
+    bk.appendChild(box);
+  });
+  bar.innerHTML='<span class="score">0 / '+order.length+'</span>';
+  fb.textContent='Tap an item, then tap its bucket.';
+}
+
+
+function orderGame(hostId,prompt,correct,unit){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var p=el('p',null,prompt); p.style.fontSize='13px';
+  var tiles=el('div','otiles'), list=el('div','olist');
+  var fb=el('div','fb'), bar=el('div','gbar');
+  host.appendChild(p); host.appendChild(tiles); host.appendChild(list); host.appendChild(fb); host.appendChild(bar);
+  var pick=[], key=unit||correct.join('|');
+  var pool=shuffle(correct);
+  pool.forEach(function(t){
+    var b=el('button','otile',esc(t));
+    b.onclick=function(){b.classList.add('used');pick.push(t);paint()};
+    tiles.appendChild(b);
+  });
+  function paint(){
+    list.innerHTML='';
+    correct.forEach(function(_,i){
+      var s=el('div','oslot'+(pick[i]?' filled':''));
+      s.innerHTML='<span class="pos">'+(i+1)+'</span><span>'+(pick[i]?esc(pick[i]):'')+'</span>';
+      list.appendChild(s);
+    });
+    var check=el('button','primary','Check');
+    check.onclick=function(){
+      var ok=0;
+      $$('.oslot',list).forEach(function(s,i){
+        if(pick[i]===correct[i]){s.classList.add('ok');ok++}else if(pick[i]){s.classList.add('bad')}
+      });
+      if(ok===correct.length){fb.className='fb ok';fb.textContent='Correct order.';markHit(key)}
+      else{fb.className='fb no';fb.textContent=ok+' of '+correct.length+' in the right slot. Try again.';markMiss(key)}
+    };
+    var reset=el('button','secondary','Reset');
+    reset.onclick=function(){pick=[];$$('.otile',tiles).forEach(function(x){x.classList.remove('used')});fb.textContent='';paint()};
+    bar.innerHTML=''; bar.appendChild(check); bar.appendChild(reset);
+  }
+  paint();
+}
+
+
+function blitz(hostId,items,seconds,label){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var secs=seconds||90;
+  var intro=el('div');
+  intro.innerHTML='<p style="font-size:13px">'+(label||'As many as you can in '+secs+' seconds. Wrong answers cost you nothing but time.')+'</p>';
+  var go=el('button','primary','Start');
+  intro.appendChild(go); host.appendChild(intro);
+  go.onclick=function(){
+    host.innerHTML='';
+    var left=secs, i=0, right=0, wrong=0, streak=0, best=0;
+    var bar=el('div','gbar'), qbox=el('div','q'), fb=el('div','fb');
+    var clock=el('span',null,''), sc=el('span','score',''), st=el('span','streak','');
+    bar.appendChild(clock); bar.appendChild(sc); bar.appendChild(st);
+    host.appendChild(bar); host.appendChild(qbox); host.appendChild(fb);
+    var order=shuffle(items), timer;
+    function paint(){
+      if(i>=order.length)order=order.concat(shuffle(items));
+      var q=order[i%order.length];
+      qbox.innerHTML='';
+      var qt=el('div','qt'); if(q.lo)qt.appendChild(el('span','lo',q.lo));
+      qt.appendChild(el('span',null,esc(q.q))); qbox.appendChild(qt);
+      var correct=typeof q.a==='number'?q.o[q.a]:q.a;
+      var opts=shuffle(q.o.map(function(t,x){return{i:x,t:t}}));
+      opts.forEach(function(o){
+        var b=el('button','opt',esc(o.t));
+        b.onclick=function(){
+          if(o.t===correct){right++;streak++;if(streak>best)best=streak;markHit(q.k||q.q);fb.className='fb ok';fb.textContent='+1'}
+          else{wrong++;streak=0;markMiss(q.k||q.q);fb.className='fb no';fb.textContent='No — '+correct}
+          i++; paint(); upd();
+        };
+        qbox.appendChild(b);
+      });
+    }
+    function upd(){
+      clock.textContent=left+'s';
+      sc.textContent=right+' right / '+wrong+' wrong';
+      st.textContent='streak '+streak+' (best '+best+')';
+    }
+    function tick(){
+      left--; upd();
+      if(left<=0){clearInterval(timer);qbox.innerHTML='<p style="font-size:14px;font-weight:700">Time. '+right+' right, '+wrong+' wrong, best streak '+best+'.</p>';fb.textContent='';}
+    }
+    upd(); paint(); timer=setInterval(tick,1000);
+  };
+}
+
+
+function octetTrainer(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var mode='dec', locked='', v=0, right=0, wrong=0, streak=0;
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var PLACES=[128,64,32,16,8,4,2,1];
+  function paint(){
+    qbox.innerHTML='';
+    var ask=(mode==='dec');
+    v=Math.floor(Math.random()*256);
+    var q=el('p',null,ask?'What is this binary number in decimal?':'What is <b>'+v+'</b> in binary? (8 bits)');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    if(ask){
+      var bits=v.toString(2).padStart(8,'0');
+      var row=el('div','bitrow');
+      bits.split('').forEach(function(b){ row.appendChild(el('span','bit'+(b==='1'?' on':''),b)) });
+      qbox.appendChild(row);
+      var pr=el('div','bitrow');
+      PLACES.forEach(function(p){ pr.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(pr);
+    }else{
+      var row2=el('div','bitrow');
+      PLACES.forEach(function(p){ row2.appendChild(el('span','bitplace',String(p))) });
+      qbox.appendChild(row2);
+    }
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=ask?'0-255':'e.g. 10101010'; inp.autocomplete='off';
+    var sub=el('button','primary','Check');
+    box.appendChild(inp); box.appendChild(sub); qbox.appendChild(box);
+    var key='octet:'+mode;
+    function check(){
+      var want=ask?String(v):v.toString(2).padStart(8,'0');
+      var got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        markHit(key); fb.className='fb ok'; fb.textContent='Right. '+want;
+        setTimeout(function(){if(!locked){mode=(mode==='dec')?'bin':'dec'}paint()},650);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0;
+        markMiss(key); fb.className='fb no'; fb.textContent='No — it is '+want;
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true});
+    upd();
+    
+    var act=(locked==='bin')?b1:(locked==='dec')?b2:b3;
+    [b1,b2,b3].forEach(function(b){b.classList.toggle('on',b===act)});
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak;
+  }
+  
+  var tog=el('div','rowbtns');
+  var b1=el('button','secondary','Decimal → binary only');
+  var b2=el('button','secondary','Binary → decimal only');
+  var b3=el('button','secondary','Alternate both');
+  function setMode(m){ locked=m; if(m)mode=m; paint() }
+  b1.onclick=function(){setMode('bin')};
+  b2.onclick=function(){setMode('dec')};
+  b3.onclick=function(){setMode('')};
+  tog.appendChild(b1); tog.appendChild(b2); tog.appendChild(b3);
+  host.insertBefore(tog,host.firstChild);
+  paint();
+}
+
+
+var PREFIXES=[24,25,26,27,28,29,30,16,20,22,23];
+function octetsFromPrefix(p){
+  var m=[0,0,0,0];
+  for(var i=0;i<4;i++){
+    var bits=Math.min(8,Math.max(0,p-i*8));
+    m[i]=bits===8?255:(bits===0?0:(256-Math.pow(2,8-bits)));
+  }
+  return m.join('.');
+}
+function ipToInt(ip){var p=ip.split('.');return ((+p[0]<<24)>>>0)+(+p[1]<<16)+(+p[2]<<8)+(+p[3])}
+function intToIp(n){n=n>>>0;return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function subnetInfo(ip,prefix){
+  var block=Math.pow(2,32-prefix);
+  var base=Math.floor(ipToInt(ip)/block)*block;
+  return {block:block,net:intToIp(base),bcast:intToIp(base+block-1),
+          first:intToIp(base+1),last:intToIp(base+block-2),usable:block-2,mask:octetsFromPrefix(prefix)};
+}
+function randIp(){return [Math.floor(Math.random()*200)+20,Math.floor(Math.random()*255),Math.floor(Math.random()*255),Math.floor(Math.random()*254)+1].join('.')}
+
+function subnetDrill(hostId){
+  var host=$(hostId); if(!host)return;
+  host.innerHTML='';
+  var qbox=el('div'), bar=el('div','gbar'), fb=el('div','fb');
+  host.appendChild(qbox); host.appendChild(bar); host.appendChild(fb);
+  var right=0,wrong=0,streak=0,level=1;
+  var TASKS=[
+    {k:'net',   ask:'the <b>network address</b>',        get:function(i){return i.net}},
+    {k:'bcast', ask:'the <b>broadcast address</b>',      get:function(i){return i.bcast}},
+    {k:'mask',  ask:'the <b>subnet mask</b> in dotted decimal', get:function(i){return i.mask}},
+    {k:'first', ask:'the <b>first usable host</b>',      get:function(i){return i.first}},
+    {k:'last',  ask:'the <b>last usable host</b>',       get:function(i){return i.last}},
+    {k:'usable',ask:'the number of <b>usable hosts</b>', get:function(i){return String(i.usable)}}
+  ];
+  var task=null, ip='', prefix=24, info=null;
+  function paint(){
+    qbox.innerHTML='';
+
+    var pool=level<3?[24,25,26,27]:level<6?[24,25,26,27,28,29]:PREFIXES;
+    prefix=pool[Math.floor(Math.random()*pool.length)];
+    ip=randIp();
+    info=subnetInfo(ip,prefix);
+    task=TASKS[Math.floor(Math.random()*TASKS.length)];
+    var q=el('p',null,'For <span class="mono">'+ip+'/'+prefix+'</span>, give '+task.ask+'.');
+    q.style.fontSize='14px'; qbox.appendChild(q);
+    var hint=el('p','src','block size = 2^(32 − '+prefix+') = '+info.block+' addresses');
+    hint.style.display='none'; hint.id='sHint';
+    qbox.appendChild(hint);
+    var box=el('div','iobox');
+    var inp=el('input'); inp.placeholder=task.k==='usable'?'number':'x.x.x.x';
+    if(task.k==='usable')inp.style.width='120px';
+    var sub=el('button','primary','Check');
+    var hb=el('button','ghost','Hint');
+    hb.onclick=function(){hint.style.display=hint.style.display==='none'?'block':'none'};
+    box.appendChild(inp); box.appendChild(sub); box.appendChild(hb); qbox.appendChild(box);
+    function check(){
+      var want=task.get(info), got=inp.value.trim().replace(/\s/g,'');
+      if(got===want){
+        inp.classList.add('ok'); right++; streak++;
+        if(streak>0&&streak%3===0)level++;
+        markHit('subnet:'+task.k);
+        fb.className='fb ok'; fb.textContent='Right — '+want;
+        setTimeout(paint,700);
+      }else{
+        inp.classList.add('no'); wrong++; streak=0; level=Math.max(1,level-1);
+        markMiss('subnet:'+task.k);
+        fb.className='fb no'; fb.textContent='No — '+want+'  (block of '+info.block+')';
+        if(navigator.vibrate)navigator.vibrate(40);
+      }
+      upd();
+    }
+    sub.onclick=check;
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+    inp.focus({preventScroll:true}); upd();
+  }
+  function upd(){
+    bar.innerHTML='<span class="score">'+right+' right</span> &nbsp;·&nbsp; '+wrong+' wrong &nbsp;·&nbsp; streak '+streak+' &nbsp;·&nbsp; level '+level;
+  }
+  paint();
+}
+
+
+var _audioCur=null,_audioBtn=null;
+function audioPlay(src,btn){
+  if(!btn||btn.dataset.missing==='1')return;
+  var same=(_audioCur&&_audioBtn===btn);
+  if(_audioCur){_audioCur.pause();if(_audioBtn)_audioBtn.classList.remove('playing')}
+  if(same){_audioCur=null;_audioBtn=null;return}
+  var a=new Audio(src);
+  a.addEventListener('error',function(){btn.classList.add('missing');btn.dataset.missing='1';btn.title='audio not rendered yet';btn.classList.remove('playing')});
+  a.addEventListener('ended',function(){btn.classList.remove('playing');_audioCur=null;_audioBtn=null});
+  btn.classList.add('playing');
+  _audioCur=a; _audioBtn=btn;
+  a.play().catch(function(){btn.classList.add('missing');btn.dataset.missing='1';btn.classList.remove('playing')});
+}
+
+
+
+var _acTip=null, _acEl=null;
+function acTipEl(){
+  if(!_acTip){ _acTip=el('div','actip'); _acTip.id='acTip'; _acTip.setAttribute('role','tooltip');
+    document.body.appendChild(_acTip); }
+  return _acTip;
+}
+function acShow(a){
+  var t=acTipEl(), full=a.dataset.full||'', desc=a.dataset.desc||'';
+  t.innerHTML=(full?'<b>'+esc(full)+'</b>':'')+(full&&desc?' — ':'')+esc(desc);
+  t.classList.add('on');
+  _acEl=a;
+  var r=a.getBoundingClientRect(), w=t.offsetWidth, h=t.offsetHeight;
+  var vw=window.innerWidth||document.documentElement.clientWidth;
+  var vh=window.innerHeight||document.documentElement.clientHeight;
+  var pad=8;
+  var left=r.left+r.width/2-w/2;
+  if(left<pad) left=pad;
+  if(left+w>vw-pad) left=Math.max(pad, vw-w-pad);
+  var top=r.top-h-9;
+  if(top<pad) top=r.bottom+9;              
+  
+  top=Math.min(Math.max(top,pad), Math.max(pad, vh-h-pad));
+  t.style.left=Math.round(left)+'px';
+  t.style.top=Math.round(top)+'px';
+}
+function acHide(){ if(_acTip)_acTip.classList.remove('on'); _acEl=null; }
+document.addEventListener('mouseover',function(e){
+  var n=e.target; if(!n||n.nodeType!==1||!n.closest) return;
+  var a=n.closest('.ac');
+  if(a){ if(a!==_acEl) acShow(a); } else if(_acEl) acHide();
+});
+document.addEventListener('mouseout',function(e){
+  if(!_acEl) return;
+  var to=e.relatedTarget;
+  if(to&&to.nodeType===1&&(to===_acEl||to.closest&&to.closest('.ac')===_acEl)) return;
+  acHide();
+});
+document.addEventListener('scroll',acHide,true);
+window.addEventListener('resize',acHide);
+
+
+function themeToggle(){
+  var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',cur);
+  try{localStorage.setItem('c2:theme',cur)}catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(b)b.textContent=cur==='dark'?'\u25d1 dark':'\u25d0 light';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  
+  if(typeof window!=='undefined'&&window.TUTOR_PRESETS){
+    var wrap=document.querySelector('.tpresets');
+    if(wrap){
+      wrap.innerHTML='';
+      window.TUTOR_PRESETS.forEach(function(pr){
+        var b=el('button','tpreset',pr.label);
+        b.setAttribute('data-ask',pr.ask);
+        if(pr.mode)b.setAttribute('data-mode',pr.mode);
+        wrap.appendChild(b);
+      });
+    }
+  }
+  var ask=$('#tutorAsk');
+  if(ask){
+    ask.querySelector('button').addEventListener('click',function(){
+      var v=ask.querySelector('input').value.trim();
+      if(v){tutorAsk(v);ask.querySelector('input').value=''}
+    });
+    ask.querySelector('input').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){var v=this.value.trim();if(v){tutorAsk(v);this.value=''}}
+    });
+  }
+  $$('[data-ask]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.getAttribute('data-ask');
+      if(b.dataset.mode==='copy')tutorCopy(q);
+      else if(b.dataset.mode==='open')tutorOpenApp(q);
+      else{tutorSetOpen(true);tutorAsk(q)}
+    });
+  });
+  $$('[data-audio]').forEach(function(b){
+    b.addEventListener('click',function(){audioPlay(b.getAttribute('data-audio'),b)});
+  });
+  
+  tutorSetOpen($('#tutorPanel').classList.contains('open'),true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Escape'||e.key==='Esc')&&$('#tutorPanel').classList.contains('open'))tutorToggle();
+  });
+  var rm=$('#reviewMissed');
+  if(rm)rm.textContent='Review queue: '+missedCount();
+});
+
+document.addEventListener('DOMContentLoaded',function(){
+  var tb=document.getElementById('themeBtn');
+  if(tb)tb.textContent=document.documentElement.getAttribute('data-theme')==='light'?'\u25d0 light':'\u25d1 dark';
+});
+
+/* ---- c4m5 ---- */
+
+/* ---- backup / archive / replication sorter ---- */
+sortGame('#c4m5KindHost',
+  [{id:'bak',name:'Backup'},{id:'arc',name:'Archive'},{id:'rep',name:'Replication'}],
+  [{t:'A copy you can restore yesterday\'s file from',b:'bak'},
+   {t:'Lives separately from the original on purpose',b:'bak'},
+   {t:'Long-term retention on cheap slow media',b:'arc'},
+   {t:'Tape is the standard medium for it',b:'arc'},
+   {t:'Copies deletions and corruption along with everything else',b:'rep'},
+   {t:'Keeps a live second copy in step with the original',b:'rep'},
+   {t:'Used for availability and failover',b:'rep'},
+   {t:'Holds a month-end record for legal reasons',b:'arc'}]);
+
+/* ---- restore order ---- */
+orderGame('#c4m5RestoreHost',
+  'Restore Friday evening from Sunday\'s full plus Monday to Thursday incremental backups. Click the steps in the order you apply them.',
+  ['Restore the full backup from Sunday',
+   'Restore Monday\'s incremental backup',
+   'Restore Tuesday\'s incremental backup',
+   'Restore Wednesday\'s incremental backup',
+   'Restore Thursday\'s incremental backup',
+   'Verify the restored data before opening it'],
+  'c4m5restore');
+
+/* ---- RAID matcher ---- */
+matchGame('#c4m5RaidHost',[
+  {t:'RAID 0',m:'Stripes data across drives with no redundancy'},
+  {t:'RAID 1',m:'Mirrors every drive onto an identical partner'},
+  {t:'RAID 5',m:'Stripes with one parity block dealt round the ring'},
+  {t:'RAID 6',m:'Stripes with two different parity blocks per stripe'},
+  {t:'RAID 10',m:'Mirrors pairs of drives, then stripes across them'},
+  {t:'Parity',m:'A summary card that recomputes a lost card'},
+  {t:'RAID is not backup',m:'It keeps the array up but copies every deletion'},
+  {t:'Rebuild window',m:'The risky time while a failed disk is replaced'}]);
+
+/* ---- fact blitz ---- */
+blitz('#c4m5Blitz',[
+  {q:'What is the first thing to do when data is lost?',o:['stop writing to the device','run recovery software on it','format and reinstall','restart the machine'],a:'stop writing to the device'},
+  {q:'What does TRIM on an SSD often make impossible?',o:['deleted-file recovery','disk encryption','file compression','backup testing'],a:'deleted-file recovery'},
+  {q:'Which copies deletions and corruption too?',o:['replication','an archive','a full backup','a differential backup'],a:'replication'},
+  {q:'A differential backup copies changes since what?',o:['the last full backup','the last backup of any kind','the start of the week','the last archive'],a:'the last full backup'},
+  {q:'An incremental backup copies changes since what?',o:['the last backup of any kind','the last full backup','the last archive export','the last restore'],a:'the last backup of any kind'},
+  {q:'What does a restore from full plus latest differential need?',o:['two pieces','every incremental in order','three copies','one tape'],a:'two pieces'},
+  {q:'What is the 3-2-1 rule?',o:['three copies, two media, one off-site','three servers, two admins, one plan','three backups, two restores, one test','three tapes, two racks, one vault'],a:'three copies, two media, one off-site'},
+  {q:'Which RAID level has no redundancy at all?',o:['RAID 0','RAID 1','RAID 5','RAID 6'],a:'RAID 0'},
+  {q:'Which RAID level survives two disk failures?',o:['RAID 6','RAID 5','RAID 1','RAID 0'],a:'RAID 6'},
+  {q:'What does RPO measure?',o:['how much data may be lost','how long a restore takes','how many disks survive','how many copies exist'],a:'how much data may be lost'},
+  {q:'What proves a backup works?',o:['a restore that actually ran','a green checkmark on the job','the file size matching','three copies on disk'],a:'a restore that actually ran'},
+  {q:'What belongs in a post-mortem?',o:['timeline, root cause and actions','only the names of who to blame','the backup schedule alone','the new hardware invoice'],a:'timeline, root cause and actions'}
+],95,'Twelve facts from data recovery and backup. Ninety-five seconds.');
+
+flashcards('#cardHost', [{"t": "Data recovery", "d": "restoring data after an unexpected event that deletes, corrupts or destroys it.", "mod": "m5", "cue": "define", "q": "Data recovery"}, {"t": "Backup", "d": "a copy of data made so it can be restored later, held separately from the original.", "mod": "m5", "cue": "define", "q": "Backup"}, {"t": "Archive", "d": "long-term retention of data that is no longer needed day to day, kept for records and legal reasons rather than fast recovery.", "mod": "m5", "cue": "define", "q": "Archive"}, {"t": "Full backup", "d": "a complete copy of everything, regardless of when it last changed. Simple to restore; slow and large to make.", "mod": "m5", "cue": "define", "q": "Full backup"}, {"t": "Differential backup", "d": "a backup of everything that changed since the last full backup.", "mod": "m5", "cue": "define", "q": "Differential backup"}, {"t": "Incremental backup", "d": "a backup of everything that changed since the last backup of any kind. Smallest and fastest to make, slowest to restore.", "mod": "m5", "cue": "define", "q": "Incremental backup"}, {"t": "Restore arithmetic", "d": "a full plus every incremental taken since in order, or a full plus the latest differential. That is why incrementals are cheap to make and slow to restore.", "mod": "m5", "cue": "define", "q": "Restore arithmetic"}, {"t": "Three-two-one rule", "d": "three copies of the data, on two different kinds of media, with at least one copy off-site (ideally one offline or immutable).", "mod": "m5", "cue": "define", "q": "Three-two-one rule"}, {"t": "Data tape", "d": "magnetic tape used for archival backups: cheap per gigabyte and slow to read, so it suits long-term storage rather than a quick restore.", "mod": "m5", "cue": "define", "q": "Data tape"}, {"t": "rsync", "d": "a file synchronisation tool that copies only what changed, compresses in transit, and can run over SSH.", "mod": "m5", "cue": "define", "q": "rsync"}, {"t": "Time Machine", "d": "Apple's built-in backup, doing incremental backups with full-system or individual-file restores.", "mod": "m5", "cue": "define", "q": "Time Machine"}, {"t": "Backup and Restore", "d": "Microsoft's built-in backup tool, with a file-based mode (a zip of the files) and a system-image mode (the disk block by block).", "mod": "m5", "cue": "define", "q": "Backup and Restore"}, {"t": "Snapshot", "d": "a point-in-time view of storage, useful as fast rollback, but it usually lives on the same storage as the data and is not a backup.", "mod": "m5", "cue": "define", "q": "Snapshot"}, {"t": "Restoration procedures", "d": "the written steps that bring a system or the data back, so someone with the right access can do it when needed.", "mod": "m5", "cue": "define", "q": "Restoration procedures"}, {"t": "Disaster recovery testing", "d": "actually running the documented restore procedure, regularly, to prove it still works.", "mod": "m5", "cue": "define", "q": "Disaster recovery testing"}, {"t": "Recovery point objective (RPO)", "d": "the maximum acceptable amount of data loss, measured in time — how old a backup may be when it is needed.", "mod": "m5", "cue": "define", "q": "RPO", "x": "RPO = Recovery point objective"}, {"t": "Recovery time objective (RTO)", "d": "the maximum acceptable time to get the service back after a failure.", "mod": "m5", "cue": "define", "q": "RTO", "x": "RTO = Recovery time objective"}, {"t": "Redundant Array of Independent Disks (RAID)", "d": "combining several physical disks into one logical volume for speed or redundancy.", "mod": "m5", "cue": "define", "q": "RAID", "x": "RAID = Redundant Array of Independent Disks"}, {"t": "RAID 0", "d": "striping across drives: speed and full capacity, with no redundancy at all. One drive lost, everything lost.", "mod": "m5", "cue": "define", "q": "RAID 0", "x": "RAID = Redundant Array of Independent Disks"}, {"t": "RAID 1", "d": "mirroring: every drive has an identical copy. Half the capacity, survives one drive failing.", "mod": "m5", "cue": "define", "q": "RAID 1", "x": "RAID = Redundant Array of Independent Disks"}, {"t": "RAID 5", "d": "striping with one parity block spread across the drives: survives one drive failing, and needs time to rebuild.", "mod": "m5", "cue": "define", "q": "RAID 5", "x": "RAID = Redundant Array of Independent Disks"}, {"t": "RAID 6", "d": "striping with two parity blocks: survives two drives failing.", "mod": "m5", "cue": "define", "q": "RAID 6", "x": "RAID = Redundant Array of Independent Disks"}, {"t": "RAID 10", "d": "a mirror of stripes: fast and fault tolerant, at the cost of half the raw capacity.", "mod": "m5", "cue": "define", "q": "RAID 10", "x": "RAID = Redundant Array of Independent Disks"}, {"t": "Immutable backup", "d": "a backup copy written so that it cannot be changed or deleted for a set period — the defence against ransomware encryption crossing into the backups.", "mod": "m5", "cue": "define", "q": "Immutable backup"}, {"t": "RAID", "d": "Several disks combined into one logical volume for speed or redundancy.", "mod": "m5", "cue": "expand", "q": "What does RAID stand for?", "a": "Redundant Array of Independent Disks"}, {"t": "RPO", "d": "The most data loss that is acceptable, measured in time.", "mod": "m5", "cue": "expand", "q": "What does RPO stand for?", "a": "Recovery point objective"}, {"t": "RTO", "d": "The longest acceptable time to get the service back.", "mod": "m5", "cue": "expand", "q": "What does RTO stand for?", "a": "Recovery time objective"}]);
+
+quiz('#quizHost', [{"k": "c4m5q1", "lo": "LO1", "q": "What is the difference between a backup and replication?", "o": ["a backup keeps an earlier version; replication stays live", "a backup copies deletions and replication never does", "replication is always faster to restore than a backup can ever be", "a backup is stored off-site and replication is local"], "a": 0, "why": "Replication is a live mirror that copies deletions and corruption too. A backup is a point-in-time copy separated from the original."}, {"k": "c4m5q2", "lo": "LO1", "q": "What is an archive for?", "o": ["long-term retention of data rarely needed", "fast recovery right after a disk failure occurs", "keeping a live second copy in step", "testing the restore procedure weekly"], "a": 0, "why": "Archives are records kept for the long term on cheap slow media such as tape; they sacrifice restore speed."}, {"k": "c4m5q3", "lo": "LO1", "q": "Which is a good thing to leave out of the backup set?", "o": ["files that can easily be re-downloaded", "the server configuration files for every host", "the database the sales team uses", "the firewall rules and configs"], "a": 0, "why": "Back up what is needed and cannot be found elsewhere. Replaceable static files need not be copied nightly."}, {"k": "c4m5q4", "lo": "LO1", "q": "Why is a live replica not enough protection from ransomware?", "o": ["the replica encrypts along with the primary", "the replica is much slower than a tape drive", "replicas only store static files and not databases", "the replica deletes its own backups on a timer"], "a": 0, "why": "Replication copies every change, including encryption. An offline or immutable copy is the defence."}, {"k": "c4m5q5", "lo": "LO2", "q": "Which backup copies only what changed since the last full backup?", "o": ["differential", "incremental", "full", "archive"], "a": 0, "why": "A differential grows each day since the full; an incremental copies only what changed since the last backup of any kind."}, {"k": "c4m5q6", "lo": "LO2", "q": "A restore needs the full backup plus every incremental since. Why is that a risk?", "o": ["one missing link breaks the chain", "incrementals are always corrupt", "the full backup cannot be read twice", "the restore takes only one step"], "a": 0, "why": "Every incremental must exist and be readable in order; lose or corrupt one and recovery stops at the last full."}, {"k": "c4m5q7", "lo": "LO2", "q": "Sunday full, then nightly incrementals. What does the Thursday backup hold?", "o": ["only Thursday's changes", "Monday through Thursday's changes", "only the week's changed files", "everything on the server again"], "a": 0, "why": "An incremental copies changes since the last backup of any kind — Wednesday's — so it holds Thursday's changes alone."}, {"k": "c4m5q8", "lo": "LO2", "q": "Which choice gives the smallest backup each night but the slowest restore?", "o": ["incremental", "differential", "full", "archival"], "a": 0, "why": "Incrementals are small and fast to make, and restoring requires the full plus every incremental in sequence."}, {"k": "c4m5q9", "lo": "LO2", "q": "What does an RPO of one hour mean?", "o": ["at most an hour of data may be lost", "the service must return within an hour", "the backup takes at most one hour to run", "one copy must be an hour away"], "a": 0, "why": "Recovery point objective is the acceptable data loss measured in time; recovery time objective is the return time."}, {"k": "c4m5q10", "lo": "LO3", "q": "Which is the 3-2-1 rule?", "o": ["three copies, two media, one off-site", "three files, two disks and one tape copy", "three nights, two weeks, one month", "three systems, two admins, one plan"], "a": 0, "why": "Three copies on two kinds of media with one off-site — and add one offline or immutable for ransomware."}, {"k": "c4m5q11", "lo": "LO3", "q": "Why is an untested backup not a backup?", "o": ["only a restore that ran proves it exists", "a backup is only valid for a month or so", "the vendor requires a test before it ships", "testing is required by every certificate authority"], "a": 0, "why": "A backup is a promise; a restore is the evidence. Tests find the broken step before an outage does."}, {"k": "c4m5q12", "lo": "LO3", "q": "Why does an off-site copy need encryption?", "o": ["it leaves your control and can be lost", "encryption makes every restore run faster", "unencrypted media fails tape drives", "the rules of 3-2-1 require it by name"], "a": 0, "why": "Media lost in transit or a misconfigured bucket is a data breach. The key is then part of the recovery plan."}, {"k": "c4m5q13", "lo": "LO3", "q": "What does a disaster recovery test do?", "o": ["runs the documented restore to prove it works", "backs up the backup server's own configuration files", "replaces every disk in the array on a schedule", "records the backup job's run time in a log"], "a": 0, "why": "DR testing exercises the written procedure, regularly, so it stays true as the systems change."}, {"k": "c4m5q14", "lo": "LO4", "q": "Which RAID level stores one parity block per stripe across the drives?", "o": ["RAID 5", "RAID 0", "RAID 1", "RAID 10"], "a": 0, "why": "RAID 5 stripes data with one parity block per stripe, dealt around the drives, so any one disk can fail."}, {"k": "c4m5q15", "lo": "LO4", "q": "Which RAID level mirrors pairs and then stripes across the pairs?", "o": ["RAID 10", "RAID 5", "RAID 6", "RAID 1"], "a": 0, "why": "RAID 10 is twins then deal: fast, half the raw capacity, no parity maths on writes."}, {"k": "c4m5q16", "lo": "LO4", "q": "Why is RAID not a backup?", "o": ["it copies deletions and keeps no history", "it cannot survive losing even one disk", "it is much slower than a tape drive on restore", "it only works on solid state drives"], "a": 0, "why": "RAID keeps the array running when a disk dies. It keeps no earlier version and copies every deletion or encryption."}, {"k": "c4m5q17", "lo": "LO4", "q": "Which RAID level uses N minus 2 of its disks for usable capacity?", "o": ["RAID 6", "RAID 5", "RAID 1", "RAID 0"], "a": 0, "why": "RAID 6 stores two parity blocks per stripe, so two disks’ worth of capacity is the redundancy cost."}, {"k": "c4m5q18", "lo": "LO5", "q": "What is the first move when a user deletes an important file on a hard disk?", "o": ["stop writing to that device", "run a recovery tool on the original", "reinstall the operating system", "delete the folder index to refresh it"], "a": 0, "why": "Writes can overwrite the blocks the file still occupies. Work from an image, and check the backup before tools."}, {"k": "c4m5q19", "lo": "LO5", "q": "Why work from an image of the drive instead of the drive itself?", "o": ["recovery attempts cannot make the image worse", "an image is usually smaller to store on disk", "the drive cannot be read directly while mounted", "an image removes the need for separate backups"], "a": 0, "why": "The image is a safe copy. Any recovery tool runs against it, leaving the original untouched for a second try."}, {"k": "c4m5q20", "lo": "LO5", "q": "What does TRIM on an SSD usually do to a deleted file?", "o": ["tells the controller the blocks are free", "copies the deleted file to a spare area first", "encrypts the file until recovery has finished", "moves the deleted file into the archive"], "a": 0, "why": "TRIM returns freed blocks to the controller, so on many SSDs a deleted file is unrecoverable almost immediately."}]);
+
+</script>
+</body>
+</html>
